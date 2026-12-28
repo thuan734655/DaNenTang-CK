@@ -1,0 +1,26 @@
+{
+  "contract_version": "v1",
+  "owner": "KB-05 (Trần Văn Trừ)",
+  "consumers": ["SCAN-05", "SCAN-06"],
+  "current_release_response": {
+    "release_no": 1,
+    "schema_version": 1,
+    "effective_at": "2026-12-16T00:00:00Z",
+    "digest": "0000000000000000000000000000000000000000000000000000000000000000",
+    "key_id": "ng-kb-dev-ed25519-01",
+    "signature_base64": "<64-byte-ed25519-signature-base64>",
+    "package_uri": "/v1/knowledge/releases/1/package.bin",
+    "withdrawn": false,
+    "members": {
+      "rules_version": "fixture-v1",
+      "explanations_count": 6,
+      "sources_count": 10
+    }
+  },
+  "fallback_template_sample": {
+    "rule_id": "sodium-demo-portion",
+    "rule_version": "fixture-v1",
+    "mode": "template_fallback",
+    "text_vi": "Khẩu phần {{portion_value}} {{portion_unit}} cung cấp {{calculated_value}} {{unit}}, vượt ngưỡng tham chiếu {{operator}} {{threshold}} {{unit}}."
+  }
+}

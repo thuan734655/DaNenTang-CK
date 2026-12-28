@@ -1,0 +1,157 @@
+{
+  "manifest_version": 1,
+  "model_version": "yolov8n-label-regions+ppocr-v4-ch-det-rec/part2",
+  "files": {
+    "yolov8n_label_regions.onnx": {
+      "role": "label_region_detector",
+      "framework": "Ultralytics YOLOv8n (3 classes: ingredients, allergens, nutrition)",
+      "license": "AGPL-3.0 (Ultralytics)",
+      "input_size": 320,
+      "training": {
+        "train_groups": [
+          "bean-mix",
+          "cracker-serving",
+          "drink-volume",
+          "no-sodium",
+          "oat-cocoa",
+          "oat-draft",
+          "oat-original"
+        ],
+        "holdout_groups": [
+          "rice-partial",
+          "oat-verify",
+          "spice-decimal"
+        ],
+        "checkpoint": "last epoch (no holdout-based selection)",
+        "epochs": 60
+      },
+      "holdout_eval_onnxruntime": {
+        "holdout": {
+          "split": "holdout",
+          "regions": 24,
+          "missing": 2,
+          "mean_iou": 0.8063,
+          "iou_ge_0_5": 0.9167,
+          "iou_ge_0_7": 0.9167
+        },
+        "train": {
+          "split": "train",
+          "regions": 54,
+          "missing": 4,
+          "mean_iou": 0.8188,
+          "iou_ge_0_5": 0.9259,
+          "iou_ge_0_7": 0.9259
+        }
+      },
+      "size_bytes": 12113869,
+      "sha256": "29adebffe42d561679fa89ce4d21a3f65064205a1076b0df4f58fb5bb73d5901",
+      "graph": {
+        "opset": 12,
+        "inputs": [
+          {
+            "name": "images",
+            "shape": [
+              1,
+              3,
+              320,
+              320
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "output0",
+            "shape": [
+              1,
+              7,
+              2100
+            ]
+          }
+        ]
+      }
+    },
+    "ch_PP-OCRv4_det_infer.onnx": {
+      "role": "text_line_detector",
+      "framework": "PaddleOCR PP-OCRv4 det (via rapidocr_onnxruntime)",
+      "license": "Apache-2.0 (PaddleOCR)",
+      "size_bytes": 4745517,
+      "sha256": "d2a7720d45a54257208b1e13e36a8479894cb74155a5efe29462512d42f49da9",
+      "graph": {
+        "opset": 12,
+        "inputs": [
+          {
+            "name": "x",
+            "shape": [
+              "p2o.DynamicDimension.0",
+              3,
+              "p2o.DynamicDimension.1",
+              "p2o.DynamicDimension.2"
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "sigmoid_0.tmp_0",
+            "shape": [
+              "p2o.DynamicDimension.3",
+              1,
+              "p2o.DynamicDimension.4",
+              "p2o.DynamicDimension.5"
+            ]
+          }
+        ]
+      }
+    },
+    "ch_PP-OCRv4_rec_infer.onnx": {
+      "role": "text_line_recognizer",
+      "framework": "PaddleOCR PP-OCRv4 rec (via rapidocr_onnxruntime)",
+      "license": "Apache-2.0 (PaddleOCR)",
+      "dictionary": "ppocr_v4_keys.json",
+      "note": "Dictionary is the ch_PP-OCRv4 character set embedded in model metadata; Vietnamese diacritics outside the set are folded to base letters (downstream SCAN-04 reconciles against verified catalog fields).",
+      "size_bytes": 10857958,
+      "sha256": "48fc40f24f6d2a207a2b1091d3437eb3cc3eb6b676dc3ef9c37384005483683b",
+      "graph": {
+        "opset": 12,
+        "inputs": [
+          {
+            "name": "x",
+            "shape": [
+              "p2o.DynamicDimension.0",
+              3,
+              "?",
+              "p2o.DynamicDimension.1"
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "softmax_11.tmp_0",
+            "shape": [
+              "p2o.DynamicDimension.2",
+              "p2o.DynamicDimension.3",
+              6625
+            ]
+          }
+        ]
+      }
+    },
+    "ppocr_v4_keys.json": {
+      "role": "ctc_dictionary",
+      "tokens": 6623,
+      "ctc_vocab_size": 6625,
+      "size_bytes": 46121,
+      "sha256": "38a33dd2f1248709fd769a115956e8b9e8e86b6c9af36d4d9cf0120bdac16311"
+    }
+  },
+  "samples": {
+    "oat-verify-glare.png": {
+      "size_bytes": 44760,
+      "sha256": "8117a3b6c88a63e7552df455cf7d46f7af6224066567e677c460c0b25cbcafb7"
+    },
+    "rice-partial-clean.png": {
+      "size_bytes": 46060,
+      "sha256": "758e7e81a08478bc3b9693594600845684314ed457434d34c899a7269d2166fb"
+    }
+  },
+  "licenses_note": "Ultralytics YOLOv8 weights are AGPL-3.0; PaddleOCR models are Apache-2.0. Review distribution obligations before any public release."
+}

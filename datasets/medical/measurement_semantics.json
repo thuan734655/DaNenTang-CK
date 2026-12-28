@@ -1,0 +1,177 @@
+{
+  "schema_version": 1,
+  "version": "1.0.0",
+  "scope": "five_srs_conditions",
+  "purpose_vi": "Phân biệt đại lượng trên nhãn thực phẩm, đại lượng tính toán và chỉ số xét nghiệm trước khi ghép quy tắc.",
+  "concepts": [
+    {
+      "id": "allergen_presence",
+      "kind": "qualitative_food_evidence",
+      "unit": null,
+      "evidence_ids": ["allergy.label.sources", "allergy.label.may-contain"],
+      "use_vi": "Đối chiếu dị nguyên đã khai báo với thành phần hoặc dòng cảnh báo của đúng phiên bản nhãn."
+    },
+    {
+      "id": "food_sodium",
+      "kind": "food_composition",
+      "unit": "mg",
+      "evidence_ids": ["label.vn.basis", "sodium.who.conversion"],
+      "use_vi": "Quy đổi theo lượng dự định dùng rồi mới đối chiếu mục tiêu có cùng cơ sở."
+    },
+    {
+      "id": "dietary_salt",
+      "kind": "food_or_dietary_composition",
+      "unit": "g",
+      "evidence_ids": ["sodium.who.conversion"],
+      "use_vi": "Chỉ đổi sang natri bằng hệ số có nguồn khi đại lượng trên nhãn thực sự là muối."
+    },
+    {
+      "id": "total_carbohydrate",
+      "kind": "food_composition",
+      "unit": "g",
+      "evidence_ids": ["carb.niddk.portion", "diabetes.ada.meal-carbohydrate"],
+      "use_vi": "Hiển thị lượng carbohydrate của khẩu phần và so với mục tiêu cá nhân phù hợp."
+    },
+    {
+      "id": "available_carbohydrate",
+      "kind": "food_composition",
+      "unit": "g",
+      "evidence_ids": ["gl.formula", "gl.gi-applicability"],
+      "use_vi": "Dùng cho GL khi ý nghĩa trường nguồn và khẩu phần đã được xác minh."
+    },
+    {
+      "id": "total_sugars",
+      "kind": "food_composition",
+      "unit": "g",
+      "evidence_ids": ["carb.who.free-sugar-definition"],
+      "use_vi": "Hiển thị số trên nhãn khi có; không gọi mặc định là đường tự do."
+    },
+    {
+      "id": "free_sugars",
+      "kind": "dietary_composition",
+      "unit": "g",
+      "evidence_ids": ["carb.who.free-sugar-definition", "carb.who.free-sugar-reference"],
+      "use_vi": "Chỉ dùng khi nguồn xác định được đường tự do theo định nghĩa WHO."
+    },
+    {
+      "id": "glycemic_index",
+      "kind": "food_response_index",
+      "unit": "glucose_reference_100",
+      "evidence_ids": ["gl.gi-applicability"],
+      "use_vi": "Chọn số đo của đúng thực phẩm, cách chế biến và thang glucose chuẩn."
+    },
+    {
+      "id": "glycemic_load",
+      "kind": "derived_portion_measure",
+      "unit": "dimensionless",
+      "evidence_ids": ["gl.formula"],
+      "use_vi": "Chỉ tính từ GI phù hợp và carbohydrate khả dụng của cùng khẩu phần."
+    },
+    {
+      "id": "dietary_purine",
+      "kind": "food_composition",
+      "unit": "mg/100g_or_mg/100mL",
+      "evidence_ids": ["gout.usda.purine-basis", "gout.usda.purine-bases", "gout.usda.sample-variability"],
+      "use_vi": "Chỉ quy đổi từ mẫu phù hợp về thực phẩm, bộ phận, chế biến và cơ sở."
+    },
+    {
+      "id": "serum_urate",
+      "kind": "patient_lab_measure",
+      "unit": "source_lab_unit",
+      "evidence_ids": ["gout.nice.serum-vs-intake"],
+      "use_vi": "Dùng cho bối cảnh điều trị gout, không làm số purin của món."
+    },
+    {
+      "id": "dietary_protein",
+      "kind": "food_or_dietary_composition",
+      "unit": "g",
+      "evidence_ids": ["ckd.protein-g3-g5", "ckd.kdigo.diabetes-dialysis"],
+      "use_vi": "Mục tiêu g/kg/ngày cần tổng ngày, cân nặng đúng cơ sở và tình trạng lọc máu."
+    },
+    {
+      "id": "food_potassium",
+      "kind": "food_composition",
+      "unit": "mg",
+      "evidence_ids": ["ckd.potassium-context", "ckd.kdigo.potassium-history"],
+      "use_vi": "Chỉ dùng khi có hàm lượng thực phẩm phù hợp và kế hoạch kali cá nhân đã xác nhận."
+    },
+    {
+      "id": "serum_potassium",
+      "kind": "patient_lab_measure",
+      "unit": "source_lab_unit",
+      "evidence_ids": ["ckd.vn.hyperkalemia", "ckd.kdigo.potassium-history"],
+      "use_vi": "Dùng cho bối cảnh nguy cơ và kế hoạch điều trị, không thay hàm lượng kali trong món."
+    },
+    {
+      "id": "food_phosphorus",
+      "kind": "food_composition",
+      "unit": "mg",
+      "evidence_ids": ["ckd.phosphorus-label", "ckd.kdigo.phosphate-context"],
+      "use_vi": "Tên phụ gia phosphat chỉ là bằng chứng hiện diện, chưa có số mg phospho."
+    },
+    {
+      "id": "serum_phosphate",
+      "kind": "patient_lab_measure",
+      "unit": "source_lab_unit",
+      "evidence_ids": ["ckd.kdigo.phosphate-context"],
+      "use_vi": "Dùng xác định bối cảnh điều trị tăng phosphat máu, không thay số phospho của thực phẩm."
+    },
+    {
+      "id": "sulfite_declaration",
+      "kind": "regulatory_label_measure",
+      "unit": "mg/kg_or_mg/L_as_source",
+      "evidence_ids": ["allergy.codex.sulfite-declaration", "allergy.eu.sulfite-declaration"],
+      "use_vi": "Chỉ áp điều kiện khai báo nhãn trong đúng phạm vi quy định."
+    }
+  ],
+  "unsafe_equivalences": [
+    {
+      "left": "food_sodium",
+      "right": "dietary_salt",
+      "evidence_ids": ["sodium.who.conversion"],
+      "boundary_vi": "Khác chất và đơn vị; chỉ đổi bằng hệ số có nguồn khi nhãn ghi rõ muối hoặc natri."
+    },
+    {
+      "left": "total_carbohydrate",
+      "right": "available_carbohydrate",
+      "evidence_ids": ["gl.formula", "gl.gi-applicability"],
+      "boundary_vi": "Không tự cho hai giá trị bằng nhau khi ý nghĩa carbohydrate của nhãn chưa rõ."
+    },
+    {
+      "left": "total_sugars",
+      "right": "free_sugars",
+      "evidence_ids": ["carb.who.free-sugar-definition"],
+      "boundary_vi": "Đường tổng số không xác định được đường tự do nếu thiếu thông tin thành phần."
+    },
+    {
+      "left": "glycemic_index",
+      "right": "glycemic_load",
+      "evidence_ids": ["gl.formula"],
+      "boundary_vi": "GL là số tính cho khẩu phần với carbohydrate khả dụng; GI không phải GL."
+    },
+    {
+      "left": "dietary_purine",
+      "right": "serum_urate",
+      "evidence_ids": ["gout.nice.serum-vs-intake", "gout.usda.purine-bases"],
+      "boundary_vi": "Purin của thực phẩm và urat máu khác đại lượng, mẫu và đơn vị."
+    },
+    {
+      "left": "food_potassium",
+      "right": "serum_potassium",
+      "evidence_ids": ["ckd.kdigo.potassium-history"],
+      "boundary_vi": "Xét nghiệm kali chỉ xác định bối cảnh lâm sàng, không cho biết mg kali của món."
+    },
+    {
+      "left": "food_phosphorus",
+      "right": "serum_phosphate",
+      "evidence_ids": ["ckd.kdigo.phosphate-context", "ckd.phosphorus-label"],
+      "boundary_vi": "Phosphat máu và lượng phospho thực phẩm không được thay thế cho nhau."
+    },
+    {
+      "left": "sulfite_declaration",
+      "right": "allergen_presence",
+      "evidence_ids": ["allergy.codex.sulfite-declaration", "allergy.no-dose-fda"],
+      "boundary_vi": "Mốc khai báo sulfite không phải ngưỡng an toàn riêng cho người dị ứng."
+    }
+  ]
+}

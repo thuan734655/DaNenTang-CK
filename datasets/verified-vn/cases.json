@@ -1,0 +1,382 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "fami-original-carton",
+      "gtin": "8934614015025",
+      "status": "found",
+      "variant": "Có đường, hộp giấy 200 mL",
+      "input": {
+        "portion": "200",
+        "unit": "mL",
+        "metrics": [
+          "sodium",
+          "carbohydrate",
+          "total_sugars",
+          "phosphorus"
+        ],
+        "allergens": [
+          "soy",
+          "milk"
+        ]
+      },
+      "portion_nutrients": {
+        "sodium": {
+          "status": "calculated",
+          "value": "50",
+          "unit": "mg"
+        },
+        "carbohydrate": {
+          "status": "calculated",
+          "value": "18.8",
+          "unit": "g"
+        },
+        "total_sugars": {
+          "status": "calculated",
+          "value": "18.6",
+          "unit": "g"
+        },
+        "phosphorus": {
+          "status": "insufficient_data",
+          "reason": "not_listed_on_label"
+        }
+      },
+      "allergen_checks": {
+        "soy": "contains",
+        "milk": "no_label_evidence"
+      }
+    },
+    {
+      "id": "fami-original-pouch",
+      "gtin": "8934614021644",
+      "status": "found",
+      "variant": "Có đường, bịch 200 mL",
+      "input": {
+        "portion": "100",
+        "unit": "mL",
+        "metrics": [
+          "sodium",
+          "total_sugars"
+        ],
+        "allergens": [
+          "soy"
+        ]
+      },
+      "portion_nutrients": {
+        "sodium": {
+          "status": "calculated",
+          "value": "25",
+          "unit": "mg"
+        },
+        "total_sugars": {
+          "status": "calculated",
+          "value": "9.3",
+          "unit": "g"
+        }
+      },
+      "allergen_checks": {
+        "soy": "contains"
+      }
+    },
+    {
+      "id": "fami-calcium-light",
+      "gtin": "8934614030509",
+      "status": "found",
+      "variant": "Ít đường, hộp giấy 200 mL",
+      "input": {
+        "portion": "200",
+        "unit": "mL",
+        "metrics": [
+          "sodium",
+          "carbohydrate",
+          "total_sugars",
+          "calcium",
+          "phosphorus"
+        ],
+        "allergens": [
+          "soy"
+        ]
+      },
+      "portion_nutrients": {
+        "sodium": {
+          "status": "calculated",
+          "value": "50",
+          "unit": "mg"
+        },
+        "carbohydrate": {
+          "status": "calculated",
+          "value": "13.4",
+          "unit": "g"
+        },
+        "total_sugars": {
+          "status": "calculated",
+          "value": "13",
+          "unit": "g"
+        },
+        "calcium": {
+          "status": "calculated",
+          "value": "160",
+          "unit": "mg"
+        },
+        "phosphorus": {
+          "status": "insufficient_data",
+          "reason": "not_listed_on_label"
+        }
+      },
+      "allergen_checks": {
+        "soy": "contains"
+      }
+    },
+    {
+      "id": "fami-chocolate-plant-creamer",
+      "gtin": "8934614031216",
+      "status": "found",
+      "variant": "Vị sô cô la, hộp giấy 200 mL",
+      "input": {
+        "portion": "50",
+        "unit": "mL",
+        "metrics": [
+          "sodium",
+          "total_sugars"
+        ],
+        "allergens": [
+          "soy",
+          "milk"
+        ]
+      },
+      "portion_nutrients": {
+        "sodium": {
+          "status": "calculated",
+          "value": "17.5",
+          "unit": "mg"
+        },
+        "total_sugars": {
+          "status": "calculated",
+          "value": "4.65",
+          "unit": "g"
+        }
+      },
+      "allergen_checks": {
+        "soy": "contains",
+        "milk": "no_label_evidence"
+      }
+    },
+    {
+      "id": "hao-hao-full-pack",
+      "gtin": "8934563184148",
+      "status": "found",
+      "variant": "Thực phẩm bổ sung, gói 74 g",
+      "input": {
+        "portion": "74",
+        "unit": "g",
+        "metrics": [
+          "sodium",
+          "carbohydrate",
+          "saturated_fat"
+        ],
+        "allergens": [
+          "soy",
+          "wheat",
+          "fish"
+        ]
+      },
+      "portion_nutrients": {
+        "sodium": {
+          "status": "calculated",
+          "value": "1746",
+          "unit": "mg"
+        },
+        "carbohydrate": {
+          "status": "calculated",
+          "value": "50",
+          "unit": "g"
+        },
+        "saturated_fat": {
+          "status": "calculated",
+          "value": "7.1",
+          "unit": "g"
+        }
+      },
+      "allergen_checks": {
+        "soy": "contains",
+        "wheat": "contains",
+        "fish": "contains"
+      }
+    },
+    {
+      "id": "hao-hao-half-pack",
+      "gtin": "8934563184148",
+      "status": "found",
+      "variant": "Thực phẩm bổ sung, gói 74 g",
+      "input": {
+        "portion": "37",
+        "unit": "g",
+        "metrics": [
+          "sodium",
+          "carbohydrate",
+          "saturated_fat"
+        ],
+        "allergens": [
+          "soy",
+          "wheat",
+          "fish"
+        ]
+      },
+      "portion_nutrients": {
+        "sodium": {
+          "status": "calculated",
+          "value": "873",
+          "unit": "mg"
+        },
+        "carbohydrate": {
+          "status": "calculated",
+          "value": "25",
+          "unit": "g"
+        },
+        "saturated_fat": {
+          "status": "calculated",
+          "value": "3.55",
+          "unit": "g"
+        }
+      },
+      "allergen_checks": {
+        "soy": "contains",
+        "wheat": "contains",
+        "fish": "contains"
+      }
+    },
+    {
+      "id": "cholimex-500ml",
+      "gtin": "8934637517254",
+      "status": "found",
+      "variant": "Tinh Túy Cá Cơm, chai 500 mL",
+      "input": {
+        "portion": "10",
+        "unit": "mL",
+        "metrics": [
+          "sodium",
+          "carbohydrate",
+          "total_sugars",
+          "potassium"
+        ],
+        "allergens": [
+          "fish",
+          "crustacean"
+        ]
+      },
+      "portion_nutrients": {
+        "sodium": {
+          "status": "calculated",
+          "value": "956",
+          "unit": "mg"
+        },
+        "carbohydrate": {
+          "status": "calculated",
+          "value": "0.033",
+          "unit": "g"
+        },
+        "total_sugars": {
+          "status": "insufficient_data",
+          "reason": "not_listed_on_label"
+        },
+        "potassium": {
+          "status": "insufficient_data",
+          "reason": "not_listed_on_label"
+        }
+      },
+      "allergen_checks": {
+        "fish": "contains",
+        "crustacean": "no_label_evidence"
+      }
+    },
+    {
+      "id": "cholimex-750ml",
+      "gtin": "8934637517315",
+      "status": "found",
+      "variant": "Tinh Túy Cá Cơm, chai 750 mL",
+      "input": {
+        "portion": "5",
+        "unit": "mL",
+        "metrics": [
+          "sodium",
+          "fat",
+          "total_sugars"
+        ],
+        "allergens": [
+          "fish"
+        ]
+      },
+      "portion_nutrients": {
+        "sodium": {
+          "status": "calculated",
+          "value": "478",
+          "unit": "mg"
+        },
+        "fat": {
+          "status": "calculated",
+          "value": "0",
+          "unit": "g"
+        },
+        "total_sugars": {
+          "status": "insufficient_data",
+          "reason": "not_listed_on_label"
+        }
+      },
+      "allergen_checks": {
+        "fish": "contains"
+      }
+    },
+    {
+      "id": "reject-cross-unit",
+      "gtin": "8934637517254",
+      "status": "found",
+      "variant": "Tinh Túy Cá Cơm, chai 500 mL",
+      "input": {
+        "portion": "10",
+        "unit": "g",
+        "metrics": [
+          "sodium"
+        ],
+        "allergens": [
+          "fish"
+        ]
+      },
+      "portion_nutrients": {
+        "sodium": {
+          "status": "insufficient_data",
+          "reason": "incompatible_unit"
+        }
+      },
+      "allergen_checks": {
+        "fish": "contains"
+      }
+    },
+    {
+      "id": "real-sku-not-in-catalog",
+      "gtin": "8934637517650",
+      "status": "ocr_required",
+      "variant": "Nước mắm Cholimex 40 độ đạm, chai 150 mL",
+      "label_evidence": {
+        "source_id": "cholimex-fish-sauce-40",
+        "pdf_page": 8,
+        "label_revision": "Nhãn ký 26/08/2025",
+        "barcode_check": "ean13_symbol_decoded_and_digits_read"
+      },
+      "expected_ocr_fields": {
+        "basis": {
+          "kind": "per_100_ml",
+          "value": "100",
+          "unit": "mL"
+        },
+        "sodium": {
+          "value": "9560",
+          "unit": "mg"
+        },
+        "allergen": {
+          "id": "fish",
+          "kind": "ingredient"
+        }
+      }
+    }
+  ]
+}

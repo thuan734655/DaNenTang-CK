@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "id": "fami-original",
+      "publisher": "Công ty Cổ phần Đường Quảng Ngãi / Vinasoy",
+      "url": "https://qns.com.vn/upload/product/1-tcb-10ns-sdn-fami-nguyen-chat-1759129013.pdf",
+      "sha256": "5d98ba73671a880eb564b482a9ea16862ca77c4641260bebbcfa3ef4dd75a41f",
+      "media_type": "application/pdf",
+      "evidence_type": "manufacturer_published_packaging_artwork",
+      "checked_on": "2026-11-30"
+    },
+    {
+      "id": "fami-calcium-light",
+      "publisher": "Công ty Cổ phần Đường Quảng Ngãi / Vinasoy",
+      "url": "https://qns.com.vn/upload/product/1-tcb-13ns-sdn-fami-canxi-it-duong-1759129334.pdf",
+      "sha256": "669ba6b52818765b7802b527bb46a7f3dc709153828c2ac4dcb7e206fbdfd620",
+      "media_type": "application/pdf",
+      "evidence_type": "manufacturer_published_packaging_artwork",
+      "checked_on": "2026-11-30"
+    },
+    {
+      "id": "fami-calcium-chocolate",
+      "publisher": "Công ty Cổ phần Đường Quảng Ngãi / Vinasoy",
+      "url": "https://qns.com.vn/upload/product/1-tcb-27ns-snd-fami-canxi-vi-so-co-la-1759129634.pdf",
+      "sha256": "580714b4a2f63115ff460edbd1e8bd445fdd711893e2142666a0d7c075e26f2e",
+      "media_type": "application/pdf",
+      "evidence_type": "manufacturer_published_packaging_artwork",
+      "checked_on": "2026-11-30"
+    },
+    {
+      "id": "acecook-hao-hao-chicken",
+      "publisher": "Acecook Việt Nam",
+      "url": "https://acecookvietnam.vn/wp/wp-content/uploads/2026/01/5.-TCB-TPBS-HAO-HAO-HV-MI-GA-VANG-109.ACV_.2025-12.12.2025.pdf",
+      "sha256": "f45d4524b1051dc0be8215b52889151e217799825bab79d088087b2d955b35a5",
+      "media_type": "application/pdf",
+      "evidence_type": "manufacturer_published_packaging_artwork",
+      "checked_on": "2026-11-30"
+    },
+    {
+      "id": "cholimex-fish-sauce-40",
+      "publisher": "Cholimex Food",
+      "url": "https://cholimexfood.com.vn/wp-content/uploads/2025/20250827_CBTT/89.NM%20CHOLIMEX%2040%20%C4%90A%CC%A3M_2025.pdf",
+      "sha256": "e07a8d8f5242c1ec226b15e14d893994f9939952f482307730249b97d202062d",
+      "media_type": "application/pdf",
+      "evidence_type": "manufacturer_published_packaging_artwork",
+      "checked_on": "2026-11-30"
+    }
+  ]
+}

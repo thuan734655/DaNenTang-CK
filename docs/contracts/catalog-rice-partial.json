@@ -1,0 +1,214 @@
+{
+  "status": "found",
+  "market": "VN",
+  "gtin14": "02000000000022",
+  "label_version": 1,
+  "product": {
+    "id": "rice-partial",
+    "name": "Bánh gạo rong biển",
+    "brand": "NutriGuard Demo",
+    "variant": "rong-bien",
+    "pack": "150 g",
+    "market": "VN",
+    "gtin14": "02000000000022",
+    "status": "published",
+    "revision": 1,
+    "gtin13": "2000000000022",
+    "ingredients": "Gạo, rong biển, dầu thực vật.",
+    "declared_allergens": [
+      {
+        "id": "peanut",
+        "type": "may_contain",
+        "text": "Có thể chứa đậu phộng."
+      }
+    ],
+    "measure_basis": {
+      "amount": "100",
+      "unit": "g",
+      "display": "per_100_g"
+    },
+    "nutrients": {
+      "sodium_mg": null,
+      "carbohydrate_g": "74",
+      "protein_g": "5"
+    },
+    "portion": {
+      "amount": "30",
+      "unit": "g",
+      "display": null
+    },
+    "provenance": "synthetic-demo-v1"
+  },
+  "candidates": [],
+  "missing_fields": [
+    "sodium_mg"
+  ],
+  "evidence": [
+    {
+      "source": "synthetic-demo-v1",
+      "revision": 1,
+      "field_scope": "sodium_mg",
+      "locator": "/products/1",
+      "page": null,
+      "url": null
+    },
+    {
+      "source": "synthetic-demo-v1",
+      "revision": 1,
+      "field_scope": "carbohydrate_g",
+      "locator": "/products/1",
+      "page": null,
+      "url": null
+    },
+    {
+      "source": "synthetic-demo-v1",
+      "revision": 1,
+      "field_scope": "protein_g",
+      "locator": "/products/1",
+      "page": null,
+      "url": null
+    },
+    {
+      "source": "synthetic-demo-v1",
+      "revision": 1,
+      "field_scope": "ingredient",
+      "locator": "/products/1",
+      "page": null,
+      "url": null
+    },
+    {
+      "source": "synthetic-demo-v1",
+      "revision": 1,
+      "field_scope": "peanut",
+      "locator": "/products/1",
+      "page": null,
+      "url": null
+    }
+  ],
+  "fields": [
+    {
+      "field_key": "sodium_mg",
+      "kind": "nutrient",
+      "raw_text": null,
+      "value": null,
+      "unit": "mg",
+      "basis": {
+        "amount": "100",
+        "unit": "g",
+        "display": null
+      },
+      "status": "missing",
+      "evidence": [
+        {
+          "source": "synthetic-demo-v1",
+          "revision": 1,
+          "field_scope": "sodium_mg",
+          "locator": "/products/1",
+          "page": null,
+          "url": null
+        }
+      ]
+    },
+    {
+      "field_key": "carbohydrate_g",
+      "kind": "nutrient",
+      "raw_text": "74",
+      "value": "74",
+      "unit": "g",
+      "basis": {
+        "amount": "100",
+        "unit": "g",
+        "display": null
+      },
+      "status": "verified_catalog",
+      "evidence": [
+        {
+          "source": "synthetic-demo-v1",
+          "revision": 1,
+          "field_scope": "carbohydrate_g",
+          "locator": "/products/1",
+          "page": null,
+          "url": null
+        }
+      ]
+    },
+    {
+      "field_key": "protein_g",
+      "kind": "nutrient",
+      "raw_text": "5",
+      "value": "5",
+      "unit": "g",
+      "basis": {
+        "amount": "100",
+        "unit": "g",
+        "display": null
+      },
+      "status": "verified_catalog",
+      "evidence": [
+        {
+          "source": "synthetic-demo-v1",
+          "revision": 1,
+          "field_scope": "protein_g",
+          "locator": "/products/1",
+          "page": null,
+          "url": null
+        }
+      ]
+    },
+    {
+      "field_key": "ingredient",
+      "kind": "ingredient",
+      "raw_text": "Gạo, rong biển, dầu thực vật.",
+      "value": "Gạo, rong biển, dầu thực vật.",
+      "unit": null,
+      "basis": null,
+      "status": "verified_catalog",
+      "evidence": [
+        {
+          "source": "synthetic-demo-v1",
+          "revision": 1,
+          "field_scope": "ingredient",
+          "locator": "/products/1",
+          "page": null,
+          "url": null
+        }
+      ]
+    },
+    {
+      "field_key": "peanut",
+      "kind": "allergen",
+      "raw_text": "Có thể chứa đậu phộng.",
+      "value": "may_contain",
+      "unit": null,
+      "basis": null,
+      "status": "verified_catalog",
+      "evidence": [
+        {
+          "source": "synthetic-demo-v1",
+          "revision": 1,
+          "field_scope": "peanut",
+          "locator": "/products/1",
+          "page": null,
+          "url": null
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "kind": "allergens",
+      "coverage": "partial"
+    },
+    {
+      "kind": "ingredients",
+      "coverage": "partial"
+    },
+    {
+      "kind": "nutrition",
+      "coverage": "partial"
+    }
+  ],
+  "etag": "W/\"fca53d93b2bace7493dd64eb843a5aef3d8f42154fd2ff45f04ba8bb813b9b26\"",
+  "verify_until": "2027-12-14T08:43:45.878833Z",
+  "source_mode": "api"
+}

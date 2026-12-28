@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "household_id": "vn-family-default",
+  "purpose": "local-sqlite-seed-family-4-members",
+  "profiles": [
+    {
+      "id": "family-father",
+      "display_name": "Ba (Anh Minh)",
+      "avatar_label": "Ba",
+      "role_label": "Ba · 45 tuổi · Kiểm soát muối (huyết áp)",
+      "rules": [
+        "sodium-demo-portion",
+        "sodium-demo-yellow"
+      ],
+      "portion": {
+        "amount": "30",
+        "unit": "g"
+      },
+      "local_version": 1
+    },
+    {
+      "id": "family-mother",
+      "display_name": "Mẹ (Chị Lan)",
+      "avatar_label": "Mẹ",
+      "role_label": "Mẹ · 42 tuổi · Theo dõi đường & chỉ số đường huyết (GI/GL)",
+      "rules": [
+        "missing-gi",
+        "sugar-watch"
+      ],
+      "portion": {
+        "amount": "30",
+        "unit": "g"
+      },
+      "local_version": 1
+    },
+    {
+      "id": "family-son",
+      "display_name": "Con trai (Bé Bo)",
+      "avatar_label": "Bo",
+      "role_label": "Con trai · 11 tuổi · Dị ứng đậu nành & đậu phộng",
+      "allergen_ids": [
+        "soy",
+        "peanut"
+      ],
+      "rules": [
+        "declared-soy",
+        "declared-peanut"
+      ],
+      "portion": {
+        "amount": "10",
+        "unit": "g"
+      },
+      "local_version": 1
+    },
+    {
+      "id": "family-daughter",
+      "display_name": "Con gái (Bé Bông)",
+      "avatar_label": "Bông",
+      "role_label": "Con gái · 7 tuổi · Dị ứng sữa & cá",
+      "allergen_ids": [
+        "milk",
+        "fish"
+      ],
+      "rules": [
+        "declared-milk",
+        "declared-fish"
+      ],
+      "portion": {
+        "amount": "10",
+        "unit": "g"
+      },
+      "local_version": 1
+    }
+  ]
+}

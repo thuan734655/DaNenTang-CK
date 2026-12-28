@@ -1,0 +1,771 @@
+{
+  "schema_version": 1,
+  "version": "1.5.0",
+  "scope": "SRS FR-16 to FR-20",
+  "release_status": "source_checked_integration_data_pending_clinical_rule_approval",
+  "independent_of_product_catalog": true,
+  "unlisted_condition": {
+    "status": "unsupported_condition",
+    "aggregate_if_no_warning": "insufficient_data",
+    "behavior_vi": "Hiển thị bệnh đã khai báo chưa có bộ đánh giá. Giữ kết quả của các yếu tố có căn cứ trên cùng hồ sơ; không tự dùng bệnh gần giống."
+  },
+  "policies": {
+    "per_profile": "Đánh giá riêng từng hồ sơ bằng dữ kiện được khai báo hoặc xác nhận cho người đó. Mỗi bước phụ thuộc đúng loại bằng chứng cần dùng.",
+    "personal_comparison": "So sánh dùng mục tiêu cá nhân hoặc quy tắc đã duyệt đúng phạm vi. Các mốc tham chiếu trong facts.json không tự tạo ngưỡng cá nhân.",
+    "missing_input": "Thiếu hoặc mâu thuẫn dữ kiện làm bước đánh giá tương ứng chưa đủ dữ liệu. Giữ kết quả định lượng, định tính và cảnh báo đã có căn cứ.",
+    "aggregate_priority": [
+      "red",
+      "yellow",
+      "insufficient_data",
+      "green"
+    ],
+    "unresolved_conflict": "Chỉ dừng phép so sánh bị ảnh hưởng; không tự chọn mốc thấp hơn hay dùng mốc dân số để thay thế.",
+    "unknown_profile_context": "Dùng nguồn theo chủ đề để giải thích và hiển thị lượng đọc được. Hoãn so sánh cần bối cảnh cụ thể.",
+    "additional_inputs_by_target_basis": {
+      "per_serving": [],
+      "per_day": [
+        "confirmed_daily_total",
+        "serving_not_in_total"
+      ],
+      "per_kg_day": [
+        "confirmed_daily_total",
+        "serving_not_in_total",
+        "verified_body_weight_basis"
+      ]
+    }
+  },
+  "input_definitions": {
+    "allergen_identity": {
+      "origin": "profile",
+      "description_vi": "Mã dị nguyên đã khai báo; tên thực phẩm bổ sung cần định danh rõ."
+    },
+    "verified_allergen_observation": {
+      "origin": "food_evidence",
+      "description_vi": "Thành phần định danh rõ, dòng có chứa hoặc có thể chứa, gắn với nhãn hiện hành và dị nguyên đang xét."
+    },
+    "verified_composition": {
+      "origin": "food_evidence",
+      "description_vi": "Số đo dinh dưỡng hoặc dữ liệu phân tích hợp lệ của đúng thực phẩm, phiên bản và trạng thái sử dụng."
+    },
+    "portion_amount": {
+      "origin": "consumption",
+      "description_vi": "Lượng dự định dùng dương và nguồn của khẩu phần."
+    },
+    "compatible_basis": {
+      "origin": "consumption",
+      "description_vi": "Cơ sở công bố và đơn vị khớp; khối lượng/thể tích chỉ đổi khi có dữ kiện."
+    },
+    "personal_target": {
+      "origin": "care_plan",
+      "description_vi": "Mục tiêu đang có hiệu lực, đã xác nhận, ghi rõ chất, đơn vị, cơ sở thời gian, toán tử, nguồn và bối cảnh áp dụng."
+    },
+    "confirmed_daily_total": {
+      "origin": "consumption",
+      "description_vi": "Tổng cùng người, chất, đơn vị và ngày do người dùng xác nhận."
+    },
+    "serving_not_in_total": {
+      "origin": "consumption",
+      "description_vi": "Đã kiểm tra khẩu phần dự định chưa tính trong tổng ngày khi cộng dự kiến."
+    },
+    "matching_gi": {
+      "origin": "food_evidence",
+      "description_vi": "Chỉ số GI của đúng thực phẩm và cách chế biến; có nguồn, thang tham chiếu và căn cứ khớp."
+    },
+    "available_carbohydrate": {
+      "origin": "food_evidence",
+      "description_vi": "Gam carbohydrate khả dụng đúng khẩu phần; xác minh ý nghĩa trường nguồn."
+    },
+    "verified_gout_component": {
+      "origin": "food_evidence",
+      "description_vi": "Bằng chứng được xác minh về thành phần cụ thể thuộc quy tắc định tính đã duyệt."
+    },
+    "gout_confirmed_context": {
+      "origin": "profile",
+      "description_vi": "Hồ sơ khai báo gout đã được xác nhận. Kết quả urat máu đơn lẻ không thay thế trạng thái này."
+    },
+    "purine_sample_match": {
+      "origin": "food_evidence",
+      "description_vi": "Có số đo purin phù hợp đúng thực phẩm, bộ phận, chế biến và cơ sở khối lượng."
+    },
+    "ckd_stage_and_therapy": {
+      "origin": "profile",
+      "description_vi": "Giai đoạn CKD và tình trạng chưa lọc, chạy thận, lọc màng bụng hoặc sau ghép khi quy tắc cần."
+    },
+    "potassium_plan_context": {
+      "origin": "care_plan",
+      "description_vi": "Mục tiêu kali được chuyên môn xác nhận theo nguy cơ, tiền sử, xét nghiệm và thuốc khi liên quan."
+    },
+    "phosphorus_plan_context": {
+      "origin": "care_plan",
+      "description_vi": "Mục tiêu phospho được chuyên môn xác nhận theo bối cảnh CKD và phosphat máu khi liên quan."
+    },
+    "verified_phosphate_ingredient": {
+      "origin": "food_evidence",
+      "description_vi": "Bằng chứng ghi phụ gia phosphat đã định danh trong thành phần."
+    },
+    "compatible_clinical_context": {
+      "origin": "care_plan",
+      "description_vi": "Mục tiêu khớp bối cảnh, gồm lứa tuổi, thai kỳ và yếu tố lâm sàng liên quan khi quy tắc yêu cầu."
+    },
+    "resolved_conflicting_targets": {
+      "origin": "care_plan",
+      "description_vi": "Các mục tiêu đang áp dụng tương thích hoặc đã có mục tiêu đã xác nhận để giải quyết xung đột cùng một chất."
+    },
+    "verified_body_weight_basis": {
+      "origin": "care_plan",
+      "description_vi": "Có cân nặng đúng cơ sở và thời điểm dùng cho mục tiêu theo kg cân nặng."
+    }
+  },
+  "conditions": [
+    {
+      "id": "food_allergy",
+      "label_vi": "Dị ứng thực phẩm",
+      "srs_requirement": "FR-16",
+      "contexts": [
+        {
+          "id": "declared_allergen",
+          "label_vi": "Dị nguyên đã khai báo, gồm dị nguyên riêng ngoài các danh mục ưu tiên",
+          "evidence_ids": [
+            "allergy.label.sources",
+            "allergy.fda.outside-priority",
+            "allergy.codex.priority-scope"
+          ]
+        },
+        {
+          "id": "cross_contact",
+          "label_vi": "Khả năng tiếp xúc chéo hoặc thông tin bao bì thay đổi",
+          "evidence_ids": [
+            "allergy.label.may-contain",
+            "allergy.no-assurance",
+            "allergy.codex.cross-contact"
+          ]
+        },
+        {
+          "id": "pediatric_confirmed",
+          "label_vi": "Trẻ có dị nguyên đã biết, gồm trường hợp qua IgE hoặc không qua IgE",
+          "evidence_ids": [
+            "allergy.pediatric.non-ige",
+            "allergy.eaaci.confirmed-avoidance"
+          ]
+        },
+        {
+          "id": "milk_gluten_differential",
+          "label_vi": "Phân biệt dị ứng sữa, không dung nạp lactose, dị ứng lúa mì và bệnh celiac",
+          "evidence_ids": [
+            "allergy.milk-vs-lactose",
+            "allergy.wheat-vs-celiac"
+          ]
+        }
+      ],
+      "assessment_paths": [
+        {
+          "id": "allergen_label_match",
+          "operation": "label_evidence",
+          "metric": "allergen",
+          "inputs": [
+            "allergen_identity",
+            "verified_allergen_observation"
+          ],
+          "evidence_ids": [
+            "allergy.label.sources",
+            "allergy.label.may-contain",
+            "allergy.eaaci.confirmed-avoidance",
+            "allergy.no-assurance",
+            "allergy.fda.refined-oil-scope"
+          ],
+          "verified_match_outcome": "red",
+          "portion_invariant": true,
+          "missing_or_ambiguous_outcome": "insufficient_data",
+          "behavior_vi": "Giữ bằng chứng chứa hoặc có thể chứa. Khi xác minh có khớp, áp FR-16 dù khẩu phần đổi. Nếu dữ kiện thiếu hoặc mơ hồ, giữ phần dị nguyên ở trạng thái chưa đủ dữ liệu."
+        }
+      ]
+    },
+    {
+      "id": "diabetes",
+      "label_vi": "Đái tháo đường",
+      "srs_requirement": "FR-17",
+      "contexts": [
+        {
+          "id": "type_1_adult",
+          "label_vi": "Típ 1 ở người lớn",
+          "evidence_ids": [
+            "carb.ada.therapy",
+            "diabetes.ada.meal-carbohydrate",
+            "diabetes.ada.fixed-insulin"
+          ]
+        },
+        {
+          "id": "type_2_adult",
+          "label_vi": "Típ 2 ở người lớn",
+          "evidence_ids": [
+            "diabetes.vn.individualize",
+            "diabetes.vn.food-carbohydrate",
+            "diabetes.ada.sugary-beverages"
+          ]
+        },
+        {
+          "id": "type_1_pediatric",
+          "label_vi": "Típ 1 ở trẻ em và thanh thiếu niên",
+          "evidence_ids": [
+            "diabetes.vn.type1-pediatric-carbs",
+            "diabetes.ada.pediatric-nutrition"
+          ]
+        },
+        {
+          "id": "type_2_pediatric",
+          "label_vi": "Típ 2 ở trẻ em và thanh thiếu niên",
+          "evidence_ids": [
+            "diabetes.ada.pediatric-nutrition",
+            "carb.ada.therapy"
+          ]
+        },
+        {
+          "id": "during_pregnancy",
+          "label_vi": "Đái tháo đường thai kỳ hoặc đái tháo đường có sẵn trong thai kỳ",
+          "evidence_ids": [
+            "diabetes.vn.pregnancy-nutrition",
+            "diabetes.pregnancy.carbs-minimum"
+          ]
+        },
+        {
+          "id": "with_ckd",
+          "label_vi": "Đái tháo đường đồng mắc CKD",
+          "evidence_ids": [
+            "ckd.kdigo.diabetes-nondialysis",
+            "ckd.kdigo.diabetes-dialysis",
+            "ckd.kdigo.potassium-history"
+          ]
+        }
+      ],
+      "assessment_paths": [
+        {
+          "id": "carbohydrate_portion",
+          "operation": "portion_measurement",
+          "metric": "carbohydrate",
+          "inputs": [
+            "verified_composition",
+            "portion_amount",
+            "compatible_basis"
+          ],
+          "evidence_ids": [
+            "label.vn.basis",
+            "diabetes.ada.meal-carbohydrate",
+            "diabetes.ada.sugar-free-carbs",
+            "diabetes.ada.net-carbs"
+          ],
+          "behavior_vi": "Quy đổi lượng carbohydrate; có thể hiển thị khi hồ sơ chưa có mục tiêu."
+        },
+        {
+          "id": "glycemic_load",
+          "operation": "derived_measurement",
+          "metric": "glycemic_load",
+          "inputs": [
+            "matching_gi",
+            "available_carbohydrate",
+            "portion_amount",
+            "compatible_basis"
+          ],
+          "evidence_ids": [
+            "gl.formula",
+            "gl.gi-applicability",
+            "gl.compendium.context",
+            "gl.compendium.reference-review",
+            "gl.compendium.experimental-portion",
+            "gl.primary.scale-matters",
+            "gl.primary.dual-control"
+          ],
+          "behavior_vi": "Tính GL khi thang GI và carbohydrate khả dụng cùng khớp. Không suy glucose máu hay liều insulin."
+        },
+        {
+          "id": "carbohydrate_personal",
+          "operation": "personal_comparison",
+          "metric": "carbohydrate",
+          "inputs": [
+            "verified_composition",
+            "portion_amount",
+            "compatible_basis",
+            "personal_target",
+            "compatible_clinical_context",
+            "resolved_conflicting_targets"
+          ],
+          "evidence_ids": [
+            "carb.ada.therapy",
+            "diabetes.vn.individualize",
+            "diabetes.ada.pediatric-nutrition",
+            "diabetes.vn.pregnancy-nutrition",
+            "diabetes.ada-easd.individual-macros"
+          ],
+          "behavior_vi": "So theo mục tiêu đã xác nhận. Nếu mục tiêu theo ngày, cũng yêu cầu dữ kiện tổng ngày như FR-35.",
+          "target_bases": [
+            "per_serving",
+            "per_day"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hypertension",
+      "label_vi": "Tăng huyết áp",
+      "srs_requirement": "FR-18",
+      "contexts": [
+        {
+          "id": "adult",
+          "label_vi": "Tăng huyết áp ở người lớn",
+          "evidence_ids": [
+            "sodium.vn.primary-care",
+            "hypertension.aha.dash-pattern",
+            "hypertension.aha.sodium-upper",
+            "hypertension.aha.sodium-ideal",
+            "sodium.who.adults"
+          ]
+        },
+        {
+          "id": "pediatric",
+          "label_vi": "Tăng huyết áp ở trẻ em và thanh thiếu niên",
+          "evidence_ids": [
+            "hypertension.aap.pediatric-dash",
+            "sodium.who.children"
+          ]
+        },
+        {
+          "id": "during_pregnancy",
+          "label_vi": "Tăng huyết áp hoặc nguy cơ trong thai kỳ",
+          "evidence_ids": [
+            "hypertension.nice.pregnancy-salt"
+          ]
+        },
+        {
+          "id": "with_ckd",
+          "label_vi": "Tăng huyết áp đồng mắc CKD",
+          "evidence_ids": [
+            "ckd.vn.sodium-hypertension",
+            "ckd.sodium-exception",
+            "sodium.who.salt-substitutes"
+          ]
+        }
+      ],
+      "assessment_paths": [
+        {
+          "id": "sodium_portion",
+          "operation": "portion_measurement",
+          "metric": "sodium",
+          "inputs": [
+            "verified_composition",
+            "portion_amount",
+            "compatible_basis"
+          ],
+          "evidence_ids": [
+            "sodium.who.conversion",
+            "label.vn.basis"
+          ],
+          "behavior_vi": "Quy đổi natri của khẩu phần. Giữ riêng muối và natri, chỉ chuyển có căn cứ."
+        },
+        {
+          "id": "sodium_personal_serving",
+          "operation": "personal_comparison",
+          "metric": "sodium",
+          "inputs": [
+            "verified_composition",
+            "portion_amount",
+            "compatible_basis",
+            "personal_target",
+            "compatible_clinical_context",
+            "resolved_conflicting_targets"
+          ],
+          "evidence_ids": [
+            "sodium.vn.primary-care",
+            "sodium.who.adults"
+          ],
+          "behavior_vi": "So sánh theo khẩu phần khi chính mục tiêu cá nhân cũng theo khẩu phần.",
+          "target_bases": [
+            "per_serving"
+          ]
+        },
+        {
+          "id": "sodium_personal_day",
+          "operation": "personal_comparison",
+          "metric": "sodium",
+          "inputs": [
+            "verified_composition",
+            "portion_amount",
+            "compatible_basis",
+            "personal_target",
+            "compatible_clinical_context",
+            "resolved_conflicting_targets"
+          ],
+          "evidence_ids": [
+            "hypertension.aha.sodium-upper",
+            "sodium.who.adults"
+          ],
+          "behavior_vi": "Nếu đủ đầu vào, hiển thị tổng dự kiến nếu dùng thêm. Nếu chưa đủ thì vẫn hiển thị đóng góp của khẩu phần.",
+          "target_bases": [
+            "per_day"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gout",
+      "label_vi": "Gout",
+      "srs_requirement": "FR-19",
+      "contexts": [
+        {
+          "id": "confirmed_gout",
+          "label_vi": "Gout đã xác nhận; có hoặc không có cơn hiện tại",
+          "evidence_ids": [
+            "gout.vn.purine-alcohol",
+            "gout.acr.purine",
+            "gout.acr.alcohol",
+            "gout.nice.diet-evidence"
+          ]
+        },
+        {
+          "id": "asymptomatic_urate",
+          "label_vi": "Tăng urat máu chưa xác nhận gout, dùng làm căn cứ chặn áp nhầm",
+          "evidence_ids": [
+            "gout.acr.asymptomatic",
+            "gout.nice.serum-vs-intake"
+          ]
+        },
+        {
+          "id": "with_ckd",
+          "label_vi": "Gout đồng mắc CKD hoặc kế hoạch dịch riêng",
+          "evidence_ids": [
+            "gout.ckd.review",
+            "ckd.niddk.hemodialysis-fluid"
+          ]
+        }
+      ],
+      "assessment_paths": [
+        {
+          "id": "gout_ingredient_context",
+          "operation": "qualitative_evidence",
+          "metric": "gout_component",
+          "inputs": [
+            "gout_confirmed_context",
+            "verified_gout_component"
+          ],
+          "evidence_ids": [
+            "gout.vn.purine-alcohol",
+            "gout.acr.alcohol",
+            "gout.acr.purine",
+            "gout.acr.hfcs-label",
+            "gout.nice.diet-evidence"
+          ],
+          "behavior_vi": "Nêu thành phần và loại bằng chứng theo quy tắc đã duyệt. Không lấy tên nguyên liệu hoặc đường tổng số để tự điền mg purin hay hàm lượng HFCS."
+        },
+        {
+          "id": "purine_portion",
+          "operation": "portion_measurement",
+          "metric": "purine",
+          "inputs": [
+            "purine_sample_match",
+            "portion_amount",
+            "compatible_basis"
+          ],
+          "evidence_ids": [
+            "gout.kaneko.composition",
+            "gout.nice.serum-vs-intake",
+            "gout.usda.purine-coverage",
+            "gout.usda.purine-basis",
+            "gout.usda.purine-bases",
+            "gout.usda.sample-variability"
+          ],
+          "behavior_vi": "Định lượng nếu và chỉ nếu có số đo đúng thực phẩm và cơ sở."
+        },
+        {
+          "id": "purine_personal",
+          "operation": "personal_comparison",
+          "metric": "purine",
+          "inputs": [
+            "gout_confirmed_context",
+            "purine_sample_match",
+            "portion_amount",
+            "compatible_basis",
+            "personal_target",
+            "compatible_clinical_context",
+            "resolved_conflicting_targets"
+          ],
+          "evidence_ids": [
+            "gout.acr.purine",
+            "gout.nice.diet-evidence",
+            "gout.kaneko.composition",
+            "gout.usda.purine-basis",
+            "gout.usda.sample-variability"
+          ],
+          "behavior_vi": "Đối chiếu giới hạn đã xác nhận khi phù hợp. Không áp mốc urat máu lên số đo purin trong thực phẩm.",
+          "target_bases": [
+            "per_serving",
+            "per_day"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ckd",
+      "label_vi": "Bệnh thận mạn",
+      "srs_requirement": "FR-20",
+      "contexts": [
+        {
+          "id": "adult_stable_nondialysis",
+          "label_vi": "Người lớn mắc CKD chưa lọc máu",
+          "evidence_ids": [
+            "ckd.stage-plan",
+            "ckd.protein-g3-g5",
+            "ckd.protein-high",
+            "ckd.sodium-exception"
+          ]
+        },
+        {
+          "id": "dialysis",
+          "label_vi": "Đang chạy thận hoặc lọc màng bụng, phân biệt có đái tháo đường",
+          "evidence_ids": [
+            "ckd.kdigo.diabetes-dialysis",
+            "ckd.niddk.hemodialysis-fluid"
+          ]
+        },
+        {
+          "id": "post_transplant",
+          "label_vi": "Sau ghép thận",
+          "evidence_ids": [
+            "ckd.nkf.transplant"
+          ]
+        },
+        {
+          "id": "pediatric",
+          "label_vi": "Trẻ em mắc CKD",
+          "evidence_ids": [
+            "ckd.kdigo.pediatric-protein",
+            "ckd.stage-plan"
+          ]
+        },
+        {
+          "id": "frailty_or_unstable",
+          "label_vi": "Suy yếu, thiểu cơ hoặc không ổn định chuyển hóa",
+          "evidence_ids": [
+            "ckd.kdigo.frailty-protein",
+            "ckd.kdigo.metabolic-instability",
+            "ckd.vn.protein-supervision"
+          ]
+        },
+        {
+          "id": "hyperkalemia",
+          "label_vi": "Tăng kali máu hoặc nguy cơ đã xác định",
+          "evidence_ids": [
+            "ckd.kdigo.potassium-history",
+            "ckd.vn.hyperkalemia"
+          ]
+        },
+        {
+          "id": "hyperphosphatemia",
+          "label_vi": "Tăng phosphat máu đang điều trị",
+          "evidence_ids": [
+            "ckd.kdigo.phosphate-context",
+            "ckd.phosphorus-label"
+          ]
+        },
+        {
+          "id": "with_diabetes_or_hypertension",
+          "label_vi": "Đồng mắc đái tháo đường hoặc tăng huyết áp",
+          "evidence_ids": [
+            "ckd.kdigo.diabetes-nondialysis",
+            "ckd.kdigo.diabetes-dialysis",
+            "ckd.vn.sodium-hypertension"
+          ]
+        }
+      ],
+      "assessment_paths": [
+        {
+          "id": "ckd_nutrient_portion",
+          "operation": "portion_measurement",
+          "metric": "ckd_nutrient",
+          "inputs": [
+            "verified_composition",
+            "portion_amount",
+            "compatible_basis"
+          ],
+          "evidence_ids": [
+            "label.vn.basis",
+            "ckd.stage-plan"
+          ],
+          "behavior_vi": "Hiển thị từng lượng có số đo đúng của natri, đạm, kali hoặc phospho. Các trường thiếu được báo riêng."
+        },
+        {
+          "id": "ckd_sodium_personal",
+          "operation": "personal_comparison",
+          "metric": "sodium",
+          "inputs": [
+            "verified_composition",
+            "portion_amount",
+            "compatible_basis",
+            "personal_target",
+            "compatible_clinical_context",
+            "resolved_conflicting_targets",
+            "ckd_stage_and_therapy"
+          ],
+          "evidence_ids": [
+            "ckd.sodium",
+            "ckd.sodium-exception",
+            "ckd.vn.sodium-hypertension"
+          ],
+          "behavior_vi": "Đối chiếu đúng cơ sở. Với giới hạn ngày, yêu cầu tổng ngày theo FR-35. Cần kiểm tra ngoại lệ mất natri.",
+          "target_bases": [
+            "per_serving",
+            "per_day"
+          ]
+        },
+        {
+          "id": "ckd_protein_personal",
+          "operation": "personal_comparison",
+          "metric": "protein",
+          "inputs": [
+            "verified_composition",
+            "portion_amount",
+            "compatible_basis",
+            "personal_target",
+            "compatible_clinical_context",
+            "resolved_conflicting_targets",
+            "ckd_stage_and_therapy"
+          ],
+          "evidence_ids": [
+            "ckd.protein-g3-g5",
+            "ckd.kdigo.diabetes-nondialysis",
+            "ckd.kdigo.diabetes-dialysis",
+            "ckd.kdigo.pediatric-protein",
+            "ckd.kdigo.metabolic-instability",
+            "ckd.kdigo.frailty-protein",
+            "ckd.niddk.dry-weight"
+          ],
+          "behavior_vi": "Chọn kế hoạch phù hợp giai đoạn và lọc máu. Nếu mục tiêu theo kg/ngày, cần đúng cơ sở cân nặng và tổng ngày.",
+          "target_bases": [
+            "per_serving",
+            "per_day",
+            "per_kg_day"
+          ]
+        },
+        {
+          "id": "ckd_potassium_personal",
+          "operation": "personal_comparison",
+          "metric": "potassium",
+          "inputs": [
+            "verified_composition",
+            "portion_amount",
+            "compatible_basis",
+            "personal_target",
+            "compatible_clinical_context",
+            "resolved_conflicting_targets",
+            "ckd_stage_and_therapy",
+            "potassium_plan_context"
+          ],
+          "evidence_ids": [
+            "ckd.potassium-context",
+            "ckd.kdigo.potassium-history",
+            "sodium.who.salt-substitutes"
+          ],
+          "behavior_vi": "Đối chiếu lượng kali thực phẩm có số đo với mục tiêu đã xác nhận. Giá trị xét nghiệm chỉ dùng cho bối cảnh chuyên môn.",
+          "target_bases": [
+            "per_serving",
+            "per_day"
+          ]
+        },
+        {
+          "id": "ckd_phosphorus_personal",
+          "operation": "personal_comparison",
+          "metric": "phosphorus",
+          "inputs": [
+            "verified_composition",
+            "portion_amount",
+            "compatible_basis",
+            "personal_target",
+            "compatible_clinical_context",
+            "resolved_conflicting_targets",
+            "ckd_stage_and_therapy",
+            "phosphorus_plan_context"
+          ],
+          "evidence_ids": [
+            "ckd.kdigo.phosphate-context",
+            "ckd.phosphorus-label"
+          ],
+          "behavior_vi": "Giữ đúng đơn vị phospho của mục tiêu, không tự đổi từ tên phosphat hay chỉ số xét nghiệm.",
+          "target_bases": [
+            "per_serving",
+            "per_day"
+          ]
+        },
+        {
+          "id": "ckd_phosphate_presence",
+          "operation": "qualitative_evidence",
+          "metric": "phosphate_additive",
+          "inputs": [
+            "verified_phosphate_ingredient"
+          ],
+          "evidence_ids": [
+            "ckd.phosphorus-label",
+            "ckd.kdigo.phosphate-context"
+          ],
+          "behavior_vi": "Có thể nêu bằng chứng phụ gia đã xác minh. Thiếu số đo thì giữ phần định lượng ở trạng thái chưa đủ dữ liệu."
+        }
+      ]
+    }
+  ],
+  "comorbidities": [
+    {
+      "id": "hypertension_ckd_potassium_substitutes",
+      "condition_ids": [
+        "hypertension",
+        "ckd"
+      ],
+      "evidence_ids": [
+        "sodium.who.salt-substitutes",
+        "ckd.kdigo.potassium-history"
+      ],
+      "behavior_vi": "Không đưa khuyến nghị KCl từ hướng dẫn dân số khi hồ sơ có CKD hoặc suy giảm thải kali. Giữ lượng natri tính được và chuyển xung đột mục tiêu cho người có chuyên môn."
+    },
+    {
+      "id": "diabetes_ckd_protein",
+      "condition_ids": [
+        "diabetes",
+        "ckd"
+      ],
+      "evidence_ids": [
+        "ckd.kdigo.diabetes-nondialysis",
+        "ckd.kdigo.diabetes-dialysis"
+      ],
+      "behavior_vi": "Chọn căn cứ theo tình trạng lọc máu đã xác nhận. Không suy từ chế độ ăn chung của đái tháo đường hay lấy mức thấp hơn một cách tự động."
+    },
+    {
+      "id": "gout_ckd_fluid",
+      "condition_ids": [
+        "gout",
+        "ckd"
+      ],
+      "evidence_ids": [
+        "gout.ckd.review",
+        "ckd.niddk.hemodialysis-fluid"
+      ],
+      "behavior_vi": "Giữ kế hoạch dịch thận đã xác nhận. Không nhập lời khuyên uống nước chung như một mục tiêu mới."
+    }
+  ],
+  "related_reference_only": [
+    {
+      "id": "lactose_intolerance",
+      "evidence_ids": [
+        "allergy.milk-vs-lactose"
+      ]
+    },
+    {
+      "id": "celiac_disease",
+      "evidence_ids": [
+        "allergy.wheat-vs-celiac",
+        "allergy.codex.gluten-free"
+      ]
+    },
+    {
+      "id": "asymptomatic_hyperuricemia",
+      "evidence_ids": [
+        "gout.acr.asymptomatic",
+        "gout.nice.serum-vs-intake"
+      ]
+    }
+  ]
+}

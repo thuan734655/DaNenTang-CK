@@ -1,0 +1,89 @@
+{
+  "source_id": "USDA-PURINE-DATA-2026",
+  "literature_source_codes": {
+    "a": {
+      "citation": "Brulé, D., et al. (1988). Purine content of selected Canadian food products. Journal of Food Composition and Analysis, 1(2),130-8.",
+      "year": 1988,
+      "country": "Canada",
+      "method": "Reversed-phase HPLC"
+    },
+    "b": {
+      "citation": "Kaneko, K., et al. (2014). Total purine and purine base content of common foodstuffs for facilitating nutritional therapy for gout and hyperuricemia. Biological and Pharmaceutical Bulletin, 37(5), 709-21.",
+      "year": 2014,
+      "country": "Japan",
+      "method": "Enzyme treatment; HPLC"
+    },
+    "c": {
+      "citation": "Qu, X., et al. (2017). Determination of four different purines and their content change in seafood by high‐performance liquid chromatography. Journal of the Science of Food and Agriculture, 97(2), 520-5.",
+      "year": 2017,
+      "country": "China",
+      "method": "HPLC"
+    },
+    "d": {
+      "citation": "Kaneko, K., et al. (2008). Purine contents of soybean-derived foods and selected Japanese vegetables and mushrooms. Nucleosides, Nucleotides, and Nucleic Acids, 27(6-7), 628-30.",
+      "year": 2008,
+      "country": "Japan",
+      "method": "Enzyme treatment; HPLC"
+    },
+    "e": {
+      "citation": "Clifford, A.J., & Story, D.L. (1976). Levels of purines in foods and their metabolic effects in rats. The Journal of Nutrition, 106(3), 435-42.",
+      "year": 1976,
+      "country": "USA",
+      "method": "HPLC cation exchange"
+    },
+    "f": {
+      "citation": "Havlik, J.,et al. (2010). Dietary purines in vegetarian meat analogues. Journal of the Science of Food and Agriculture, 90(14), 2352-7.",
+      "year": 2010,
+      "country": "Czech Republic, Vietnam, Great Britain",
+      "method": "Reversed-phase HPLC"
+    },
+    "g": {
+      "citation": "Sarwar, G., et al. (1985). Purine content and protein quality of mechanically separated poultry meat products produced in Canada. Canadian Institute of Food Science and Technology Journal, 18(3), 251-5.",
+      "year": 1985,
+      "country": "Canada",
+      "method": "Reversed-phase HPLC"
+    },
+    "h": {
+      "citation": "Young, L.L. Effect of stewing on purine content of broiler tissues. (1983). Journal of Food Science, 48(1), 315-6.",
+      "year": 1983,
+      "country": "USA",
+      "method": "HPLC cation exchange"
+    },
+    "i": {
+      "citation": "Young, L.L. Evaluation of four purine compounds in poultry products. (1980). Journal of Food Science, 45(4), 1064-5.",
+      "year": 1980,
+      "country": "USA",
+      "method": "HPLC cation exchange"
+    },
+    "j": {
+      "citation": "Young, L.L. Purine content of raw and roasted chicken broiler meat. (1982). Journal of Food Science, 47(4), 1374-5.",
+      "year": 1982,
+      "country": "USA",
+      "method": "HPLC cation exchange"
+    },
+    "k": {
+      "citation": "Fukuuchi, T., et al. (2013). A simple HPLC method for determining the purine content of beer and beer-like alcoholic beverages. Analytical Sciences, 29(5), 511-7.",
+      "year": 2013,
+      "country": "Japan",
+      "method": "Enzyme treatment; HPLC"
+    },
+    "l": {
+      "citation": "Kaneko, K.,et al. (2009). Determination of purine contents of alcoholic beverages using high performance liquid chromatography. Biomedical Chromatography, 23(8), 858-64.",
+      "year": 2009,
+      "country": "Japan",
+      "method": "HPLC"
+    },
+    "m": {
+      "citation": "Klampfl, C.W., et al. (2002). Determination of purines and pyrimidines in beer samples by capillary zone electrophoresis. Analytica Chimica Acta, 454(2), 185-91.",
+      "year": 2002,
+      "country": "Austria, Hungary, Romania, Poland",
+      "method": "Capillary zone electrophoresis"
+    },
+    "n": {
+      "citation": "Kaneko, K., et al. (2020). Determination of total purine and purine base content of 80 food products to aid nutritional therapy for gout and hyperuricemia. Nucleosides, Nucleotides, and Nucleic Acids, 39(10-12), 1449-57.",
+      "year": 2020,
+      "country": "Japan",
+      "method": "Enzyme treatment; HPLC"
+    }
+  }
+}

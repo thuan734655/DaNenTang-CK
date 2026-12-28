@@ -1,0 +1,21 @@
+name: nutriguard-cat01
+services:
+  postgres:
+    image: postgres@sha256:160c9d77c84f677c94b26bd4756374f9e5a482a2d225b727776e4d8ad864bf58
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?required}
+      MIGRATION_PASSWORD: ${MIGRATION_PASSWORD:?required}
+      APP_PASSWORD: ${APP_PASSWORD:?required}
+      POSTGRES_INITDB_ARGS: --encoding=UTF8
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql
+      - ./infra/postgres/init.sh:/docker-entrypoint-initdb.d/01-init.sh:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-d", "ng_catalog", "-U", "ng_migrate"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+volumes:
+  pgdata: {}

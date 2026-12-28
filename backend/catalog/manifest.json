@@ -1,0 +1,21 @@
+{
+  "verified-vn": {
+    "version": "1",
+    "files": {
+      "verified-vn/catalog.json": "ff325c1454bf0aea6108a8584fadf6d0bf5ae4784d50d3955b102b72a17bd313",
+      "verified-vn/sources.json": "023bfc54191ec74e0f7f0560cd086e5a3dc44e9f7b185cb828287a3edf44fbf0"
+    }
+  },
+  "off": {
+    "version": "1",
+    "files": {
+      "external/open-food-facts/snapshot.json": "a59078a856ba4ba2f212f1ddd4fdd8e2448be4c64a188544e8586367b7bd8cd9"
+    }
+  },
+  "demo": {
+    "version": "1",
+    "files": {
+      "demo/catalog.json": "e776d08440566d8bece8302125231d23c2029cf3308179fc9991cb782359e95f"
+    }
+  }
+}

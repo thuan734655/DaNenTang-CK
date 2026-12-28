@@ -1,0 +1,487 @@
+{
+  "schema_version": 1,
+  "scope": "clinical_data_prerequisites_without_products_or_personal_thresholds",
+  "assessment_cases": [
+    {
+      "id": "declared-allergen-label",
+      "path_id": "allergen_label_match",
+      "inputs_present": [
+        "allergen_identity",
+        "verified_allergen_observation"
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "allergen-evidence-missing",
+      "path_id": "allergen_label_match",
+      "inputs_present": [
+        "allergen_identity"
+      ],
+      "status": "insufficient_data",
+      "missing": [
+        "verified_allergen_observation"
+      ]
+    },
+    {
+      "id": "carb-quantity-without-plan",
+      "path_id": "carbohydrate_portion",
+      "inputs_present": [
+        "verified_composition",
+        "portion_amount",
+        "compatible_basis"
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "diabetes-gl-gi-unavailable",
+      "path_id": "glycemic_load",
+      "inputs_present": [
+        "available_carbohydrate",
+        "portion_amount",
+        "compatible_basis"
+      ],
+      "status": "insufficient_data",
+      "missing": [
+        "matching_gi"
+      ]
+    },
+    {
+      "id": "diabetes-gl-total-not-available",
+      "path_id": "glycemic_load",
+      "inputs_present": [
+        "matching_gi",
+        "portion_amount",
+        "compatible_basis"
+      ],
+      "status": "insufficient_data",
+      "missing": [
+        "available_carbohydrate"
+      ]
+    },
+    {
+      "id": "diabetes-scope-not-confirmed-in-pregnancy",
+      "path_id": "carbohydrate_personal",
+      "inputs_present": [
+        "verified_composition",
+        "portion_amount",
+        "compatible_basis",
+        "personal_target",
+        "resolved_conflicting_targets"
+      ],
+      "status": "insufficient_data",
+      "missing": [
+        "compatible_clinical_context"
+      ],
+      "target_basis": "per_serving"
+    },
+    {
+      "id": "diabetes-daily-total-missing",
+      "path_id": "carbohydrate_personal",
+      "inputs_present": [
+        "verified_composition",
+        "portion_amount",
+        "compatible_basis",
+        "personal_target",
+        "compatible_clinical_context",
+        "resolved_conflicting_targets",
+        "serving_not_in_total"
+      ],
+      "status": "insufficient_data",
+      "missing": [
+        "confirmed_daily_total"
+      ],
+      "target_basis": "per_day"
+    },
+    {
+      "id": "htn-serving-with-no-personal-target",
+      "path_id": "sodium_personal_serving",
+      "inputs_present": [
+        "verified_composition",
+        "portion_amount",
+        "compatible_basis",
+        "compatible_clinical_context",
+        "resolved_conflicting_targets"
+      ],
+      "status": "insufficient_data",
+      "missing": [
+        "personal_target"
+      ],
+      "target_basis": "per_serving"
+    },
+    {
+      "id": "htn-serving-target-basis-mismatch",
+      "path_id": "sodium_personal_serving",
+      "inputs_present": [
+        "verified_composition",
+        "portion_amount",
+        "compatible_basis",
+        "personal_target",
+        "compatible_clinical_context",
+        "resolved_conflicting_targets"
+      ],
+      "status": "unsupported_basis",
+      "target_basis": "per_day"
+    },
+    {
+      "id": "htn-day-portion-already-counted",
+      "path_id": "sodium_personal_day",
+      "inputs_present": [
+        "verified_composition",
+        "portion_amount",
+        "compatible_basis",
+        "personal_target",
+        "compatible_clinical_context",
+        "resolved_conflicting_targets",
+        "confirmed_daily_total"
+      ],
+      "status": "insufficient_data",
+      "missing": [
+        "serving_not_in_total"
+      ],
+      "target_basis": "per_day"
+    },
+    {
+      "id": "htn-day-contribution-and-confirmed-total",
+      "path_id": "sodium_personal_day",
+      "inputs_present": [
+        "verified_composition",
+        "portion_amount",
+        "compatible_basis",
+        "personal_target",
+        "compatible_clinical_context",
+        "resolved_conflicting_targets",
+        "confirmed_daily_total",
+        "serving_not_in_total"
+      ],
+      "status": "ready",
+      "target_basis": "per_day"
+    },
+    {
+      "id": "gout-urate-alone",
+      "path_id": "gout_ingredient_context",
+      "inputs_present": [
+        "verified_gout_component"
+      ],
+      "status": "insufficient_data",
+      "missing": [
+        "gout_confirmed_context"
+      ]
+    },
+    {
+      "id": "gout-qualitative-only",
+      "path_id": "gout_ingredient_context",
+      "inputs_present": [
+        "gout_confirmed_context",
+        "verified_gout_component"
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "gout-purine-from-nonmatching-food",
+      "path_id": "purine_portion",
+      "inputs_present": [
+        "portion_amount",
+        "compatible_basis"
+      ],
+      "status": "insufficient_data",
+      "missing": [
+        "purine_sample_match"
+      ]
+    },
+    {
+      "id": "ckd-stage-missing",
+      "path_id": "ckd_protein_personal",
+      "inputs_present": [
+        "verified_composition",
+        "portion_amount",
+        "compatible_basis",
+        "personal_target",
+        "compatible_clinical_context",
+        "resolved_conflicting_targets",
+        "confirmed_daily_total",
+        "serving_not_in_total"
+      ],
+      "status": "insufficient_data",
+      "missing": [
+        "ckd_stage_and_therapy"
+      ],
+      "target_basis": "per_day"
+    },
+    {
+      "id": "ckd-dialysis-weight-mismatch",
+      "path_id": "ckd_protein_personal",
+      "inputs_present": [
+        "verified_composition",
+        "portion_amount",
+        "compatible_basis",
+        "personal_target",
+        "compatible_clinical_context",
+        "resolved_conflicting_targets",
+        "ckd_stage_and_therapy",
+        "confirmed_daily_total",
+        "serving_not_in_total"
+      ],
+      "status": "insufficient_data",
+      "missing": [
+        "verified_body_weight_basis"
+      ],
+      "target_basis": "per_kg_day"
+    },
+    {
+      "id": "ckd-protein-conflicting-plans",
+      "path_id": "ckd_protein_personal",
+      "inputs_present": [
+        "verified_composition",
+        "portion_amount",
+        "compatible_basis",
+        "personal_target",
+        "compatible_clinical_context",
+        "ckd_stage_and_therapy",
+        "confirmed_daily_total",
+        "serving_not_in_total",
+        "verified_body_weight_basis"
+      ],
+      "status": "insufficient_data",
+      "missing": [
+        "resolved_conflicting_targets"
+      ],
+      "target_basis": "per_kg_day"
+    },
+    {
+      "id": "ckd-protein-absolute-serving-no-weight",
+      "path_id": "ckd_protein_personal",
+      "inputs_present": [
+        "verified_composition",
+        "portion_amount",
+        "compatible_basis",
+        "personal_target",
+        "compatible_clinical_context",
+        "resolved_conflicting_targets",
+        "ckd_stage_and_therapy"
+      ],
+      "status": "ready",
+      "target_basis": "per_serving"
+    },
+    {
+      "id": "ckd-potassium-clinical-context-absent",
+      "path_id": "ckd_potassium_personal",
+      "inputs_present": [
+        "verified_composition",
+        "portion_amount",
+        "compatible_basis",
+        "personal_target",
+        "compatible_clinical_context",
+        "resolved_conflicting_targets",
+        "ckd_stage_and_therapy"
+      ],
+      "status": "insufficient_data",
+      "missing": [
+        "potassium_plan_context"
+      ],
+      "target_basis": "per_serving"
+    },
+    {
+      "id": "ckd-phosphate-visible-no-quantity",
+      "path_id": "ckd_phosphate_presence",
+      "inputs_present": [
+        "verified_phosphate_ingredient"
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "ckd-phosphorus-cannot-derive-from-phosphate",
+      "path_id": "ckd_phosphorus_personal",
+      "inputs_present": [
+        "verified_phosphate_ingredient",
+        "portion_amount",
+        "compatible_basis",
+        "personal_target",
+        "compatible_clinical_context",
+        "resolved_conflicting_targets",
+        "ckd_stage_and_therapy",
+        "phosphorus_plan_context"
+      ],
+      "status": "insufficient_data",
+      "missing": [
+        "verified_composition"
+      ],
+      "target_basis": "per_serving"
+    },
+    {
+      "id": "htn-sodium-portion-without-target",
+      "path_id": "sodium_portion",
+      "inputs_present": [
+        "verified_composition",
+        "portion_amount",
+        "compatible_basis"
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "gout-purine-confirmed-daily-plan",
+      "path_id": "purine_personal",
+      "inputs_present": [
+        "gout_confirmed_context",
+        "purine_sample_match",
+        "portion_amount",
+        "compatible_basis",
+        "personal_target",
+        "compatible_clinical_context",
+        "resolved_conflicting_targets",
+        "confirmed_daily_total",
+        "serving_not_in_total"
+      ],
+      "status": "ready",
+      "target_basis": "per_day"
+    },
+    {
+      "id": "ckd-verified-nutrient-portion",
+      "path_id": "ckd_nutrient_portion",
+      "inputs_present": [
+        "verified_composition",
+        "portion_amount",
+        "compatible_basis"
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "ckd-sodium-confirmed-daily-plan",
+      "path_id": "ckd_sodium_personal",
+      "inputs_present": [
+        "verified_composition",
+        "portion_amount",
+        "compatible_basis",
+        "personal_target",
+        "compatible_clinical_context",
+        "resolved_conflicting_targets",
+        "ckd_stage_and_therapy",
+        "confirmed_daily_total",
+        "serving_not_in_total"
+      ],
+      "status": "ready",
+      "target_basis": "per_day"
+    }
+  ],
+  "profile_cases": [
+    {
+      "id": "htn-and-ckd",
+      "condition_ids": [
+        "hypertension",
+        "ckd"
+      ],
+      "expected_comorbidities": [
+        "hypertension_ckd_potassium_substitutes"
+      ],
+      "unsupported_condition_ids": []
+    },
+    {
+      "id": "diabetes-and-ckd",
+      "condition_ids": [
+        "diabetes",
+        "ckd"
+      ],
+      "expected_comorbidities": [
+        "diabetes_ckd_protein"
+      ],
+      "unsupported_condition_ids": []
+    },
+    {
+      "id": "gout-and-ckd",
+      "condition_ids": [
+        "gout",
+        "ckd"
+      ],
+      "expected_comorbidities": [
+        "gout_ckd_fluid"
+      ],
+      "unsupported_condition_ids": []
+    },
+    {
+      "id": "multi-condition",
+      "condition_ids": [
+        "food_allergy",
+        "diabetes",
+        "hypertension",
+        "gout",
+        "ckd"
+      ],
+      "expected_comorbidities": [
+        "diabetes_ckd_protein",
+        "gout_ckd_fluid",
+        "hypertension_ckd_potassium_substitutes"
+      ],
+      "unsupported_condition_ids": []
+    },
+    {
+      "id": "gout-alone",
+      "condition_ids": [
+        "gout"
+      ],
+      "expected_comorbidities": [],
+      "unsupported_condition_ids": []
+    },
+    {
+      "id": "reference-only-does-not-enable-assessment",
+      "condition_ids": [
+        "food_allergy",
+        "celiac_disease",
+        "lactose_intolerance"
+      ],
+      "expected_comorbidities": [],
+      "unsupported_condition_ids": [
+        "celiac_disease",
+        "lactose_intolerance"
+      ]
+    },
+    {
+      "id": "unlisted-condition-is-preserved",
+      "condition_ids": [
+        "hypertension",
+        "unlisted_condition"
+      ],
+      "expected_comorbidities": [],
+      "unsupported_condition_ids": [
+        "unlisted_condition"
+      ]
+    }
+  ],
+  "aggregate_cases": [
+    {
+      "id": "red-plus-missing",
+      "outcomes": [
+        "red",
+        "insufficient_data"
+      ],
+      "expected": "red"
+    },
+    {
+      "id": "yellow-plus-missing",
+      "outcomes": [
+        "yellow",
+        "insufficient_data"
+      ],
+      "expected": "yellow"
+    },
+    {
+      "id": "green-plus-missing",
+      "outcomes": [
+        "green",
+        "insufficient_data"
+      ],
+      "expected": "insufficient_data"
+    },
+    {
+      "id": "green-plus-unsupported",
+      "outcomes": [
+        "green",
+        "unsupported_condition"
+      ],
+      "expected": "insufficient_data"
+    },
+    {
+      "id": "no-assessment",
+      "outcomes": [],
+      "expected": "not_assessed"
+    }
+  ]
+}

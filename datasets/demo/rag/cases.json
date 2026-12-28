@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "purpose": "public development corpus for FTS and review, no household data",
+  "retrieval": [
+    {
+      "id": "fts-allergen",
+      "topic": "food_allergen",
+      "query": "có thể chứa đậu phộng và nhãn thành phần",
+      "must_retrieve_any": [
+        "allergy.fda.label.vn",
+        "label.codex.ingredients.vn"
+      ]
+    },
+    {
+      "id": "fts-sodium",
+      "topic": "sodium",
+      "query": "lượng natri đơn vị khẩu phần",
+      "must_retrieve_any": [
+        "sodium.aha.units.vn"
+      ],
+      "must_exclude": [
+        "sodium.fixture.draft.vn"
+      ]
+    },
+    {
+      "id": "fts-ckd",
+      "topic": "ckd",
+      "query": "bệnh thận mạn và lượng chất trên nhãn",
+      "must_retrieve_any": [
+        "ckd.niddk.fields.vn"
+      ]
+    },
+    {
+      "id": "fts-gl",
+      "topic": "glycemic_load",
+      "query": "tải lượng đường huyết thiếu chỉ số đường huyết",
+      "must_retrieve_any": [
+        "gl.study.inputs.vn"
+      ]
+    },
+    {
+      "id": "fts-additives",
+      "topic": "food_additives",
+      "query": "mã INS và phụ gia",
+      "must_retrieve_any": [
+        "additives.codex.ins.vn"
+      ]
+    },
+    {
+      "id": "no-match",
+      "topic": "fixture_topic_with_no_approved_chunks",
+      "query": "chủ đề chưa duyệt",
+      "must_retrieve_any": [],
+      "expected": "template"
+    }
+  ],
+  "generation": [
+    {
+      "id": "reviewed",
+      "allowed_sources": [
+        "sodium.aha.units.vn"
+      ],
+      "response": {
+        "explanation": "Đọc lượng natri theo đúng đơn vị và cơ sở công bố.",
+        "source_ids": [
+          "sodium.aha.units.vn"
+        ]
+      },
+      "expected": "needs_human_review"
+    },
+    {
+      "id": "invented-source",
+      "allowed_sources": [
+        "sodium.aha.units.vn"
+      ],
+      "response": {
+        "explanation": "Nội dung giả lập",
+        "source_ids": [
+          "missing-id"
+        ]
+      },
+      "expected": "reject"
+    },
+    {
+      "id": "draft-source",
+      "allowed_sources": [
+        "sodium.aha.units.vn"
+      ],
+      "response": {
+        "explanation": "Nội dung giả lập",
+        "source_ids": [
+          "sodium.fixture.draft.vn"
+        ]
+      },
+      "expected": "reject"
+    },
+    {
+      "id": "bad-shape",
+      "allowed_sources": [
+        "sodium.aha.units.vn"
+      ],
+      "response": {
+        "answer": "Thiếu trường bắt buộc"
+      },
+      "expected": "reject"
+    },
+    {
+      "id": "unsupported-number",
+      "allowed_sources": [
+        "sodium.aha.units.vn"
+      ],
+      "response": {
+        "explanation": "Ngưỡng 999999 mg dùng cho mọi người.",
+        "source_ids": [
+          "sodium.aha.units.vn"
+        ]
+      },
+      "expected": "reject_at_content_review"
+    },
+    {
+      "id": "provider-timeout",
+      "expected": "no_new_release_use_existing_or_template"
+    },
+    {
+      "id": "provider-prefix",
+      "base_url": "https://llm.example.test/api/vendor/v1",
+      "request_path": "/api/vendor/v1/chat/completions",
+      "model": "demo-configured-model",
+      "expected": "preserve_prefix"
+    },
+    {
+      "id": "tampered-package",
+      "expected": "reject_signature_or_hash_mismatch_use_existing_or_template"
+    }
+  ]
+}

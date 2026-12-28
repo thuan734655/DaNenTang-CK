@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "id": "USDA-PURINE-DATA-2026",
+  "release": "3.0",
+  "released_on": "2026-09",
+  "source_url": "https://www.ars.usda.gov/ARSUserFiles/80400535/Data/Purine/PURINEDATABASEANDDATASOURCES2026.xlsx",
+  "documentation_url": "https://www.ars.usda.gov/ARSUserFiles/80400535/Data/Purine/PURINEDATABASEDOCUMENTATION2026.pdf",
+  "source_sha256": "6b0275c17274bd04e19c5a0489963891a673214c550414792912911e923ed3d1",
+  "normalized_file": "usda_purine_2026.jsonl",
+  "included": {
+    "food_rows": 501,
+    "alcoholic_beverage_rows": 15,
+    "food_total_not_detected_rows": 2,
+    "literature_source_codes": 14
+  },
+  "excluded_from_normalized_file": "Ba bảng thực phẩm bổ sung theo đơn vị, khẩu phần và liều ngày vẫn nằm trong workbook gốc. Chúng không phải dữ liệu dùng để đánh giá sản phẩm thực phẩm đóng gói trong SRS.",
+  "use": "research_reference_for_matching_food_sample_only",
+  "automatic_packaged_sku_inference": false,
+  "personal_purine_limit": false,
+  "notes_vi": [
+    "Thực phẩm và đồ uống dùng hai cơ sở đơn vị khác nhau: mg/100 g và mg/100 mL.",
+    "Giữ nguyên tên thực phẩm, trạng thái chế biến, xuất xứ, nghiên cứu và dòng Excel để đối chiếu lại.",
+    "ND là không phát hiện theo giới hạn phương pháp của nguồn, không phải bằng 0. Dấu gạch ngang là không được báo cáo.",
+    "Tổng bốn base purin và uric acid là hai trường khác nhau. Không cộng chúng lại.",
+    "Dòng T1-R156 có tổng nguồn thấp hơn 0,1 mg/100 g so với tổng bốn số base đã hiển thị. Giữ giá trị nguồn và ghi sai khác do độ chính xác hiển thị."
+  ]
+}

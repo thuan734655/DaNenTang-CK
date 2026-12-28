@@ -1,0 +1,102 @@
+[
+  {
+    "id": "allergy.fda.label.vn",
+    "version": 1,
+    "status": "approved_fixture",
+    "topic": "food_allergen",
+    "language": "vi",
+    "source_url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+    "source_scope": "Thông tin FDA về khai báo dị nguyên",
+    "text": "Nhãn thành phần và dòng khai báo dị nguyên giúp xác định chất đã được công bố. Dòng có thể chứa có thể phản ánh nguy cơ tiếp xúc chéo. Nếu chưa đọc đủ vùng nhãn liên quan, ứng dụng chỉ có thể nêu phần còn thiếu."
+  },
+  {
+    "id": "label.codex.ingredients.vn",
+    "version": 1,
+    "status": "approved_fixture",
+    "topic": "food_allergen",
+    "language": "vi",
+    "source_url": "https://www.fao.org/fao-who-codexalimentarius/codex-texts/all-standards/en/",
+    "source_scope": "Danh mục Codex, tra CXS 1-1985",
+    "text": "Khi xử lý thực phẩm đóng gói, cần giữ tên thành phần, khai báo dị nguyên và phạm vi thông tin đã quan sát."
+  },
+  {
+    "id": "label.vn.nutrition.vn",
+    "version": 1,
+    "status": "approved_fixture",
+    "topic": "label_reading",
+    "language": "vi",
+    "source_url": "https://vanban.chinhphu.vn/?classid=1&docid=209434&pageid=27160",
+    "source_scope": "Thông tư 29/2023/TT-BYT",
+    "text": "Khi đọc bảng dinh dưỡng, cần giữ nguyên số liệu, đơn vị và cơ sở công bố. Với một khẩu phần khác, chỉ quy đổi khi có đủ thông tin định lượng phù hợp."
+  },
+  {
+    "id": "sodium.aha.units.vn",
+    "version": 1,
+    "status": "approved_fixture",
+    "topic": "sodium",
+    "language": "vi",
+    "source_url": "https://www.heart.org/en/healthy-living/healthy-eating/eat-smart/sodium/sodium-and-salt/",
+    "source_scope": "Giải thích khác biệt giữa natri và muối",
+    "text": "Đọc giá trị natri theo đúng đơn vị và cơ sở công bố. Khẩu phần khác nhau làm thay đổi lượng natri được tính cho cùng sản phẩm."
+  },
+  {
+    "id": "diabetes.niddk.carb.vn",
+    "version": 1,
+    "status": "approved_fixture",
+    "topic": "carbohydrate",
+    "language": "vi",
+    "source_url": "https://www.niddk.nih.gov/health-information/diabetes/overview/healthy-living-with-diabetes",
+    "source_scope": "Thông tin chung về carbohydrate",
+    "text": "Theo dõi lượng carbohydrate có thể hỗ trợ lập kế hoạch bữa ăn. Lượng carbohydrate trên nhãn cần được đọc cùng cơ sở công bố."
+  },
+  {
+    "id": "gl.study.inputs.vn",
+    "version": 1,
+    "status": "approved_fixture",
+    "topic": "glycemic_load",
+    "language": "vi",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8625555/",
+    "source_scope": "Nghiên cứu về cách ước tính GL",
+    "text": "Tải lượng đường huyết phụ thuộc vào chỉ số đường huyết và lượng carbohydrate khả dụng. Nếu thiếu dữ liệu phù hợp, trình bày lượng đọc được và nêu rõ phần chưa ước tính được."
+  },
+  {
+    "id": "ckd.niddk.fields.vn",
+    "version": 1,
+    "status": "approved_fixture",
+    "topic": "ckd",
+    "language": "vi",
+    "source_url": "https://www.niddk.nih.gov/health-information/kidney-disease/chronic-kidney-disease-ckd/healthy-eating-adults-chronic-kidney-disease",
+    "source_scope": "Dinh dưỡng trong bệnh thận mạn",
+    "text": "Các mục theo dõi phụ thuộc thông tin sức khỏe và mục tiêu đã được xác định. Đối chiếu định lượng một chất cần số liệu và đơn vị cho khẩu phần đang xét."
+  },
+  {
+    "id": "gout.acr.scope.vn",
+    "version": 1,
+    "status": "approved_fixture",
+    "topic": "gout",
+    "language": "vi",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10563586/",
+    "source_scope": "Hướng dẫn ACR 2020 về gout",
+    "text": "Tài liệu về gout có các khuyến nghị dinh dưỡng theo bối cảnh. Nếu danh sách thành phần không công bố lượng chất cần xét, ứng dụng ghi rõ phần chưa xác định."
+  },
+  {
+    "id": "additives.codex.ins.vn",
+    "version": 1,
+    "status": "approved_fixture",
+    "topic": "food_additives",
+    "language": "vi",
+    "source_url": "https://www.fao.org/fao-who-codexalimentarius/codex-texts/all-standards/en/",
+    "source_scope": "Danh mục Codex, tra CXG 36-1989",
+    "text": "Mã INS hỗ trợ đối chiếu định danh phụ gia. Mã trên danh sách thành phần không cho biết lượng phụ gia trong khẩu phần."
+  },
+  {
+    "id": "sodium.fixture.draft.vn",
+    "version": 2,
+    "status": "draft_fixture",
+    "topic": "sodium",
+    "language": "vi",
+    "source_url": "https://www.heart.org/en/healthy-living/healthy-eating/eat-smart/sodium/sodium-and-salt/",
+    "source_scope": "Giải thích khác biệt giữa natri và muối",
+    "text": "Đoạn nháp giả lập cho ca lọc trạng thái."
+  }
+]

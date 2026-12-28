@@ -1,0 +1,527 @@
+{
+  "schema_version": 1,
+  "description_vi": "Từ điển nhận diện cụm từ trên nhãn, không xác nhận dị nguyên vắng mặt.",
+  "definitions": [
+    {
+      "id": "contains",
+      "terms": [
+        "có chứa",
+        "chứa",
+        "contains"
+      ],
+      "source_ids": [
+        "FDA-ALLERGY"
+      ]
+    },
+    {
+      "id": "may_contain",
+      "terms": [
+        "có thể chứa",
+        "may contain"
+      ],
+      "source_ids": [
+        "FDA-ALLERGY"
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "milk",
+      "label_vi": "sữa",
+      "terms": [
+        "sữa",
+        "sữa bò",
+        "sữa bột",
+        "đạm sữa",
+        "protein sữa",
+        "casein (sữa)",
+        "whey (sữa)",
+        "milk",
+        "milk powder",
+        "milk protein",
+        "casein (milk)",
+        "whey (milk)",
+        "cow's milk"
+      ],
+      "source_ids": [
+        "FDA-ALLERGY",
+        "CODEX-CXC-80"
+      ],
+      "jurisdiction": "US FDA group classification; Codex and FDA label examples; Vietnamese terms are editorial aliases",
+      "matching": "whole_term_in_relevant_label_section",
+      "infer_absence": false
+    },
+    {
+      "id": "egg",
+      "label_vi": "trứng",
+      "terms": [
+        "trứng",
+        "trứng gà",
+        "lòng trắng trứng",
+        "egg",
+        "eggs",
+        "egg white"
+      ],
+      "source_ids": [
+        "FDA-ALLERGY"
+      ],
+      "jurisdiction": "US FDA group classification; Vietnamese terms are editorial aliases",
+      "matching": "whole_term_in_relevant_label_section",
+      "infer_absence": false
+    },
+    {
+      "id": "fish",
+      "label_vi": "cá",
+      "terms": [
+        "cá",
+        "fish"
+      ],
+      "source_ids": [
+        "FDA-ALLERGY"
+      ],
+      "jurisdiction": "US FDA group classification; Vietnamese terms are editorial aliases",
+      "matching": "whole_term_in_relevant_label_section",
+      "infer_absence": false
+    },
+    {
+      "id": "crustacean",
+      "label_vi": "giáp xác",
+      "terms": [
+        "giáp xác",
+        "tôm",
+        "cua",
+        "tôm hùm",
+        "crustacean",
+        "shrimp",
+        "crab",
+        "lobster"
+      ],
+      "source_ids": [
+        "FDA-ALLERGY"
+      ],
+      "jurisdiction": "US FDA group classification; Vietnamese terms are editorial aliases",
+      "matching": "whole_term_in_relevant_label_section",
+      "infer_absence": false
+    },
+    {
+      "id": "tree_nut",
+      "label_vi": "hạt cây",
+      "terms": [
+        "hạt cây",
+        "tree nuts",
+        "tree nut"
+      ],
+      "source_ids": [
+        "FDA-ALLERGY"
+      ],
+      "jurisdiction": "US FDA group classification; Vietnamese terms are editorial aliases",
+      "matching": "whole_term_in_relevant_label_section",
+      "infer_absence": false
+    },
+    {
+      "id": "wheat",
+      "label_vi": "lúa mì",
+      "terms": [
+        "lúa mì",
+        "bột mì",
+        "bột lúa mì",
+        "wheat",
+        "wheat flour"
+      ],
+      "source_ids": [
+        "FDA-ALLERGY"
+      ],
+      "jurisdiction": "US FDA group classification; Vietnamese terms are editorial aliases",
+      "matching": "whole_term_in_relevant_label_section",
+      "infer_absence": false
+    },
+    {
+      "id": "peanut",
+      "label_vi": "đậu phộng",
+      "terms": [
+        "đậu phộng",
+        "lạc",
+        "đậu lạc",
+        "peanut",
+        "peanuts",
+        "groundnut"
+      ],
+      "source_ids": [
+        "FDA-ALLERGY"
+      ],
+      "jurisdiction": "US FDA group classification; Vietnamese terms are editorial aliases",
+      "matching": "whole_term_in_relevant_label_section",
+      "infer_absence": false
+    },
+    {
+      "id": "soy",
+      "label_vi": "đậu nành",
+      "terms": [
+        "đậu nành",
+        "sữa đậu nành",
+        "đậu tương",
+        "soy",
+        "soy milk",
+        "soybean milk",
+        "soya",
+        "soybean",
+        "soybeans"
+      ],
+      "source_ids": [
+        "FDA-ALLERGY"
+      ],
+      "jurisdiction": "US FDA group classification; Vietnamese terms are editorial aliases",
+      "matching": "whole_term_in_relevant_label_section",
+      "infer_absence": false
+    },
+    {
+      "id": "sesame",
+      "label_vi": "mè",
+      "terms": [
+        "mè",
+        "vừng",
+        "hạt mè",
+        "hạt vừng",
+        "sesame",
+        "sesame seed"
+      ],
+      "source_ids": [
+        "FDA-ALLERGY"
+      ],
+      "jurisdiction": "US FDA group classification; Vietnamese terms are editorial aliases",
+      "matching": "whole_term_in_relevant_label_section",
+      "infer_absence": false
+    }
+  ],
+  "separately_tracked": [
+    {
+      "id": "coconut",
+      "label_vi": "dừa",
+      "terms": [
+        "dừa",
+        "coconut"
+      ],
+      "source_ids": [
+        "FDA-ALLERGY-FAQ-5"
+      ],
+      "major_us_fda": false
+    }
+  ],
+  "additional_groups": [
+    {
+      "id": "rye",
+      "label_vi": "lúa mạch đen",
+      "terms": [
+        "lúa mạch đen",
+        "rye"
+      ],
+      "source_ids": [
+        "CODEX-CXS-1-2024"
+      ],
+      "locator": "4.2.1.4",
+      "scope": "candidate_terms_only",
+      "infer_absence": false
+    },
+    {
+      "id": "barley",
+      "label_vi": "đại mạch",
+      "terms": [
+        "đại mạch",
+        "lúa mạch",
+        "barley"
+      ],
+      "source_ids": [
+        "CODEX-CXS-1-2024"
+      ],
+      "locator": "4.2.1.4",
+      "scope": "candidate_terms_only",
+      "infer_absence": false
+    },
+    {
+      "id": "buckwheat",
+      "label_vi": "kiều mạch",
+      "terms": [
+        "kiều mạch",
+        "tam giác mạch",
+        "buckwheat"
+      ],
+      "source_ids": [
+        "CODEX-CXS-1-2024"
+      ],
+      "locator": "4.2.1.5",
+      "scope": "candidate_terms_only",
+      "infer_absence": false
+    },
+    {
+      "id": "celery",
+      "label_vi": "cần tây",
+      "terms": [
+        "cần tây",
+        "celery",
+        "celeriac"
+      ],
+      "source_ids": [
+        "CODEX-CXS-1-2024"
+      ],
+      "locator": "4.2.1.5",
+      "scope": "candidate_terms_only",
+      "infer_absence": false
+    },
+    {
+      "id": "oats",
+      "label_vi": "yến mạch",
+      "terms": [
+        "yến mạch",
+        "oats",
+        "oat"
+      ],
+      "source_ids": [
+        "CODEX-CXS-1-2024"
+      ],
+      "locator": "4.2.1.5",
+      "scope": "candidate_terms_only",
+      "infer_absence": false
+    },
+    {
+      "id": "lupin",
+      "label_vi": "đậu lupin",
+      "terms": [
+        "đậu lupin",
+        "lupin",
+        "lupine"
+      ],
+      "source_ids": [
+        "CODEX-CXS-1-2024"
+      ],
+      "locator": "4.2.1.5",
+      "scope": "candidate_terms_only",
+      "infer_absence": false
+    },
+    {
+      "id": "mustard",
+      "label_vi": "mù tạt",
+      "terms": [
+        "mù tạt",
+        "hạt mù tạt",
+        "mustard seed",
+        "mustard"
+      ],
+      "source_ids": [
+        "CODEX-CXS-1-2024"
+      ],
+      "locator": "4.2.1.5",
+      "scope": "candidate_terms_only",
+      "infer_absence": false
+    },
+    {
+      "id": "sulfite",
+      "label_vi": "sulfite",
+      "terms": [
+        "sulfite",
+        "sulphite",
+        "sunfit",
+        "sulfur dioxide",
+        "sulphur dioxide",
+        "lưu huỳnh dioxide"
+      ],
+      "source_ids": [
+        "CODEX-CXS-1-2024"
+      ],
+      "locator": "4.2.1.7",
+      "scope": "candidate_terms_only",
+      "infer_absence": false
+    },
+    {
+      "id": "mollusk",
+      "label_vi": "nhuyễn thể",
+      "terms": [
+        "nhuyễn thể",
+        "mollusc",
+        "mollusk",
+        "mực",
+        "bạch tuộc",
+        "hàu",
+        "nghêu",
+        "sò",
+        "trai biển",
+        "ốc"
+      ],
+      "source_ids": [
+        "EU-1169-ANNEX-II"
+      ],
+      "locator": "Phụ lục II mục 14",
+      "scope": "candidate_terms_only",
+      "infer_absence": false
+    },
+    {
+      "id": "almond",
+      "label_vi": "hạnh nhân",
+      "terms": [
+        "hạnh nhân",
+        "hạt hạnh nhân",
+        "almond"
+      ],
+      "source_ids": [
+        "CODEX-CXS-1-2024"
+      ],
+      "locator": "4.2.1.4",
+      "scope": "candidate_terms_only",
+      "parent_candidate_id": "tree_nut",
+      "infer_absence": false
+    },
+    {
+      "id": "cashew",
+      "label_vi": "hạt điều",
+      "terms": [
+        "hạt điều",
+        "cashew",
+        "cashew nut"
+      ],
+      "source_ids": [
+        "CODEX-CXS-1-2024"
+      ],
+      "locator": "4.2.1.4",
+      "scope": "candidate_terms_only",
+      "parent_candidate_id": "tree_nut",
+      "infer_absence": false
+    },
+    {
+      "id": "hazelnut",
+      "label_vi": "hạt phỉ",
+      "terms": [
+        "hạt phỉ",
+        "hazelnut"
+      ],
+      "source_ids": [
+        "CODEX-CXS-1-2024"
+      ],
+      "locator": "4.2.1.4",
+      "scope": "candidate_terms_only",
+      "parent_candidate_id": "tree_nut",
+      "infer_absence": false
+    },
+    {
+      "id": "pecan",
+      "label_vi": "hạt pecan",
+      "terms": [
+        "hạt pecan",
+        "pecan"
+      ],
+      "source_ids": [
+        "CODEX-CXS-1-2024"
+      ],
+      "locator": "4.2.1.4",
+      "scope": "candidate_terms_only",
+      "parent_candidate_id": "tree_nut",
+      "infer_absence": false
+    },
+    {
+      "id": "pistachio",
+      "label_vi": "hạt dẻ cười",
+      "terms": [
+        "hạt dẻ cười",
+        "hạt hồ trăn",
+        "pistachio"
+      ],
+      "source_ids": [
+        "CODEX-CXS-1-2024"
+      ],
+      "locator": "4.2.1.4",
+      "scope": "candidate_terms_only",
+      "parent_candidate_id": "tree_nut",
+      "infer_absence": false
+    },
+    {
+      "id": "walnut",
+      "label_vi": "hạt óc chó",
+      "terms": [
+        "hạt óc chó",
+        "walnut"
+      ],
+      "source_ids": [
+        "CODEX-CXS-1-2024"
+      ],
+      "locator": "4.2.1.4",
+      "scope": "candidate_terms_only",
+      "parent_candidate_id": "tree_nut",
+      "infer_absence": false
+    },
+    {
+      "id": "brazil_nut",
+      "label_vi": "hạt Brazil",
+      "terms": [
+        "hạt brazil",
+        "brazil nut"
+      ],
+      "source_ids": [
+        "CODEX-CXS-1-2024"
+      ],
+      "locator": "4.2.1.5",
+      "scope": "candidate_terms_only",
+      "parent_candidate_id": "tree_nut",
+      "infer_absence": false
+    },
+    {
+      "id": "macadamia",
+      "label_vi": "hạt mắc ca",
+      "terms": [
+        "hạt mắc ca",
+        "hạt macca",
+        "macadamia",
+        "macadamia nut"
+      ],
+      "source_ids": [
+        "CODEX-CXS-1-2024"
+      ],
+      "locator": "4.2.1.5",
+      "scope": "candidate_terms_only",
+      "parent_candidate_id": "tree_nut",
+      "infer_absence": false
+    },
+    {
+      "id": "pine_nut",
+      "label_vi": "hạt thông",
+      "terms": [
+        "hạt thông",
+        "pine nut"
+      ],
+      "source_ids": [
+        "CODEX-CXS-1-2024"
+      ],
+      "locator": "4.2.1.5",
+      "scope": "candidate_terms_only",
+      "parent_candidate_id": "tree_nut",
+      "infer_absence": false
+    }
+  ],
+  "do_not_infer": [
+    {
+      "term": "bột kem thực vật",
+      "reason_vi": "Tên nhóm không xác định được thành phần sữa hay tình trạng nhiễm chéo."
+    },
+    {
+      "term": "hương phô mai",
+      "reason_vi": "Dữ liệu hương vị không đủ để xác định protein sữa."
+    },
+    {
+      "term": "hải sản",
+      "reason_vi": "Chưa xác định nhóm cá, giáp xác hay nhuyễn thể."
+    },
+    {
+      "term": "hạt",
+      "reason_vi": "Chưa xác định đậu phộng hay hạt cây hoặc tên loài."
+    },
+    {
+      "term": "gluten",
+      "reason_vi": "Từ gluten không xác định riêng lúa mì."
+    },
+    {
+      "term": "hương vị hạt",
+      "reason_vi": "Thông tin hương vị thiếu bằng chứng định danh nguyên liệu."
+    },
+    {
+      "term": "lactose",
+      "reason_vi": "Theo dõi bất dung nạp lactose và dị ứng sữa theo mục đã khai báo."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "expo": {
+    "name": "NutriGuard AI",
+    "slug": "nutriguard-ai",
+    "scheme": "nutriguard",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "vn.nutriguard.ai",
+      "infoPlist": {
+        "NSLocalNetworkUsageDescription": "NutriGuard AI cần kết nối với máy chủ demo trên cùng mạng Wi-Fi.",
+        "NSCameraUsageDescription": "NutriGuard AI cần quyền camera để quét mã vạch sản phẩm và chụp bổ sung nhãn thực phẩm."
+      }
+    },
+    "android": {
+      "package": "vn.nutriguard.ai",
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO"
+      ]
+    },
+    "plugins": [
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "NutriGuard AI cần quyền camera để quét mã vạch sản phẩm và chụp bổ sung nhãn thực phẩm."
+        }
+      ],
+      [
+        "expo-sqlite",
+        {
+          "enableFTS": true
+        }
+      ],
+      "expo-secure-store",
+      "expo-asset",
+      "expo-web-browser",
+      "onnxruntime-react-native",
+      "./plugins/withOnnxruntimePackage",
+      "expo-font"
+    ],
+    "extra": {
+      "apiBaseUrl": "http://10.0.2.2:8000",
+      "eas": {
+        "projectId": "332f3066-890c-4004-b8c8-28a9e93170a9"
+      }
+    }
+  }
+}

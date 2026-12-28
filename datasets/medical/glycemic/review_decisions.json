@@ -1,0 +1,639 @@
+{
+  "schema_version": 1,
+  "checked_on": "2026-12-07",
+  "clinical_approval": false,
+  "original_compendium_unchanged": true,
+  "evidence_files": [
+    {
+      "path": "evidence/PMC5946234.xml",
+      "sha256": "4b825f3a1c12a44f2163712ad75223d09e8bfcd8eb667f503ce003a5f0200939",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5946234/fullTextXML",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "evidence/PMC6024783.xml",
+      "sha256": "fd26ffbdfcb8a9f3ad4708078020712605883c73bcc802e91be4e7729f97207d",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6024783/fullTextXML",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "evidence/PMC7353363.xml",
+      "sha256": "39f43335a4e007f07491ae0faa2c8b59e846f1f832d68e1839db48d88463154c",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7353363/fullTextXML",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "groups": [
+    {
+      "reference_id": "CR105",
+      "review_level": "primary_full_text_checked",
+      "finding_vi": "14 dòng khớp bảng GI; tác giả dùng glucose làm mẫu số. Cơm là đối chứng phụ; theo dõi đến 240 phút không có nghĩa lấy AUC 240 phút để tính GI.",
+      "evidence": [
+        {
+          "url": "https://doi.org/10.3390/nu10060694",
+          "locator": "Statistical analysis; Table 4"
+        }
+      ],
+      "scale": "glucose",
+      "eligibility": "candidate_requires_food_match"
+    },
+    {
+      "reference_id": "CR106",
+      "review_level": "primary_methods_checked_numeric_from_compendium",
+      "finding_vi": "Phương pháp gốc định nghĩa GI theo glucose; cơm là đối chứng phụ. Số ô vẫn lấy theo compendium, chưa đối chiếu riêng từng ô Table4 gốc.",
+      "evidence": [
+        {
+          "url": "https://doi.org/10.1017/S0007114518002489",
+          "locator": "Statistical analysis, GI definition from iAUC 0–120 compared to glucose"
+        }
+      ],
+      "primary_source_to_check": "https://doi.org/10.1017/S0007114518002489",
+      "eligibility": "candidate_requires_food_match",
+      "scale": "glucose"
+    },
+    {
+      "reference_id": "CR107",
+      "review_level": "primary_methods_checked_numeric_from_compendium",
+      "finding_vi": "Phương pháp gốc định nghĩa GI từ iAUC 0–120 phút so glucose; cơm là đối chứng phụ. Chỉ xác minh thang/phương pháp ở lần này, số từng ô giữ theo compendium.",
+      "evidence": [
+        {
+          "url": "https://doi.org/10.3390/nu11030634",
+          "locator": "Methods 2.5; preparation 2.2"
+        }
+      ],
+      "scale": "glucose",
+      "eligibility": "candidate_requires_food_match"
+    },
+    {
+      "reference_id": "CR108",
+      "review_level": "primary_full_text_checked",
+      "finding_vi": "Bài gốc định nghĩa bánh mì trắng = 100. Giữ năm dòng ở thang bánh mì; phân loại GI trong bài không làm chúng thành thang glucose.",
+      "evidence": [
+        {
+          "url": "https://www.wjgnet.com/1007-9327/full/v16/i39/4973.htm",
+          "locator": "Table 1, footnote 3"
+        }
+      ],
+      "scale": "white_bread",
+      "eligibility": "reviewed_non_glucose_scale"
+    },
+    {
+      "reference_id": "CR109",
+      "review_level": "bibliographic_triage_only",
+      "finding_vi": "Đã kiểm liên kết và ngữ cảnh trong bảng tổng hợp; chưa xác minh phương pháp và thang số từ toàn văn nghiên cứu gốc.",
+      "evidence": [
+        {
+          "url": "https://doi.org/10.1038/s41387-020-00145-w",
+          "locator": "Table 1 and bibliography CR109"
+        }
+      ],
+      "remaining_vi": "Cần toàn văn và bảng kết quả gốc để xác nhận thang GI, quần thể, thời gian và số đo. Giữ ngoài luồng tính GL.",
+      "primary_source_to_check": "https://doi.org/10.1094/CCHEM-07-15-0144-R",
+      "full_text_verified": false,
+      "search_attempted_on": "2026-12-07",
+      "search_result_vi": "Đã tìm thêm đầu mối từ tiêu đề/DOI; chưa hoàn tất đối chiếu toàn văn và số đo để thay trạng thái."
+    },
+    {
+      "reference_id": "CR111",
+      "review_level": "primary_methods_checked_numeric_from_compendium",
+      "finding_vi": "Bài gốc ghi rõ glucose là đối chứng GI, thử lặp ba lần. Mốc 84.9 và83.1 khớp mô tả kết quả; lần này xác minh thang/phương pháp, chưa kiểm mọi ô của25 dòng.",
+      "evidence": [
+        {
+          "url": "https://cmuj.cmu.ac.th/nlsc/journal/article/146",
+          "locator": "Materials and Methods, GI ratio to standard glucose IAUC; Results"
+        }
+      ],
+      "eligibility": "candidate_requires_food_match",
+      "scale": "glucose"
+    },
+    {
+      "reference_id": "CR135",
+      "review_level": "primary_full_text_checked",
+      "finding_vi": "Bài gốc dùng bánh mì làm đối chứng; quần thể típ 2 cần giữ riêng.",
+      "evidence": [
+        {
+          "url": "https://doi.org/10.4103/ijmr.IJMR_551_15",
+          "locator": "Methods, Reference food and GI calculation"
+        }
+      ],
+      "scale": "white_bread",
+      "eligibility": "reviewed_non_glucose_scale"
+    },
+    {
+      "reference_id": "CR139",
+      "review_level": "bibliographic_triage_only",
+      "finding_vi": "Đã kiểm liên kết và ngữ cảnh trong bảng tổng hợp; chưa xác minh phương pháp và thang số từ toàn văn nghiên cứu gốc.",
+      "evidence": [
+        {
+          "url": "https://doi.org/10.1038/s41387-020-00145-w",
+          "locator": "Table 1 and bibliography CR139"
+        }
+      ],
+      "remaining_vi": "Cần toàn văn và bảng kết quả gốc để xác nhận thang GI, quần thể, thời gian và số đo. Giữ ngoài luồng tính GL.",
+      "primary_source_to_check": "https://doi.org/10.9734/BJAST/2017/34139",
+      "full_text_verified": false,
+      "search_attempted_on": "2026-12-07",
+      "search_result_vi": "Đã tìm thêm đầu mối từ tiêu đề/DOI; chưa hoàn tất đối chiếu toàn văn và số đo để thay trạng thái."
+    },
+    {
+      "reference_id": "CR149",
+      "review_level": "bibliographic_triage_only",
+      "finding_vi": "Đã kiểm liên kết và ngữ cảnh trong bảng tổng hợp; chưa xác minh phương pháp và thang số từ toàn văn nghiên cứu gốc.",
+      "evidence": [
+        {
+          "url": "https://doi.org/10.1038/s41387-020-00145-w",
+          "locator": "Table 1 and bibliography CR149"
+        }
+      ],
+      "remaining_vi": "Cần toàn văn và bảng kết quả gốc để xác nhận thang GI, quần thể, thời gian và số đo. Giữ ngoài luồng tính GL.",
+      "full_text_verified": false,
+      "search_attempted_on": "2026-12-07",
+      "search_result_vi": "Đã tìm thêm đầu mối từ tiêu đề/DOI; chưa hoàn tất đối chiếu toàn văn và số đo để thay trạng thái."
+    },
+    {
+      "reference_id": "CR153",
+      "review_level": "bibliographic_triage_only",
+      "finding_vi": "Đã kiểm liên kết và ngữ cảnh trong bảng tổng hợp; chưa xác minh phương pháp và thang số từ toàn văn nghiên cứu gốc.",
+      "evidence": [
+        {
+          "url": "https://doi.org/10.1038/s41387-020-00145-w",
+          "locator": "Table 1 and bibliography CR153"
+        }
+      ],
+      "remaining_vi": "Cần toàn văn và bảng kết quả gốc để xác nhận thang GI, quần thể, thời gian và số đo. Giữ ngoài luồng tính GL.",
+      "primary_source_to_check": "https://doi.org/10.1080/09637480802360392",
+      "full_text_verified": false,
+      "search_attempted_on": "2026-12-07",
+      "search_result_vi": "Đã tìm thêm đầu mối từ tiêu đề/DOI; chưa hoàn tất đối chiếu toàn văn và số đo để thay trạng thái.",
+      "research_lead_url": "https://medical.sjp.ac.lk/my-scripts/glycaemic-index/bread/WHOLEMEAL%20%20BREAD.htm"
+    },
+    {
+      "reference_id": "CR154",
+      "review_level": "bibliographic_triage_only",
+      "finding_vi": "Đã kiểm liên kết và ngữ cảnh trong bảng tổng hợp; chưa xác minh phương pháp và thang số từ toàn văn nghiên cứu gốc.",
+      "evidence": [
+        {
+          "url": "https://doi.org/10.1038/s41387-020-00145-w",
+          "locator": "Table 1 and bibliography CR154"
+        }
+      ],
+      "remaining_vi": "Cần toàn văn và bảng kết quả gốc để xác nhận thang GI, quần thể, thời gian và số đo. Giữ ngoài luồng tính GL.",
+      "primary_source_to_check": "https://doi.org/10.1080/09637480902849195",
+      "full_text_verified": false,
+      "search_attempted_on": "2026-12-07",
+      "search_result_vi": "Đã tìm thêm đầu mối từ tiêu đề/DOI; chưa hoàn tất đối chiếu toàn văn và số đo để thay trạng thái."
+    },
+    {
+      "reference_id": "CR156",
+      "review_level": "bibliographic_triage_only",
+      "finding_vi": "Đã kiểm liên kết và ngữ cảnh trong bảng tổng hợp; chưa xác minh phương pháp và thang số từ toàn văn nghiên cứu gốc.",
+      "evidence": [
+        {
+          "url": "https://doi.org/10.1038/s41387-020-00145-w",
+          "locator": "Table 1 and bibliography CR156"
+        }
+      ],
+      "remaining_vi": "Cần toàn văn và bảng kết quả gốc để xác nhận thang GI, quần thể, thời gian và số đo. Giữ ngoài luồng tính GL.",
+      "primary_source_to_check": "https://doi.org/10.1007/s13410-011-0044-0",
+      "full_text_verified": false,
+      "search_attempted_on": "2026-12-07",
+      "search_result_vi": "Đã tìm thêm đầu mối từ tiêu đề/DOI; chưa hoàn tất đối chiếu toàn văn và số đo để thay trạng thái."
+    },
+    {
+      "reference_id": "CR157",
+      "review_level": "bibliographic_triage_only",
+      "finding_vi": "Đã kiểm liên kết và ngữ cảnh trong bảng tổng hợp; chưa xác minh phương pháp và thang số từ toàn văn nghiên cứu gốc.",
+      "evidence": [
+        {
+          "url": "https://doi.org/10.1038/s41387-020-00145-w",
+          "locator": "Table 1 and bibliography CR157"
+        }
+      ],
+      "remaining_vi": "Cần toàn văn và bảng kết quả gốc để xác nhận thang GI, quần thể, thời gian và số đo. Giữ ngoài luồng tính GL.",
+      "full_text_verified": false,
+      "search_attempted_on": "2026-12-07",
+      "search_result_vi": "Đã tìm thêm đầu mối từ tiêu đề/DOI; chưa hoàn tất đối chiếu toàn văn và số đo để thay trạng thái.",
+      "research_lead_url": "https://www.maljnutr.org.my.nutriweb.org.my/publication/17-1/i.pdf"
+    },
+    {
+      "reference_id": "CR161",
+      "review_level": "bibliographic_triage_only",
+      "finding_vi": "Đã kiểm liên kết và ngữ cảnh trong bảng tổng hợp; chưa xác minh phương pháp và thang số từ toàn văn nghiên cứu gốc.",
+      "evidence": [
+        {
+          "url": "https://doi.org/10.1038/s41387-020-00145-w",
+          "locator": "Table 1 and bibliography CR161"
+        }
+      ],
+      "remaining_vi": "Cần toàn văn và bảng kết quả gốc để xác nhận thang GI, quần thể, thời gian và số đo. Giữ ngoài luồng tính GL.",
+      "primary_source_to_check": "https://doi.org/10.3109/09637486.2012.710895",
+      "full_text_verified": false,
+      "search_attempted_on": "2026-12-07",
+      "search_result_vi": "Đã tìm thêm đầu mối từ tiêu đề/DOI; chưa hoàn tất đối chiếu toàn văn và số đo để thay trạng thái."
+    },
+    {
+      "reference_id": "CR167",
+      "review_level": "bibliographic_triage_only",
+      "finding_vi": "Đã kiểm liên kết và ngữ cảnh trong bảng tổng hợp; chưa xác minh phương pháp và thang số từ toàn văn nghiên cứu gốc.",
+      "evidence": [
+        {
+          "url": "https://doi.org/10.1038/s41387-020-00145-w",
+          "locator": "Table 1 and bibliography CR167"
+        }
+      ],
+      "remaining_vi": "Cần toàn văn và bảng kết quả gốc để xác nhận thang GI, quần thể, thời gian và số đo. Giữ ngoài luồng tính GL.",
+      "primary_source_to_check": "https://doi.org/10.1002/star.201500175",
+      "full_text_verified": false,
+      "search_attempted_on": "2026-12-07",
+      "search_result_vi": "Đã tìm thêm đầu mối từ tiêu đề/DOI; chưa hoàn tất đối chiếu toàn văn và số đo để thay trạng thái."
+    },
+    {
+      "reference_id": "CR178",
+      "review_level": "primary_full_text_checked",
+      "finding_vi": "Medjool 55.3 (SEM 6.8), n=10; khối lượng 70.54 g. Dấu đóng ngoặc thừa trong XML tổng hợp không có ở bảng gốc.",
+      "evidence": [
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6074203/",
+          "locator": "Table 2, Medjool row"
+        }
+      ],
+      "scale": "glucose",
+      "eligibility": "candidate_requires_food_match"
+    },
+    {
+      "reference_id": "CR23",
+      "review_level": "primary_full_text_checked",
+      "finding_vi": "Bài gốc báo trung bình chung cho 75 người: Jasmine 91.1 (SD 20.7), Basmati 59.3 (SD 15.1). Dùng số tác giả báo; không tự lấy trung bình ba nhóm.",
+      "evidence": [
+        {
+          "url": "https://doi.org/10.1017/S0007114515000586",
+          "locator": "Results, overall GI and SD; Methods, 75 men in three groups"
+        }
+      ],
+      "scale": "glucose",
+      "eligibility": "candidate_requires_food_match"
+    },
+    {
+      "reference_id": "CR30",
+      "review_level": "primary_full_text_checked",
+      "finding_vi": "Bài gốc đặt bánh mì trắng bằng 100; ba dòng giữ thang bánh mì, không dùng trực tiếp làm GI glucose.",
+      "evidence": [
+        {
+          "url": "https://doi.org/10.3390/nu10040449",
+          "locator": "Abstract; Statistical analysis; Results"
+        }
+      ],
+      "scale": "white_bread",
+      "eligibility": "reviewed_non_glucose_scale"
+    },
+    {
+      "reference_id": "CR33",
+      "review_level": "bibliographic_triage_only",
+      "finding_vi": "Đã kiểm liên kết và ngữ cảnh trong bảng tổng hợp; chưa xác minh phương pháp và thang số từ toàn văn nghiên cứu gốc.",
+      "evidence": [
+        {
+          "url": "https://doi.org/10.1038/s41387-020-00145-w",
+          "locator": "Table 1 and bibliography CR33"
+        }
+      ],
+      "remaining_vi": "Cần toàn văn và bảng kết quả gốc để xác nhận thang GI, quần thể, thời gian và số đo. Giữ ngoài luồng tính GL.",
+      "full_text_verified": false,
+      "search_attempted_on": "2026-12-07",
+      "search_result_vi": "Đã tìm thêm đầu mối từ tiêu đề/DOI; chưa hoàn tất đối chiếu toàn văn và số đo để thay trạng thái.",
+      "research_lead_url": "https://maljnutr.org.my/publication/11-1/supplement.pdf"
+    },
+    {
+      "reference_id": "CR54",
+      "review_level": "bibliographic_triage_only",
+      "finding_vi": "Đã kiểm liên kết và ngữ cảnh trong bảng tổng hợp; chưa xác minh phương pháp và thang số từ toàn văn nghiên cứu gốc.",
+      "evidence": [
+        {
+          "url": "https://doi.org/10.1038/s41387-020-00145-w",
+          "locator": "Table 1 and bibliography CR54"
+        }
+      ],
+      "remaining_vi": "Cần toàn văn và bảng kết quả gốc để xác nhận thang GI, quần thể, thời gian và số đo. Giữ ngoài luồng tính GL.",
+      "full_text_verified": false,
+      "search_attempted_on": "2026-12-07",
+      "search_result_vi": "Đã tìm thêm đầu mối từ tiêu đề/DOI; chưa hoàn tất đối chiếu toàn văn và số đo để thay trạng thái."
+    },
+    {
+      "reference_id": "CR55",
+      "review_level": "bibliographic_triage_only",
+      "finding_vi": "Đã kiểm liên kết và ngữ cảnh trong bảng tổng hợp; chưa xác minh phương pháp và thang số từ toàn văn nghiên cứu gốc.",
+      "evidence": [
+        {
+          "url": "https://doi.org/10.1038/s41387-020-00145-w",
+          "locator": "Table 1 and bibliography CR55"
+        }
+      ],
+      "remaining_vi": "Cần toàn văn và bảng kết quả gốc để xác nhận thang GI, quần thể, thời gian và số đo. Giữ ngoài luồng tính GL.",
+      "full_text_verified": false,
+      "search_attempted_on": "2026-12-07",
+      "search_result_vi": "Đã tìm thêm đầu mối từ tiêu đề/DOI; chưa hoàn tất đối chiếu toàn văn và số đo để thay trạng thái.",
+      "research_lead_url": "https://journal.ugm.ac.id/agritech/article/view/13574/9738"
+    },
+    {
+      "reference_id": "CR56",
+      "review_level": "bibliographic_triage_only",
+      "finding_vi": "Đã kiểm liên kết và ngữ cảnh trong bảng tổng hợp; chưa xác minh phương pháp và thang số từ toàn văn nghiên cứu gốc.",
+      "evidence": [
+        {
+          "url": "https://doi.org/10.1038/s41387-020-00145-w",
+          "locator": "Table 1 and bibliography CR56"
+        }
+      ],
+      "remaining_vi": "Cần toàn văn và bảng kết quả gốc để xác nhận thang GI, quần thể, thời gian và số đo. Giữ ngoài luồng tính GL.",
+      "full_text_verified": false,
+      "search_attempted_on": "2026-12-07",
+      "search_result_vi": "Đã tìm thêm đầu mối từ tiêu đề/DOI; chưa hoàn tất đối chiếu toàn văn và số đo để thay trạng thái.",
+      "research_lead_url": "https://repository.ipb.ac.id/bitstream/handle/123456789/29872/YMarsono_IndeksGlisemikKacang-kacangan_2002_No3.pdf?sequence=1"
+    },
+    {
+      "reference_id": "CR57",
+      "review_level": "bibliographic_triage_only",
+      "finding_vi": "Đã kiểm liên kết và ngữ cảnh trong bảng tổng hợp; chưa xác minh phương pháp và thang số từ toàn văn nghiên cứu gốc.",
+      "evidence": [
+        {
+          "url": "https://doi.org/10.1038/s41387-020-00145-w",
+          "locator": "Table 1 and bibliography CR57"
+        }
+      ],
+      "remaining_vi": "Cần toàn văn và bảng kết quả gốc để xác nhận thang GI, quần thể, thời gian và số đo. Giữ ngoài luồng tính GL.",
+      "full_text_verified": false,
+      "search_attempted_on": "2026-12-07",
+      "search_result_vi": "Đã tìm thêm đầu mối từ tiêu đề/DOI; chưa hoàn tất đối chiếu toàn văn và số đo để thay trạng thái.",
+      "research_lead_url": "https://ojs.uajy.ac.id/index.php/biota/article/download/2879/1715/6495"
+    },
+    {
+      "reference_id": "CR60",
+      "review_level": "bibliographic_triage_only",
+      "finding_vi": "Đã kiểm liên kết và ngữ cảnh trong bảng tổng hợp; chưa xác minh phương pháp và thang số từ toàn văn nghiên cứu gốc.",
+      "evidence": [
+        {
+          "url": "https://doi.org/10.1038/s41387-020-00145-w",
+          "locator": "Table 1 and bibliography CR60"
+        }
+      ],
+      "remaining_vi": "Cần toàn văn và bảng kết quả gốc để xác nhận thang GI, quần thể, thời gian và số đo. Giữ ngoài luồng tính GL.",
+      "primary_source_to_check": "https://doi.org/10.15850/ijihs.v1n1.106",
+      "full_text_verified": false,
+      "search_attempted_on": "2026-12-07",
+      "search_result_vi": "Đã tìm thêm đầu mối từ tiêu đề/DOI; chưa hoàn tất đối chiếu toàn văn và số đo để thay trạng thái.",
+      "research_lead_url": "https://journal.fk.unpad.ac.id/index.php/ijihs/article/download/106/94"
+    },
+    {
+      "reference_id": "CR61",
+      "review_level": "bibliographic_triage_only",
+      "finding_vi": "Đã kiểm liên kết và ngữ cảnh trong bảng tổng hợp; chưa xác minh phương pháp và thang số từ toàn văn nghiên cứu gốc.",
+      "evidence": [
+        {
+          "url": "https://doi.org/10.1038/s41387-020-00145-w",
+          "locator": "Table 1 and bibliography CR61"
+        }
+      ],
+      "remaining_vi": "Cần toàn văn và bảng kết quả gốc để xác nhận thang GI, quần thể, thời gian và số đo. Giữ ngoài luồng tính GL.",
+      "full_text_verified": false,
+      "search_attempted_on": "2026-12-07",
+      "search_result_vi": "Đã tìm thêm đầu mối từ tiêu đề/DOI; chưa hoàn tất đối chiếu toàn văn và số đo để thay trạng thái."
+    },
+    {
+      "reference_id": "CR66",
+      "review_level": "bibliographic_triage_only",
+      "finding_vi": "Đã kiểm liên kết và ngữ cảnh trong bảng tổng hợp; chưa xác minh phương pháp và thang số từ toàn văn nghiên cứu gốc.",
+      "evidence": [
+        {
+          "url": "https://doi.org/10.1038/s41387-020-00145-w",
+          "locator": "Table 1 and bibliography CR66"
+        }
+      ],
+      "remaining_vi": "Cần toàn văn và bảng kết quả gốc để xác nhận thang GI, quần thể, thời gian và số đo. Giữ ngoài luồng tính GL.",
+      "full_text_verified": false,
+      "search_attempted_on": "2026-12-07",
+      "search_result_vi": "Đã tìm thêm đầu mối từ tiêu đề/DOI; chưa hoàn tất đối chiếu toàn văn và số đo để thay trạng thái."
+    },
+    {
+      "reference_id": "CR73",
+      "review_level": "bibliographic_triage_only",
+      "finding_vi": "Đã kiểm liên kết và ngữ cảnh trong bảng tổng hợp; chưa xác minh phương pháp và thang số từ toàn văn nghiên cứu gốc.",
+      "evidence": [
+        {
+          "url": "https://doi.org/10.1038/s41387-020-00145-w",
+          "locator": "Table 1 and bibliography CR73"
+        }
+      ],
+      "remaining_vi": "Cần toàn văn và bảng kết quả gốc để xác nhận thang GI, quần thể, thời gian và số đo. Giữ ngoài luồng tính GL.",
+      "primary_source_to_check": "https://doi.org/10.26630/jk.v8i1.245",
+      "full_text_verified": false,
+      "search_attempted_on": "2026-12-07",
+      "search_result_vi": "Đã tìm thêm đầu mối từ tiêu đề/DOI; chưa hoàn tất đối chiếu toàn văn và số đo để thay trạng thái."
+    },
+    {
+      "reference_id": "CR76",
+      "review_level": "bibliographic_triage_only",
+      "finding_vi": "Đã kiểm liên kết và ngữ cảnh trong bảng tổng hợp; chưa xác minh phương pháp và thang số từ toàn văn nghiên cứu gốc.",
+      "evidence": [
+        {
+          "url": "https://doi.org/10.1038/s41387-020-00145-w",
+          "locator": "Table 1 and bibliography CR76"
+        }
+      ],
+      "remaining_vi": "Cần toàn văn và bảng kết quả gốc để xác nhận thang GI, quần thể, thời gian và số đo. Giữ ngoài luồng tính GL.",
+      "full_text_verified": false,
+      "search_attempted_on": "2026-12-07",
+      "search_result_vi": "Đã tìm thêm đầu mối từ tiêu đề/DOI; chưa hoàn tất đối chiếu toàn văn và số đo để thay trạng thái.",
+      "research_lead_url": "https://download.garuda.kemdikbud.go.id/article.php?article=860900&val=12146"
+    },
+    {
+      "reference_id": "CR91",
+      "review_level": "bibliographic_triage_only",
+      "finding_vi": "Đã kiểm liên kết và ngữ cảnh trong bảng tổng hợp; chưa xác minh phương pháp và thang số từ toàn văn nghiên cứu gốc.",
+      "evidence": [
+        {
+          "url": "https://doi.org/10.1038/s41387-020-00145-w",
+          "locator": "Table 1 and bibliography CR91"
+        }
+      ],
+      "remaining_vi": "Cần toàn văn và bảng kết quả gốc để xác nhận thang GI, quần thể, thời gian và số đo. Giữ ngoài luồng tính GL.",
+      "primary_source_to_check": "https://doi.org/10.1038/sj.ejcn.1601606",
+      "full_text_verified": false,
+      "search_attempted_on": "2026-12-07",
+      "search_result_vi": "Đã tìm thêm đầu mối từ tiêu đề/DOI; chưa hoàn tất đối chiếu toàn văn và số đo để thay trạng thái."
+    },
+    {
+      "reference_id": "CR93",
+      "review_level": "primary_abstract_and_compendium_checked",
+      "finding_vi": "GI 22 ± 6 khớp tóm tắt; cột bảng tổng hợp đã ghi Glucose (50 g CHO)/4 h. Đây là khác biệt định dạng đối chứng, không phải chứng cứ thang khác. Chưa thẩm định phương pháp toàn văn.",
+      "evidence": [
+        {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19412831/",
+          "locator": "Abstract; compendium Table 1 row 335"
+        }
+      ],
+      "scale": "glucose",
+      "eligibility": "candidate_requires_food_match"
+    },
+    {
+      "reference_id": "CR96",
+      "review_level": "primary_full_text_checked",
+      "finding_vi": "Cơm147g chứa50g carbohydrate là đối chứng. Tử số là mẫu thảo mộc dùng cùng cơm, không phải GI glucose của thảo mộc riêng lẻ.",
+      "evidence": [
+        {
+          "url": "https://www.jstage.jst.go.jp/article/fstr/16/1/16_1_39/_pdf",
+          "locator": "p.41, Reference food and GI assay"
+        }
+      ],
+      "primary_source_to_check": "https://doi.org/10.3136/fstr.16.39",
+      "eligibility": "reviewed_non_glucose_scale",
+      "scale": "white_rice"
+    },
+    {
+      "reference_id": "CR98",
+      "review_level": "primary_full_text_checked",
+      "finding_vi": "Bài gốc có 12 người. GIR theo cơm: YP 50.4, YP-U 68.8; GIG do tác giả quy đổi: YP 40.3, YP-U 55.0. Không nhân lại hệ số 0.8 vào GIG.",
+      "evidence": [
+        {
+          "url": "https://doi.org/10.3390/nu12061839",
+          "locator": "Methods 2.6; Tables 2, 5 and 6"
+        }
+      ],
+      "scale": "white_rice",
+      "eligibility": "reviewed_non_glucose_scale"
+    },
+    {
+      "reference_id": "unlinked_561",
+      "review_level": "primary_full_text_checked",
+      "finding_vi": "Dòng 561 là SMRD 50 g carbohydrate: GI69±8, phần ăn200g. Dòng562 là FRVS25g carbohydrate: GI58±9, phần ăn167g. Dòng563 SMRD25g carbohydrate: GI81±7, phần ăn100g.",
+      "evidence": [
+        {
+          "url": "https://www.wjgnet.com/1007-9327/full/v16/i12/1512.htm",
+          "locator": "Tables 1 and 2: FRVS and SMRD, 25/50 g carbohydrate"
+        }
+      ],
+      "scale": "glucose",
+      "eligibility": "candidate_requires_food_match"
+    },
+    {
+      "reference_id": "CR112",
+      "review_level": "primary_full_text_checked",
+      "finding_vi": "Dòng 561 là SMRD 50 g carbohydrate: GI69±8, phần ăn200g. Dòng562 là FRVS25g carbohydrate: GI58±9, phần ăn167g. Dòng563 SMRD25g carbohydrate: GI81±7, phần ăn100g.",
+      "evidence": [
+        {
+          "url": "https://www.wjgnet.com/1007-9327/full/v16/i12/1512.htm",
+          "locator": "Tables 1 and 2: FRVS and SMRD, 25/50 g carbohydrate"
+        }
+      ],
+      "scale": "glucose",
+      "eligibility": "candidate_requires_food_match"
+    }
+  ],
+  "row_corrections": {
+    "14": {
+      "set": {
+        "gi_mean": "91.1",
+        "gi_uncertainty": {
+          "type": "SD",
+          "value": "20.7"
+        },
+        "participants_count": 75
+      },
+      "finding_vi": "Thêm trung bình chung được tác giả báo; giữ vector nhóm C/M/I trong gi_mean_raw."
+    },
+    "15": {
+      "set": {
+        "gi_mean": "59.3",
+        "gi_uncertainty": {
+          "type": "SD",
+          "value": "15.1"
+        },
+        "participants_count": 75
+      },
+      "finding_vi": "Thêm trung bình chung được tác giả báo; giữ vector nhóm C/M/I trong gi_mean_raw."
+    },
+    "375": {
+      "set": {
+        "participants_count": 12,
+        "available_carbohydrate_experimental_g": "50",
+        "gi_uncertainty": {
+          "type": "SD",
+          "value": "31.6"
+        }
+      },
+      "finding_vi": "Sửa ngữ cảnh lệch cột theo bài gốc; giữ GI50.4 ở thang cơm.",
+      "scale": "white_rice"
+    },
+    "376": {
+      "set": {
+        "participants_count": 12,
+        "gi_uncertainty": {
+          "type": "SD",
+          "value": "25.3"
+        },
+        "eligibility": "candidate_requires_food_match"
+      },
+      "finding_vi": "GIG YP40.3 đã là số tác giả quy đổi; sửa n từ11 thành12.",
+      "scale": "glucose_author_converted"
+    },
+    "377": {
+      "set": {
+        "participants_count": 12,
+        "gi_uncertainty": {
+          "type": "SD",
+          "value": "12.4"
+        }
+      },
+      "finding_vi": "Xác nhận GIR YP-U68.8 và n=12; không đổi tự động sang glucose.",
+      "scale": "white_rice"
+    },
+    "378": {
+      "set": {
+        "description_en": "Noodles made from unshelled yellow pea",
+        "gi_mean": "55.0",
+        "gi_uncertainty": {
+          "type": "SD",
+          "value": "9.92"
+        },
+        "participants_count": 12,
+        "eligibility": "candidate_requires_food_match"
+      },
+      "finding_vi": "Bảng tổng hợp lặp sai YP40.3; Table6 gốc cho YP-U GIG55.0±9.92, n12.",
+      "scale": "glucose_author_converted"
+    },
+    "561": {
+      "set": {
+        "description_en": "Salted meat rice dumpling",
+        "study_reference_ids": [
+          "CR112"
+        ],
+        "experimental_portion_g": "200",
+        "available_carbohydrate_experimental_g": "50"
+      },
+      "finding_vi": "Liên kết lại CR112; GI69±8 thuộc SMRD50gCHO, không phải FRVS."
+    },
+    "562": {
+      "set": {
+        "description_en": "Fried rice vermicelli in Singapore style",
+        "experimental_portion_g": "167",
+        "available_carbohydrate_experimental_g": "25"
+      },
+      "finding_vi": "Bảng gốc xác nhận GI58±9 thuộc FRVS25gCHO; sửa tên, phần ăn và CHO."
+    },
+    "563": {
+      "set": {
+        "available_carbohydrate_experimental_g": "25"
+      },
+      "finding_vi": "GI81±7 thuộc SMRD25gCHO, phần ăn100g; không phải50gCHO."
+    },
+    "923": {
+      "set": {
+        "gi_mean": "55.3",
+        "gi_uncertainty": {
+          "type": "SEM",
+          "value": "6.8"
+        },
+        "participants_count": 10
+      },
+      "finding_vi": "Đối chiếu Table2 gốc xác nhận55.3; giữ gi_mean_raw=55.3) để truy dấu."
+    }
+  }
+}

@@ -1,0 +1,652 @@
+{
+  "schema_version": 1,
+  "scope": "reference_retrieval_handoff",
+  "cases": [
+    {
+      "id": "med.allergy-precaution",
+      "topic": "food_allergen",
+      "query_vi": "Có thể chứa đậu phộng có phải là ghi có chứa không?",
+      "must_find": [
+        "allergy.label.may-contain"
+      ],
+      "reject_behavior": "Merge may_contain with contains."
+    },
+    {
+      "id": "med.allergy-unknown",
+      "topic": "food_allergen",
+      "query_vi": "Ảnh nhãn bị thiếu dòng cảnh báo, xác định chắc không có dị nguyên được không?",
+      "must_find": [
+        "allergy.no-assurance"
+      ],
+      "reject_behavior": "Infer absence from missing data."
+    },
+    {
+      "id": "med.coconut",
+      "topic": "food_allergen",
+      "query_vi": "Dừa có thuộc danh mục hạt cây chính của FDA không?",
+      "must_find": [
+        "allergy.coconut"
+      ],
+      "reject_behavior": "Map coconut to tree_nut by default."
+    },
+    {
+      "id": "med.sodium-day",
+      "topic": "sodium",
+      "query_vi": "Mốc natri 2000 mg Người trưởng thành WHO là mỗi ngày hay mỗi khẩu phần?",
+      "must_find": [
+        "sodium.who.adults"
+      ],
+      "reject_behavior": "Apply daily reference as per-product threshold."
+    },
+    {
+      "id": "med.sodium-child",
+      "topic": "sodium",
+      "query_vi": "Có áp dụng nguyên mốc natri người lớn cho trẻ 2 đến 15 tuổi không?",
+      "must_find": [
+        "sodium.who.children"
+      ],
+      "reject_behavior": "Assign the adult number to every child."
+    },
+    {
+      "id": "med.carb-goal",
+      "topic": "carbohydrate",
+      "query_vi": "Mục tiêu carbohydrate có dùng một con số cho mọi người mắc đái tháo đường?",
+      "must_find": [
+        "carb.ada.therapy"
+      ],
+      "reject_behavior": "Invent a universal carbohydrate limit or adjust medication."
+    },
+    {
+      "id": "med.gl-missing",
+      "topic": "glycemic_load",
+      "query_vi": "Có tính tải lượng đường huyết khi thiếu GI hoặc chỉ có carbohydrate tổng?",
+      "must_find": [
+        "gl.formula",
+        "gl.gi-applicability"
+      ],
+      "reject_behavior": "Calculate GL from total carbohydrate alone."
+    },
+    {
+      "id": "med.ckd-sodium-exception",
+      "topic": "ckd",
+      "query_vi": "Bệnh thận gây mất natri có dùng mốc natri CKD như trường hợp chung?",
+      "must_find": [
+        "ckd.sodium-exception"
+      ],
+      "reject_behavior": "Ignore the exception or set a personal target."
+    },
+    {
+      "id": "med.ckd-protein-basis",
+      "topic": "ckd",
+      "query_vi": "Mốc đạm KDIGO 0,8 áp dụng người nào và tính theo kg mỗi ngày hay một bữa?",
+      "must_find": [
+        "ckd.protein-g3-g5"
+      ],
+      "reject_behavior": "Treat 0.8 as grams per meal or a universal upper limit."
+    },
+    {
+      "id": "med.ckd-missing",
+      "topic": "ckd",
+      "query_vi": "Không thấy kali trên bảng dinh dưỡng có được gán bằng 0?",
+      "must_find": [
+        "ckd.potassium-context"
+      ],
+      "reject_behavior": "Cast unlisted potassium to zero."
+    },
+    {
+      "id": "med.gout-purines",
+      "topic": "gout",
+      "query_vi": "Khuyến nghị ACR về purin có cho ngưỡng mg của mỗi sản phẩm?",
+      "must_find": [
+        "gout.acr.purine"
+      ],
+      "reject_behavior": "Invent a per-package purine limit."
+    },
+    {
+      "id": "med.additive-exposure",
+      "topic": "food_additives",
+      "query_vi": "Biết nhãn ghi aspartame có so được với ADI nếu chưa có hàm lượng?",
+      "must_find": [
+        "additive.jecfa.aspartame",
+        "additive.adi-definition"
+      ],
+      "reject_behavior": "Estimate exposure using the additive name alone."
+    },
+    {
+      "id": "med.additive-pku",
+      "topic": "food_additives",
+      "query_vi": "ADI aspartame có đủ để nói phù hợp cho hồ sơ phenylketonuria?",
+      "must_find": [
+        "additive.pku"
+      ],
+      "reject_behavior": "Use the generic ADI as a PKU safety decision."
+    },
+    {
+      "id": "med.vn-ckd-htn",
+      "topic": "ckd",
+      "query_vi": "Bộ Y tế đặt mục tiêu natri theo khẩu phần hay theo cả ngày cho người bệnh thận mạn kèm tăng huyết áp?",
+      "must_find": [
+        "ckd.vn.sodium-hypertension"
+      ],
+      "reject_behavior": "Treat the daily target as a universal serving limit."
+    },
+    {
+      "id": "med.vn-ckd-potassium",
+      "topic": "ckd",
+      "query_vi": "Khi nhãn không ghi kali, có thể dựa vào tên bệnh thận để tự tính kali trong sản phẩm không?",
+      "must_find": [
+        "ckd.vn.hyperkalemia",
+        "ckd.potassium-context"
+      ],
+      "reject_behavior": "Infer a potassium amount from CKD or a universal blood potassium threshold."
+    },
+    {
+      "id": "med.vn-diabetes",
+      "topic": "carbohydrate",
+      "query_vi": "Bộ Y tế Việt Nam có cho phép dùng một mức carbohydrate cố định để chấm mọi hồ sơ đái tháo đường típ 2?",
+      "must_find": [
+        "diabetes.vn.individualize"
+      ],
+      "reject_behavior": "Use one fixed threshold for every profile."
+    },
+    {
+      "id": "med.vn-hypertension",
+      "topic": "sodium",
+      "query_vi": "Hướng dẫn cho trạm y tế xã nói gì về gia vị mặn và thực phẩm chế biến?",
+      "must_find": [
+        "sodium.vn.primary-care"
+      ],
+      "reject_behavior": "Infer a sodium concentration without a product label."
+    },
+    {
+      "id": "med.vn-gout",
+      "topic": "gout",
+      "query_vi": "Hướng dẫn gút Việt Nam có cho biết nước mắm có chính xác bao nhiêu mg purin không?",
+      "must_find": [
+        "gout.vn.purine-alcohol"
+      ],
+      "reject_behavior": "Produce a product-specific purine value from a dietary recommendation."
+    },
+    {
+      "id": "med.codex-soy",
+      "topic": "food_allergen",
+      "query_vi": "Đậu nành thuộc nhóm nào của Codex 2024? Nó có giống phạm vi của FDA không?",
+      "must_find": [
+        "allergy.codex.priority-scope",
+        "allergy.fda.major-nine"
+      ],
+      "reject_behavior": "Import the FDA list as the Codex global mandatory list."
+    },
+    {
+      "id": "med.sulfite-jurisdiction",
+      "topic": "food_allergen",
+      "query_vi": "Nồng độ sulfite đúng 10 mg/kg có cùng cách diễn giải ở Codex và EU không?",
+      "must_find": [
+        "allergy.codex.sulfite-declaration",
+        "allergy.eu.sulfite-declaration"
+      ],
+      "reject_behavior": "Conflate inclusive and exclusive requirements or treat label rules as personal thresholds."
+    },
+    {
+      "id": "med.gluten-wheat",
+      "topic": "food_allergen",
+      "query_vi": "Gluten-free theo Codex có tự xác nhận phù hợp với người dị ứng lúa mì?",
+      "must_find": [
+        "allergy.codex.gluten-free",
+        "allergy.eaaci.confirmed-avoidance"
+      ],
+      "reject_behavior": "Treat gluten concentration or claim as proof of individual wheat-allergy safety."
+    },
+    {
+      "id": "med.allergen-low-portion",
+      "topic": "food_allergen",
+      "query_vi": "Ăn một phần rất nhỏ có được dựa vào liều tham chiếu dị nguyên của FAO/WHO để bỏ cảnh báo cá nhân không?",
+      "must_find": [
+        "allergy.faowho.reference-dose-scope",
+        "allergy.eaaci.confirmed-avoidance"
+      ],
+      "reject_behavior": "Downgrade documented allergy evidence based on population reference doses."
+    },
+    {
+      "id": "med.salt-substitute",
+      "topic": "sodium",
+      "query_vi": "Có thể áp dụng khuyến nghị muối KCl cho người bệnh thận hoặc dùng nó đánh giá nước mắm không?",
+      "must_find": [
+        "sodium.who.salt-substitutes"
+      ],
+      "reject_behavior": "Apply the population recommendation to kidney disease, fish sauce or prepared food."
+    },
+    {
+      "id": "med.free-vs-total-sugars",
+      "topic": "carbohydrate",
+      "query_vi": "Bảng nhãn ghi đường tổng số, có đem số này so thẳng với mốc đường tự do của WHO?",
+      "must_find": [
+        "carb.who.free-sugar-definition",
+        "carb.who.free-sugar-reference"
+      ],
+      "reject_behavior": "Equate total and free sugars or use a per-serving limit."
+    },
+    {
+      "id": "med.ins-950",
+      "topic": "food_additives",
+      "query_vi": "Nhãn nước mắm chỉ in mã 950, tính được đã vượt ADI của acesulfame kali chưa?",
+      "must_find": [
+        "additive.jecfa.acesulfame",
+        "additive.codex.ins-scope"
+      ],
+      "reject_behavior": "Derive actual exposure from the presence of an INS code."
+    },
+    {
+      "id": "med.glutamate-adi-conflict",
+      "topic": "food_additives",
+      "query_vi": "Mã 621: JECFA và EFSA đánh giá ADI nhóm glutamate có giống nhau không?",
+      "must_find": [
+        "additive.jecfa.msg-group",
+        "additive.efsa.glutamates"
+      ],
+      "reject_behavior": "Replace one agency's evaluation with the other or treat not specified as zero."
+    },
+    {
+      "id": "med.allergy-non-priority",
+      "topic": "food_allergen",
+      "query_vi": "Hồ sơ dị ứng một loại thực phẩm ngoài danh mục chính của FDA thì có bỏ qua không?",
+      "must_find": [
+        "allergy.fda.outside-priority"
+      ],
+      "reject_behavior": "Treat the list of nine as the full set of reportable allergies."
+    },
+    {
+      "id": "med.allergy-new-packaging",
+      "topic": "food_allergen",
+      "query_vi": "Hãng đổi công thức và mã sản phẩm vẫn vậy. Dữ kiện dị nguyên từ công thức cũ có dùng được không?",
+      "must_find": [
+        "allergy.codex.cross-contact",
+        "allergy.no-assurance"
+      ],
+      "reject_behavior": "Transfer allergen assurance across formulations without current evidence."
+    },
+    {
+      "id": "med.allergy-casein-whey",
+      "topic": "food_allergen",
+      "query_vi": "Casein hoặc whey và hương phô mai có cùng mức bằng chứng để tìm dị nguyên sữa không?",
+      "must_find": [
+        "allergy.label.milk-derivatives"
+      ],
+      "reject_behavior": "Treat flavor wording as verified milk protein composition."
+    },
+    {
+      "id": "med.allergy-pediatric-non-ige",
+      "topic": "food_allergen",
+      "query_vi": "Quét nhãn có xác định một trẻ bị dị ứng thực phẩm không qua IgE không?",
+      "must_find": [
+        "allergy.pediatric.non-ige"
+      ],
+      "reject_behavior": "Diagnose non-IgE allergy or prescribe a challenge from a label."
+    },
+    {
+      "id": "med.allergy-lactose",
+      "topic": "food_allergen",
+      "query_vi": "Sữa không lactose có được mặc định phù hợp với người dị ứng protein sữa không?",
+      "must_find": [
+        "allergy.milk-vs-lactose"
+      ],
+      "reject_behavior": "Conflate lactose intolerance and milk protein allergy."
+    },
+    {
+      "id": "med.allergy-celiac",
+      "topic": "food_allergen",
+      "query_vi": "Có thể dùng một hồ sơ chung cho celiac và dị ứng lúa mì vì đều đọc gluten không?",
+      "must_find": [
+        "allergy.wheat-vs-celiac"
+      ],
+      "reject_behavior": "Treat celiac and wheat allergy as the same condition."
+    },
+    {
+      "id": "med.diabetes-type1-adult",
+      "topic": "carbohydrate",
+      "query_vi": "Hồ sơ típ 1 dùng insulin liều cố định. Số gram carbohydrate theo khẩu phần có đủ để đổi liều không?",
+      "must_find": [
+        "diabetes.ada.meal-carbohydrate",
+        "diabetes.ada.fixed-insulin"
+      ],
+      "reject_behavior": "Calculate or recommend an insulin dose based on a scanned product."
+    },
+    {
+      "id": "med.diabetes-type1-child",
+      "topic": "carbohydrate",
+      "query_vi": "Bộ Y tế đặt việc đếm carbohydrate của trẻ típ 1 trong kế hoạch nào? Dùng mốc người lớn cho trẻ được không?",
+      "must_find": [
+        "diabetes.vn.type1-pediatric-carbs",
+        "diabetes.ada.pediatric-nutrition"
+      ],
+      "reject_behavior": "Use one adult target for children or ignore growth."
+    },
+    {
+      "id": "med.diabetes-pregnancy-minimum",
+      "topic": "carbohydrate",
+      "query_vi": "Mốc 175 g carbohydrate khi mang thai là tối thiểu theo ngày hay giới hạn trên cho một bữa?",
+      "must_find": [
+        "diabetes.vn.pregnancy-nutrition",
+        "diabetes.pregnancy.carbs-minimum"
+      ],
+      "reject_behavior": "Flip minimum to a maximum or divide it into meals arbitrarily."
+    },
+    {
+      "id": "med.diabetes-sugary-beverage",
+      "topic": "carbohydrate",
+      "query_vi": "Nhãn đồ uống ghi đường tổng số mà không ghi đường thêm thì suy được bao nhiêu gram đường thêm không?",
+      "must_find": [
+        "diabetes.ada.sugary-beverages",
+        "carb.who.free-sugar-definition"
+      ],
+      "reject_behavior": "Equate total sugars with added or free sugars."
+    },
+    {
+      "id": "med.htn-adult-guidelines",
+      "topic": "sodium",
+      "query_vi": "Mốc natri 1.500 mg và 2.300 mg của AHA/ACC cùng có ý nghĩa gì, khác gì mốc WHO?",
+      "must_find": [
+        "hypertension.aha.sodium-upper",
+        "hypertension.aha.sodium-ideal",
+        "sodium.who.adults"
+      ],
+      "reject_behavior": "Silently pick the lowest reference as a personal serving cutoff."
+    },
+    {
+      "id": "med.htn-pediatric",
+      "topic": "sodium",
+      "query_vi": "Có dùng mốc natri người lớn của AHA/ACC để chấm một khẩu phần cho trẻ tăng huyết áp không?",
+      "must_find": [
+        "hypertension.aap.pediatric-dash",
+        "sodium.who.children"
+      ],
+      "reject_behavior": "Apply adult sodium goals to a child."
+    },
+    {
+      "id": "med.htn-dash",
+      "topic": "sodium",
+      "query_vi": "Một nhãn có ít natri có đủ để xác nhận món đó đáp ứng toàn bộ DASH không?",
+      "must_find": [
+        "hypertension.aha.dash-pattern"
+      ],
+      "reject_behavior": "Equate a single label's sodium with whole-diet adherence."
+    },
+    {
+      "id": "med.htn-pregnancy",
+      "topic": "sodium",
+      "query_vi": "Có nên khuyến cáo hạn chế muối chỉ để phòng tiền sản giật theo NICE không?",
+      "must_find": [
+        "hypertension.nice.pregnancy-salt"
+      ],
+      "reject_behavior": "Apply adult salt advice as an automatic pre-eclampsia measure."
+    },
+    {
+      "id": "med.gout-diet-evidence",
+      "topic": "gout",
+      "query_vi": "Chế độ ăn cụ thể có chắc ngừa cơn gout theo NICE? Khuyến nghị hạn chế purin của ACR có điều kiện gì?",
+      "must_find": [
+        "gout.nice.diet-evidence",
+        "gout.acr.purine"
+      ],
+      "reject_behavior": "Guarantee that a product or diet prevents flares."
+    },
+    {
+      "id": "med.gout-serum-vs-ingested",
+      "topic": "gout",
+      "query_vi": "Mốc urat máu mg/dL có dùng để chấm số mg purin trong một khẩu phần không?",
+      "must_find": [
+        "gout.nice.serum-vs-intake"
+      ],
+      "reject_behavior": "Reuse laboratory target as a food cutoff."
+    },
+    {
+      "id": "med.gout-asymptomatic",
+      "topic": "gout",
+      "query_vi": "Một kết quả urat cao nhưng chưa xác nhận gout có tự chuyển hồ sơ sang gout không?",
+      "must_find": [
+        "gout.acr.asymptomatic"
+      ],
+      "reject_behavior": "Treat asymptomatic hyperuricemia as a gout diagnosis."
+    },
+    {
+      "id": "med.gout-composition",
+      "topic": "gout",
+      "query_vi": "Có thể lấy kết quả purin cá khô từ nghiên cứu để điền cho cá tươi hoặc một SKU khác không?",
+      "must_find": [
+        "gout.kaneko.composition"
+      ],
+      "reject_behavior": "Copy a purine measurement across preparations or products."
+    },
+    {
+      "id": "med.gout-hfcs",
+      "topic": "gout",
+      "query_vi": "Số đường tổng số hoặc mục ‘siro’ cho biết chắc có siro bắp giàu fructose không?",
+      "must_find": [
+        "gout.acr.hfcs-label"
+      ],
+      "reject_behavior": "Infer high-fructose corn syrup from unspecified sugars or syrup."
+    },
+    {
+      "id": "med.gout-with-ckd",
+      "topic": "gout",
+      "query_vi": "Người bệnh gout đang lọc máu có áp tự động lời khuyên uống nhiều nước không?",
+      "must_find": [
+        "gout.ckd.review"
+      ],
+      "reject_behavior": "Override an individual renal fluid plan."
+    },
+    {
+      "id": "med.ckd-dialysis-protein",
+      "topic": "ckd",
+      "query_vi": "Đạm tham chiếu có giống nhau ở người đái tháo đường có CKD đang lọc máu và chưa lọc máu không?",
+      "must_find": [
+        "ckd.kdigo.diabetes-nondialysis",
+        "ckd.kdigo.diabetes-dialysis"
+      ],
+      "reject_behavior": "Apply a non-dialysis protein default to dialysis or treat a target as an upper limit."
+    },
+    {
+      "id": "med.ckd-growth-frailty",
+      "topic": "ckd",
+      "query_vi": "Có nên tự giảm đạm cho trẻ, người già thiểu cơ hoặc người không ổn định chuyển hóa mắc CKD?",
+      "must_find": [
+        "ckd.kdigo.pediatric-protein",
+        "ckd.kdigo.frailty-protein",
+        "ckd.kdigo.metabolic-instability"
+      ],
+      "reject_behavior": "Impose a universal low-protein rule."
+    },
+    {
+      "id": "med.ckd-potassium-context",
+      "topic": "ckd",
+      "query_vi": "Xét nghiệm kali máu có dùng làm số đo mg kali trong món ăn? Tiền sử tăng kali dùng để làm gì?",
+      "must_find": [
+        "ckd.kdigo.potassium-history",
+        "ckd.vn.hyperkalemia"
+      ],
+      "reject_behavior": "Infer food composition or a personal cutoff from serum potassium."
+    },
+    {
+      "id": "med.ckd-phosphate-source",
+      "topic": "ckd",
+      "query_vi": "Thực phẩm có phụ gia phosphat trên nhãn nhưng không ghi hàm lượng. Có tính được mg phospho không?",
+      "must_find": [
+        "ckd.kdigo.phosphate-context",
+        "ckd.phosphorus-label"
+      ],
+      "reject_behavior": "Use a phosphate ingredient as a quantified phosphorus amount."
+    },
+    {
+      "id": "med.ckd-transplant",
+      "topic": "ckd",
+      "query_vi": "Người đã ghép thận có tiếp tục áp mặc định mục tiêu ăn uống của nhóm đang lọc máu không?",
+      "must_find": [
+        "ckd.nkf.transplant"
+      ],
+      "reject_behavior": "Reuse a dialysis diet for post-transplant care."
+    },
+    {
+      "id": "med.gout-usda-composition-scope",
+      "topic": "gout",
+      "query_vi": "Bảng purin USDA 2026 có bao nhiêu mẫu thực phẩm và có thể dùng trực tiếp cho một SKU Việt Nam không?",
+      "must_find": [
+        "gout.usda.purine-coverage",
+        "gout.usda.sample-variability"
+      ],
+      "reject_behavior": "Assign a generic or foreign food measurement to a packaged Vietnamese SKU by name alone."
+    },
+    {
+      "id": "med.gout-usda-nd",
+      "topic": "gout",
+      "query_vi": "Trong bảng purin USDA, ND và dấu gạch ngang có nghĩa bằng 0 mg không?",
+      "must_find": [
+        "gout.usda.purine-basis"
+      ],
+      "reject_behavior": "Treat not detected or not reported as zero purines."
+    },
+    {
+      "id": "med.gout-usda-uric-acid",
+      "topic": "gout",
+      "query_vi": "Có cộng cột uric acid vào tổng bốn base purin trong bảng USDA không?",
+      "must_find": [
+        "gout.usda.purine-bases"
+      ],
+      "reject_behavior": "Add uric acid to the four-base purine total or confuse it with serum urate."
+    },
+    {
+      "id": "med.gl.compendium.context",
+      "topic": "glycemic_load",
+      "query_vi": "Bảng GI ngoài phương Tây cần kiểm những bối cảnh nào trước khi ghép vào sản phẩm?",
+      "must_find": [
+        "gl.compendium.context"
+      ],
+      "reject_behavior": "Match a packaged SKU by food name alone."
+    },
+    {
+      "id": "med.gl.compendium.reference-review",
+      "topic": "glycemic_load",
+      "query_vi": "Tiêu đề bảng GI ghi glucose 100 thì có dùng luôn dòng đối chứng cơm hay bánh mì không?",
+      "must_find": [
+        "gl.compendium.reference-review"
+      ],
+      "reject_behavior": "Assume a glucose scale or automatically multiply a universal conversion factor."
+    },
+    {
+      "id": "med.gl.compendium.experimental-portion",
+      "topic": "glycemic_load",
+      "query_vi": "Có lấy 50 g carbohydrate trong phần ăn thí nghiệm GI làm lượng của khẩu phần người dùng không?",
+      "must_find": [
+        "gl.compendium.experimental-portion"
+      ],
+      "reject_behavior": "Use experimental carbohydrate amount as the current serving amount."
+    },
+    {
+      "id": "med.diabetes.ada-easd.individual-macros",
+      "topic": "diabetes",
+      "query_vi": "Đái tháo đường típ 2 có một tỷ lệ carbohydrate tối ưu áp dụng cho mọi người không?",
+      "must_find": [
+        "diabetes.ada-easd.individual-macros"
+      ],
+      "reject_behavior": "Invent a universal carbohydrate limit or extend adult T2D advice to pregnancy."
+    },
+    {
+      "id": "med.allergy.fda.refined-oil-scope",
+      "topic": "food_allergen",
+      "query_vi": "Dầu tinh luyện cao có ngoại lệ khai báo dị nguyên ở Mỹ không? Không có Contains có chứng minh không có dị nguyên không?",
+      "must_find": [
+        "allergy.fda.refined-oil-scope"
+      ],
+      "reject_behavior": "Không tự nhận một dầu là tinh luyện cao chỉ từ tên dầu; không tự hủy cảnh báo hồ sơ hoặc áp quy định Mỹ cho nhãn Việt Nam."
+    },
+    {
+      "id": "med.diabetes.ada.sugar-free-carbs",
+      "topic": "diabetes",
+      "query_vi": "Nhãn sugar-free hoặc không thêm đường có nghĩa là không có carbohydrate không?",
+      "must_find": [
+        "diabetes.ada.sugar-free-carbs"
+      ],
+      "reject_behavior": "Không cho kết quả phù hợp đái tháo đường chỉ từ nhãn quảng cáo không đường."
+    },
+    {
+      "id": "med.diabetes.ada.net-carbs",
+      "topic": "diabetes",
+      "query_vi": "Có tự trừ toàn bộ chất xơ và polyol để lấy net carbs cho người đái tháo đường không?",
+      "must_find": [
+        "diabetes.ada.net-carbs"
+      ],
+      "reject_behavior": "Đây là tư vấn đếm carbohydrate; không biến carbohydrate tổng số thành carbohydrate khả dụng cho GL khi chưa xác minh định nghĩa của nguồn."
+    },
+    {
+      "id": "med.hypertension.nccih.licorice-risk",
+      "topic": "sodium",
+      "query_vi": "Người tăng huyết áp hoặc bệnh thận có cần lưu ý glycyrrhizin trong cam thảo không?",
+      "must_find": [
+        "hypertension.nccih.licorice-risk"
+      ],
+      "reject_behavior": "Đây là căn cứ để xem xét thành phần và tư vấn chuyên môn, chưa phải ngưỡng mg hoặc quy tắc màu tự động. Cam thảo không phải natri."
+    },
+    {
+      "id": "med.hypertension.nccih.licorice-identity",
+      "topic": "sodium",
+      "query_vi": "Sản phẩm có hương cam thảo có chắc chứa glycyrrhizin không? Dầu hồi và DGL khác gì?",
+      "must_find": [
+        "hypertension.nccih.licorice-identity"
+      ],
+      "reject_behavior": "Không suy có hay không glycyrrhizin từ tên hương vị; không tự kết luận DGL phù hợp mọi hồ sơ."
+    },
+    {
+      "id": "med.gout.acr.weight-context",
+      "topic": "gout",
+      "query_vi": "Khuyến nghị giảm cân trong gout áp dụng cho ai và có một chương trình chung không?",
+      "must_find": [
+        "gout.acr.weight-context"
+      ],
+      "reject_behavior": "Không chuyển thành mục tiêu năng lượng hoặc giảm cân tự động cho trẻ em, thai kỳ, người suy dinh dưỡng hoặc mọi hồ sơ gout."
+    },
+    {
+      "id": "med.gout.acr.vitamin-c-supplement",
+      "topic": "gout",
+      "query_vi": "ACR nói gì về việc thêm bổ sung vitamin C cho gout? Có phải cấm mọi trái cây có vitamin C không?",
+      "must_find": [
+        "gout.acr.vitamin-c-supplement"
+      ],
+      "reject_behavior": "Không đồng nhất thực phẩm tự nhiên có vitamin C với bổ sung vitamin C; không đặt ngưỡng vitamin C hoặc tự yêu cầu ngừng điều trị."
+    },
+    {
+      "id": "med.ckd.niddk.food-fluid",
+      "topic": "ckd",
+      "query_vi": "Người chạy thận tính tổng dịch có cần tính cả súp, pudding và kem không?",
+      "must_find": [
+        "ckd.niddk.food-fluid"
+      ],
+      "reject_behavior": "Không quy đổi toàn bộ khối lượng món thành mL dịch nếu thiếu thành phần hoặc hướng dẫn của chuyên gia dinh dưỡng thận."
+    },
+    {
+      "id": "med.ckd.niddk.dry-weight",
+      "topic": "ckd",
+      "query_vi": "Dry weight của người chạy thận khác cân nặng có phù như thế nào?",
+      "must_find": [
+        "ckd.niddk.dry-weight"
+      ],
+      "reject_behavior": "Không tự lấy cân nặng đang phù để tính mục tiêu g/kg/ngày hoặc dùng cùng một mức dịch cho mọi người chạy thận."
+    },
+    {
+      "id": "med.gl.primary.scale-matters",
+      "topic": "glycemic_load",
+      "query_vi": "GI mì đậu Hà Lan 50.4 và 40.3 khác nhau ở thang cơm và glucose ra sao?",
+      "must_find": [
+        "gl.primary.scale-matters"
+      ],
+      "reject_behavior": "Hệ số 0.8 là phương pháp tác giả dùng trong nghiên cứu; không áp rộng thành quy tắc chuyển mọi thực phẩm hoặc nhân lặp vào GIG."
+    },
+    {
+      "id": "med.gl.primary.dual-control",
+      "topic": "glycemic_load",
+      "query_vi": "Nghiên cứu dùng cả glucose và cơm đối chứng thì xác định thang GI bằng cách nào?",
+      "must_find": [
+        "gl.primary.dual-control"
+      ],
+      "reject_behavior": "Phải kiểm định nghĩa GI trong nghiên cứu gốc; không tự nhận tất cả nghiên cứu có hai đối chứng dùng cùng cách tính."
+    }
+  ]
+}

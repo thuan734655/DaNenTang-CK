@@ -1,0 +1,90 @@
+{
+  "contract_version": "v1",
+  "owner": "CAT-02 (Vương Ngọc Thuận)",
+  "consumers": ["SCAN-02", "SCAN-04", "KB-02"],
+  "lookup_found": {
+    "status": "found",
+    "market": "VN",
+    "gtin14": "02000000000015",
+    "label_version": 1,
+    "product": {
+      "id": "oat-original",
+      "name": "Bánh yến mạch vị nguyên bản",
+      "brand": "NutriGuard Demo",
+      "variant": "nguyen-ban",
+      "pack": "180 g",
+      "measure_basis": { "amount": "100", "unit": "g" },
+      "nutrients": {
+        "sodium_mg": "400",
+        "carbohydrate_g": "60",
+        "protein_g": "8.5"
+      },
+      "declared_allergens": [
+        { "id": "peanut", "type": "may_contain", "text": "Có thể chứa đậu phộng." }
+      ]
+    },
+    "missing_fields": [],
+    "evidence": [
+      { "source": "synthetic-demo-v1", "revision": 1, "field_scope": "all_fields" }
+    ],
+    "etag": "W/\"oat-original-r1\"",
+    "verify_until": "2026-12-20T00:00:00Z"
+  },
+  "lookup_missing_field_and_zero": {
+    "status": "found",
+    "market": "VN",
+    "gtin14": "02000000000022",
+    "label_version": 1,
+    "product": {
+      "id": "rice-partial",
+      "name": "Bánh gạo rong biển",
+      "measure_basis": { "amount": "100", "unit": "g" },
+      "nutrients": {
+        "sodium_mg": null,
+        "carbohydrate_g": "74",
+        "protein_g": "5"
+      }
+    },
+    "missing_fields": ["sodium_mg"],
+    "note": "null biểu thị thiếu dữ liệu, tách biệt hoàn toàn với \"0\" ở no-sodium."
+  },
+  "lookup_needs_verification": {
+    "status": "needs_verification",
+    "market": "VN",
+    "gtin14": "02000000000046",
+    "label_version": 1,
+    "product_id": "oat-verify"
+  },
+  "lookup_ambiguous": {
+    "status": "ambiguous",
+    "market": "VN",
+    "gtin14": "02000000000999",
+    "candidates": [
+      { "id": "sku-a", "name": "Sản phẩm mẫu A", "variant": "vi-a", "pack": "100 g" },
+      { "id": "sku-b", "name": "Sản phẩm mẫu B", "variant": "vi-b", "pack": "150 g" }
+    ]
+  },
+  "lookup_not_found": {
+    "status": "not_found",
+    "market": "VN",
+    "gtin14": "02000000000992",
+    "candidates": []
+  },
+  "search_sample": {
+    "query": "banh yen mạch cacoa",
+    "market": "VN",
+    "limit": 5,
+    "candidates": [
+      {
+        "id": "oat-cocoa",
+        "name": "Bánh yến mạch vị cacao",
+        "brand": "NutriGuard Demo",
+        "variant": "cacao",
+        "pack": "180 g",
+        "gtin14": "02000000000039",
+        "status": "published",
+        "revision": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "contract_version": "v1",
+  "owner": "SCAN-03 / SCAN-04 (Đoàn Nhật Ánh)",
+  "consumers": ["KB-02"],
+  "complete_ocr_sample": {
+    "scan_id": "scan-demo-rice-partial-001",
+    "image_id": "img-rice-partial-clean-01",
+    "label_revision": 1,
+    "model_version": "yolov8n-paddleocr-onnx-v1",
+    "fields": [
+      {
+        "field_key": "sodium_mg",
+        "kind": "nutrient",
+        "raw_text": "Natri / Sodium: 200 mg / 100 g",
+        "value": "200",
+        "unit": "mg",
+        "basis": { "amount": "100", "unit": "g", "kind": "per_100g" },
+        "status": "verified_label",
+        "bbox": [120, 340, 520, 410],
+        "confidence": 0.94,
+        "evidence": [
+          {
+            "source_type": "ocr_image",
+            "scan_id": "scan-demo-rice-partial-001",
+            "image_id": "img-rice-partial-clean-01",
+            "version": 1,
+            "region": "nutrition_table"
+          }
+        ]
+      }
+    ]
+  },
+  "glare_missing_allergen_sample": {
+    "scan_id": "scan-demo-oat-verify-glare-002",
+    "image_id": "img-oat-verify-glare-01",
+    "label_revision": 1,
+    "model_version": "yolov8n-paddleocr-onnx-v1",
+    "fields": [
+      {
+        "field_key": "allergen_declaration",
+        "kind": "allergen",
+        "raw_text": "",
+        "value": null,
+        "unit": null,
+        "basis": null,
+        "status": "missing",
+        "region_state": "glare_retake_required",
+        "bbox": [80, 510, 540, 620],
+        "confidence": 0.21,
+        "evidence": [
+          {
+            "source_type": "ocr_image",
+            "scan_id": "scan-demo-oat-verify-glare-002",
+            "image_id": "img-oat-verify-glare-01",
+            "version": 1,
+            "region": "allergen_notice"
+          }
+        ]
+      }
+    ]
+  }
+}

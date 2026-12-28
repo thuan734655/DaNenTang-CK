@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "purpose": "local-device-test-products-from-user-label-photos",
+  "products": [
+    {
+      "id": "lotte-xylitol-lime-mint-55g",
+      "status": "published",
+      "revision": 1,
+      "name": "Kẹo gum không đường Lotte Xylitol (Hương Lime Mint)",
+      "brand": "Lotte",
+      "variant": "Hương Lime Mint, hũ 55,1 g",
+      "pack": "55,1 g",
+      "market": "VN",
+      "gtin13": "8934677000341",
+      "gtin14": "08934677000341",
+      "ingredients": "Chất tạo ngọt tự nhiên: Xylitol 39%, Maltitol; Cốt gôm; Hương liệu bạc hà chanh giống tự nhiên; Chất làm dày (INS 414); Chất làm rắn chắc (Dicalci hydro phosphat); Chất làm bóng (INS 903, INS 901, INS 904); Chất tạo ngọt tổng hợp (INS 951); Màu thực phẩm tổng hợp (INS 102, INS 132). Lưu ý: Sản phẩm có lecithin đậu nành.",
+      "declared_allergens": [
+        {
+          "id": "soy",
+          "type": "contains",
+          "text": "Sản phẩm có lecithin đậu nành."
+        }
+      ],
+      "measure_basis": {
+        "amount": "100",
+        "unit": "g",
+        "display": "Trong 100 g"
+      },
+      "nutrients": {
+        "energy_kcal": "360.2",
+        "carbohydrate_g": "86.5",
+        "total_sugars_g": "0.0",
+        "fat_g": "1.4",
+        "sodium_mg": "11.6"
+      },
+      "portion": {
+        "amount": "10",
+        "unit": "g"
+      },
+      "missing_knowledge": [
+        "gi_verified",
+        "available_carbohydrate_g"
+      ],
+      "image_key": "lotte-xylitol-lime-mint",
+      "provenance": "user-label-photo:01-GX/LTV/2019 (Công ty TNHH Lotte Việt Nam)"
+    }
+  ]
+}

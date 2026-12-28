@@ -1,0 +1,216 @@
+{
+  "realm": "nutriguard-dev",
+  "enabled": true,
+  "displayName": "NutriGuard AI (Dev)",
+  "sslRequired": "external",
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "resetPasswordAllowed": true,
+  "editUsernameAllowed": false,
+  "bruteForceProtected": true,
+  "accessTokenLifespan": 900,
+  "ssoSessionIdleTimeout": 28800,
+  "ssoSessionMaxLifespan": 28800,
+  "roles": {
+    "realm": [
+      { "name": "family_user", "description": "Tài khoản gia đình dùng app di động" },
+      { "name": "system_admin", "description": "Quản trị viên toàn hệ thống" },
+      { "name": "catalog_editor", "description": "Biên tập viên catalog sản phẩm" },
+      { "name": "catalog_reviewer", "description": "Kiểm duyệt viên công bố/thu hồi nhãn" },
+      { "name": "dataset_editor", "description": "Biên tập viên dataset bệnh lý" },
+      { "name": "knowledge_reviewer", "description": "Kiểm duyệt viên tri thức và giải thích" },
+      { "name": "clinical_reviewer", "description": "Kiểm duyệt viên chuyên môn quy tắc lâm sàng" },
+      { "name": "release_publisher", "description": "Phát hành và thu hồi gói tri thức" },
+      { "name": "account_operator", "description": "Vận hành tài khoản gia đình và xem thiết bị" },
+      { "name": "auditor", "description": "Đọc nhật ký audit kỹ thuật" }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "nutriguard-mobile",
+      "name": "NutriGuard AI Mobile App",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "implicitFlowEnabled": false,
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      },
+      "redirectUris": [
+        "nutriguard://auth/callback",
+        "exp://127.0.0.1:8081/--/auth/callback",
+        "http://localhost:8081/auth/callback"
+      ],
+      "webOrigins": ["+"],
+      "defaultClientScopes": ["openid", "profile", "email", "roles"],
+      "protocolMappers": [
+        {
+          "name": "nutriguard-mobile-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "consentRequired": false,
+          "config": {
+            "included.client.audience": "nutriguard-mobile",
+            "id.token.claim": "true",
+            "access.token.claim": "true"
+          }
+        }
+      ]
+    },
+    {
+      "clientId": "nutriguard-admin",
+      "name": "NutriGuard AI Web Admin",
+      "enabled": true,
+      "publicClient": false,
+      "secret": "nutriguard-admin-dev-secret-change-me",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "implicitFlowEnabled": false,
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      },
+      "redirectUris": [
+        "http://localhost:8000/v1/admin/auth/callback",
+        "http://localhost:5173/auth/callback"
+      ],
+      "webOrigins": ["http://localhost:5173", "http://localhost:8000"],
+      "defaultClientScopes": ["basic", "profile", "email", "roles"],
+      "protocolMappers": [
+        {
+          "name": "nutriguard-admin-realm-roles",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-realm-role-mapper",
+          "config": {
+            "multivalued": "true",
+            "claim.name": "roles",
+            "jsonType.label": "String",
+            "id.token.claim": "true",
+            "access.token.claim": "false"
+          }
+        },
+        {
+          "name": "nutriguard-admin-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "consentRequired": false,
+          "config": {
+            "included.client.audience": "nutriguard-admin",
+            "id.token.claim": "true",
+            "access.token.claim": "true"
+          }
+        }
+      ]
+    },
+    {
+      "clientId": "nutriguard-admin-service",
+      "name": "NutriGuard Backend Keycloak Admin Service Account",
+      "enabled": true,
+      "publicClient": false,
+      "secret": "nutriguard-service-dev-secret-change-me",
+      "serviceAccountsEnabled": true,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false
+    }
+  ],
+  "users": [
+    {
+      "id": "10000000-0000-4000-8000-000000000001",
+      "username": "family-dev-001",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Gia",
+      "lastName": "Dinh",
+      "email": "family-dev-001@nutriguard.local",
+      "credentials": [{ "type": "password", "value": "DevPass!2026", "temporary": false }],
+      "realmRoles": ["family_user"]
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000001",
+      "username": "admin-dev",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "System",
+      "lastName": "Admin",
+      "email": "admin-dev@nutriguard.local",
+      "credentials": [{ "type": "password", "value": "AdminPass!2026", "temporary": false }],
+      "realmRoles": ["system_admin"]
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000002",
+      "username": "catalog-editor-001",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Catalog",
+      "lastName": "Editor",
+      "email": "catalog-editor@nutriguard.local",
+      "credentials": [{ "type": "password", "value": "EditorPass!2026", "temporary": false }],
+      "realmRoles": ["catalog_editor"]
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000003",
+      "username": "catalog-reviewer-001",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Catalog",
+      "lastName": "Reviewer",
+      "email": "catalog-reviewer@nutriguard.local",
+      "credentials": [{ "type": "password", "value": "ReviewerPass!2026", "temporary": false }],
+      "realmRoles": ["catalog_reviewer"]
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000004",
+      "username": "account-operator-001",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Account",
+      "lastName": "Operator",
+      "email": "account-operator@nutriguard.local",
+      "credentials": [{ "type": "password", "value": "OperatorPass!2026", "temporary": false }],
+      "realmRoles": ["account_operator"]
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000005",
+      "username": "clinical-reviewer-001",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Clinical",
+      "lastName": "Reviewer",
+      "email": "clinical-reviewer@nutriguard.local",
+      "credentials": [{ "type": "password", "value": "ClinicalPass!2026", "temporary": false }],
+      "realmRoles": ["clinical_reviewer", "knowledge_reviewer"]
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000006",
+      "username": "auditor-001",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "System",
+      "lastName": "Auditor",
+      "email": "auditor@nutriguard.local",
+      "credentials": [{ "type": "password", "value": "AuditorPass!2026", "temporary": false }],
+      "realmRoles": ["auditor"]
+    },
+    {
+      "username": "service-account-nutriguard-admin-service",
+      "enabled": true,
+      "serviceAccountClientId": "nutriguard-admin-service",
+      "clientRoles": {
+        "realm-management": ["view-users", "query-users", "manage-users", "view-realm"]
+      },
+      "realmRoles": [
+        "family_user",
+        "system_admin",
+        "catalog_editor",
+        "catalog_reviewer",
+        "dataset_editor",
+        "knowledge_reviewer",
+        "clinical_reviewer",
+        "release_publisher",
+        "account_operator",
+        "auditor"
+      ]
+    }
+  ]
+}

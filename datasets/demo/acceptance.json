@@ -1,0 +1,146 @@
+[
+  {
+    "id": "TC-01",
+    "goal": "Create, edit, delete",
+    "file": "evaluation.json",
+    "note": "fixture-home; four isolated profiles"
+  },
+  {
+    "id": "TC-02",
+    "goal": "Barcode/cache/manual entry",
+    "file": "catalog.json",
+    "note": "oat-original; barcode image"
+  },
+  {
+    "id": "TC-03",
+    "goal": "Reject other package image and repair OCR",
+    "file": "ocr/manifest.jsonl",
+    "note": "oat-original/glare, rice-partial/clean; compare against catalog"
+  },
+  {
+    "id": "TC-04",
+    "goal": "New label vs stale",
+    "file": "evaluation.json",
+    "note": "stale-allergen + oat-verify/clean"
+  },
+  {
+    "id": "TC-05",
+    "goal": "Uncertain allergen photo",
+    "file": "ocr/manifest.jsonl",
+    "note": "oat-verify/glare"
+  },
+  {
+    "id": "TC-06",
+    "goal": "Family and late response",
+    "file": "evaluation.json",
+    "note": "family-scan; change request order in test harness"
+  },
+  {
+    "id": "TC-07",
+    "goal": "Distinct portions and missing targets",
+    "file": "evaluation.json",
+    "note": "family-scan, missing-gi, no personal rule variant"
+  },
+  {
+    "id": "TC-08",
+    "goal": "CKD/gout field missing",
+    "file": "catalog.json",
+    "note": "bean-mix potassium=null plus reference chunks"
+  },
+  {
+    "id": "TC-09",
+    "goal": "Color independence and no tracking",
+    "file": "evaluation.json",
+    "note": "family-scan includes fixture-empty"
+  },
+  {
+    "id": "TC-10",
+    "goal": "RAG sources and draft guard",
+    "file": "rag/cases.json",
+    "note": "decision fixtures plus service harness"
+  },
+  {
+    "id": "TC-11",
+    "goal": "Draft, release, damaged package",
+    "file": "rag/cases.json",
+    "note": "publish cases plus signing harness"
+  },
+  {
+    "id": "TC-12",
+    "goal": "Offline cache and sync",
+    "file": "sync.json",
+    "note": "cache/queue scenarios"
+  },
+  {
+    "id": "TC-13",
+    "goal": "Isolation and privacy",
+    "file": "sync.json",
+    "note": "pair, wrong account, modified cipher, public-only prompt"
+  },
+  {
+    "id": "TC-14",
+    "goal": "Conflict and stale after deletion",
+    "file": "sync.json",
+    "note": "shared field version conflicts"
+  },
+  {
+    "id": "TC-15",
+    "goal": "Revoke and key change",
+    "file": "sync.json",
+    "note": "old device after rotation"
+  },
+  {
+    "id": "TC-16",
+    "goal": "Android/iOS benchmarking",
+    "file": "ocr/manifest.jsonl",
+    "note": "same label and EAN assets on both platforms"
+  },
+  {
+    "id": "TC-17",
+    "goal": "Voice extension",
+    "file": "evaluation.json",
+    "note": "optional; excluded from December MVP"
+  },
+  {
+    "id": "TC-18",
+    "goal": "Serving boundary",
+    "file": "evaluation.json",
+    "note": "below, exact-strict, exact-inclusive, above, rounded-boundary"
+  },
+  {
+    "id": "TC-19",
+    "goal": "Daily totals and projected dose",
+    "file": "evaluation.json",
+    "note": "daily-unknown, daily-projected"
+  },
+  {
+    "id": "TC-20",
+    "goal": "Partial label and verified patch",
+    "file": "evaluation.json",
+    "note": "missing-nutrient, ocr-patch"
+  },
+  {
+    "id": "TC-21",
+    "goal": "Product-image extension",
+    "file": "catalog.json",
+    "note": "optional; excluded from December MVP"
+  },
+  {
+    "id": "TC-22",
+    "goal": "Yellow interval edges",
+    "file": "evaluation.json",
+    "note": "yellow-low-edge, yellow-high-edge, above, exact-strict"
+  },
+  {
+    "id": "TC-23",
+    "goal": "Switch LLM host",
+    "file": "rag/cases.json",
+    "note": "prefix, timeout, auth, invalid citations"
+  },
+  {
+    "id": "TC-24",
+    "goal": "Vietnamese catalog search",
+    "file": "catalog.json",
+    "note": "search cases; skip draft and stale fields"
+  }
+]

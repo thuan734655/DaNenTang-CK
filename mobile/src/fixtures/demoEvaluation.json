@@ -1,0 +1,299 @@
+{
+  "schema_version": 1,
+  "purpose": "synthetic-demo-only",
+  "health_advice": false,
+  "households": [
+    {
+      "id": "fixture-home",
+      "profiles": [
+        {
+          "id": "fixture-child",
+          "display_name": "Hồ sơ A",
+          "allergen_ids": [
+            "peanut"
+          ],
+          "rules": [
+            "declared-peanut"
+          ]
+        },
+        {
+          "id": "fixture-sodium",
+          "display_name": "Hồ sơ B",
+          "rules": [
+            "sodium-demo-portion"
+          ],
+          "portion": {
+            "amount": "30",
+            "unit": "g"
+          }
+        },
+        {
+          "id": "fixture-gl",
+          "display_name": "Hồ sơ C",
+          "rules": [
+            "missing-gi"
+          ],
+          "portion": {
+            "amount": "30",
+            "unit": "g"
+          }
+        },
+        {
+          "id": "fixture-empty",
+          "display_name": "Hồ sơ D",
+          "rules": []
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "declared-peanut",
+      "type": "allergen_presence",
+      "allergen": "peanut",
+      "matches": [
+        "contains",
+        "may_contain"
+      ],
+      "level": "RED"
+    },
+    {
+      "id": "sodium-demo-portion",
+      "type": "nutrient_limit",
+      "nutrient": "sodium_mg",
+      "unit": "mg",
+      "basis": "portion",
+      "operator": ">",
+      "threshold": "150",
+      "level": "RED"
+    },
+    {
+      "id": "sodium-demo-inclusive",
+      "type": "nutrient_limit",
+      "nutrient": "sodium_mg",
+      "unit": "mg",
+      "basis": "portion",
+      "operator": ">=",
+      "threshold": "150",
+      "level": "RED"
+    },
+    {
+      "id": "sodium-demo-yellow",
+      "type": "healthy_review_fixture",
+      "nutrient": "sodium_mg",
+      "unit": "mg",
+      "basis": "portion",
+      "min_inclusive": "120",
+      "max_inclusive": "150",
+      "level": "YELLOW"
+    },
+    {
+      "id": "sodium-demo-day",
+      "type": "nutrient_limit",
+      "nutrient": "sodium_mg",
+      "unit": "mg",
+      "basis": "day_projected",
+      "operator": ">",
+      "threshold": "1000",
+      "level": "RED"
+    },
+    {
+      "id": "missing-gi",
+      "type": "glycemic_load",
+      "required": [
+        "available_carbohydrate_g",
+        "gi_verified"
+      ]
+    }
+  ],
+  "case_expectations": [
+    {
+      "id": "family-scan",
+      "product": "oat-original",
+      "checked_at_portion": {
+        "amount": "30",
+        "unit": "g"
+      },
+      "outcomes": [
+        {
+          "profile": "fixture-child",
+          "level": "RED",
+          "evidence": "Có thể chứa đậu phộng."
+        },
+        {
+          "profile": "fixture-sodium",
+          "level": "GREEN",
+          "sodium_mg": "120"
+        },
+        {
+          "profile": "fixture-gl",
+          "level": "INSUFFICIENT_DATA",
+          "carbohydrate_g": "18",
+          "missing": [
+            "gi_verified",
+            "available_carbohydrate_g"
+          ]
+        },
+        {
+          "profile": "fixture-empty",
+          "level": "NOT_EVALUATED"
+        }
+      ]
+    },
+    {
+      "id": "exact-strict",
+      "product": "oat-original",
+      "rule": "sodium-demo-portion",
+      "portion": {
+        "amount": "37.5",
+        "unit": "g"
+      },
+      "expected_mg": "150",
+      "level": "GREEN"
+    },
+    {
+      "id": "exact-inclusive",
+      "product": "oat-original",
+      "rule": "sodium-demo-inclusive",
+      "portion": {
+        "amount": "37.5",
+        "unit": "g"
+      },
+      "expected_mg": "150",
+      "level": "RED"
+    },
+    {
+      "id": "above",
+      "product": "oat-original",
+      "rule": "sodium-demo-portion",
+      "portion": {
+        "amount": "50",
+        "unit": "g"
+      },
+      "expected_mg": "200",
+      "level": "RED"
+    },
+    {
+      "id": "rounded-boundary",
+      "product": "oat-original",
+      "rule": "sodium-demo-portion",
+      "portion": {
+        "amount": "37.51",
+        "unit": "g"
+      },
+      "expected_mg": "150.04",
+      "level": "RED"
+    },
+    {
+      "id": "below",
+      "product": "oat-original",
+      "rule": "sodium-demo-portion",
+      "portion": {
+        "amount": "30",
+        "unit": "g"
+      },
+      "expected_mg": "120",
+      "level": "GREEN"
+    },
+    {
+      "id": "yellow-low-edge",
+      "product": "oat-original",
+      "rule": "sodium-demo-yellow",
+      "portion": {
+        "amount": "30",
+        "unit": "g"
+      },
+      "expected_mg": "120",
+      "level": "YELLOW"
+    },
+    {
+      "id": "yellow-high-edge",
+      "product": "oat-original",
+      "rule": "sodium-demo-yellow",
+      "portion": {
+        "amount": "37.5",
+        "unit": "g"
+      },
+      "expected_mg": "150",
+      "level": "YELLOW"
+    },
+    {
+      "id": "mixed-units",
+      "product": "drink-volume",
+      "rule": "sodium-demo-portion",
+      "portion": {
+        "amount": "30",
+        "unit": "g"
+      },
+      "level": "INSUFFICIENT_DATA",
+      "missing": [
+        "density"
+      ]
+    },
+    {
+      "id": "daily-unknown",
+      "product": "oat-original",
+      "rule": "sodium-demo-day",
+      "portion": {
+        "amount": "30",
+        "unit": "g"
+      },
+      "consumed_today_mg": null,
+      "expected_mg": "120",
+      "level": "INSUFFICIENT_DATA"
+    },
+    {
+      "id": "daily-projected",
+      "product": "oat-original",
+      "rule": "sodium-demo-day",
+      "portion": {
+        "amount": "30",
+        "unit": "g"
+      },
+      "consumed_today_mg": "900",
+      "expected_mg": "120",
+      "projected_mg": "1020",
+      "level": "RED"
+    },
+    {
+      "id": "missing-nutrient",
+      "product": "rice-partial",
+      "rule": "sodium-demo-portion",
+      "portion": {
+        "amount": "30",
+        "unit": "g"
+      },
+      "expected_region": "nutrition",
+      "level": "INSUFFICIENT_DATA"
+    },
+    {
+      "id": "ocr-patch",
+      "product": "rice-partial",
+      "rule": "sodium-demo-portion",
+      "portion": {
+        "amount": "30",
+        "unit": "g"
+      },
+      "verified_patch": {
+        "sodium_mg": "200"
+      },
+      "expected_mg": "60",
+      "level": "GREEN"
+    },
+    {
+      "id": "milk-not-peanut",
+      "product": "oat-cocoa",
+      "rule": "declared-peanut",
+      "level": "GREEN",
+      "scope": "fully observed synthetic label"
+    },
+    {
+      "id": "stale-allergen",
+      "product": "oat-verify",
+      "rule": "declared-peanut",
+      "expected_region": "allergens",
+      "before": "INSUFFICIENT_DATA",
+      "with_verified_label": "RED"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "contract_version": "v1",
+  "owner": "ID-01 (Mai Văn Tỉnh)",
+  "consumers": ["CAT-03", "KB-01", "KB-04"],
+  "me_response": {
+    "actor_id": "staff-dev-001",
+    "username": "admin-dev",
+    "roles": ["catalog_editor", "catalog_reviewer"],
+    "reauthenticated_at": "2026-12-12T09:00:00Z",
+    "session_expires_at": "2026-12-12T17:00:00Z"
+  },
+  "error_contract": {
+    "401": { "code": "UNAUTHENTICATED", "message": "Phiên đăng nhập không hợp lệ hoặc đã hết hạn." },
+    "403": { "code": "FORBIDDEN", "message": "Tài khoản không có quyền thực hiện thao tác này." },
+    "409": { "code": "VERSION_CONFLICT", "message": "Phiên bản bản ghi đã thay đổi, cần tải lại." }
+  }
+}

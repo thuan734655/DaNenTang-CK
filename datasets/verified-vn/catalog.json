@@ -1,0 +1,475 @@
+{
+  "schema_version": 1,
+  "nutrient_units": {
+    "energy": "kcal",
+    "protein": "g",
+    "fat": "g",
+    "saturated_fat": "g",
+    "cholesterol": "mg",
+    "carbohydrate": "g",
+    "total_sugars": "g",
+    "fiber": "mg",
+    "sodium": "mg",
+    "calcium": "mg",
+    "zinc": "mcg",
+    "magnesium": "mg",
+    "vitamin_a": "IU",
+    "vitamin_d3": "IU",
+    "vitamin_b6": "mcg",
+    "vitamin_b9": "mcg",
+    "vitamin_b12": "mcg",
+    "potassium": "mg",
+    "phosphorus": "mg"
+  },
+  "products": [
+    {
+      "gtin": "8934614015025",
+      "name": "Sữa đậu nành Fami Nguyên Chất",
+      "variant": "Có đường, hộp giấy 200 mL",
+      "brand": "Fami",
+      "category": "soy_drink",
+      "market": "VN",
+      "net_content": {
+        "value": "200",
+        "unit": "mL"
+      },
+      "label_evidence": {
+        "source_id": "fami-original",
+        "pdf_page": 27,
+        "label_revision": "FA36H-AOP9-140725",
+        "barcode_check": "ean13_symbol_decoded_and_digits_read",
+        "areas": "Mặt giữa dưới ghi dung tích. Cột hẹp bên trái có thành phần, dị nguyên và mã vạch. Bảng dinh dưỡng ở cột phải."
+      },
+      "market_listing_url": "https://qns.com.vn/sua-dau-nanh-fami-canxi-vi-ca-phe-1649045927",
+      "ingredients_summary_vi": [
+        "nước",
+        "dịch đậu nành hạt (44%)",
+        "đường (8,5%)",
+        "chất ổn định (471, 407, 500(ii))",
+        "hương liệu giống tự nhiên",
+        "muối"
+      ],
+      "allergen_observations": [
+        {
+          "id": "soy",
+          "status": "contains",
+          "kind": "contains_statement",
+          "evidence_vi": "Có chứa đậu nành"
+        }
+      ],
+      "precautionary_statement": null,
+      "nutrition": {
+        "basis": {
+          "kind": "per_100_ml",
+          "value": "100",
+          "unit": "mL"
+        },
+        "values": {
+          "energy": "59",
+          "protein": "2.2",
+          "fat": "1.3",
+          "cholesterol": "0",
+          "carbohydrate": "9.4",
+          "total_sugars": "9.3",
+          "fiber": "220",
+          "sodium": "25"
+        },
+        "unlisted_for_mvp": [
+          "potassium",
+          "phosphorus",
+          "saturated_fat"
+        ]
+      }
+    },
+    {
+      "gtin": "8934614021644",
+      "name": "Sữa đậu nành Fami Nguyên Chất",
+      "variant": "Có đường, bịch 200 mL",
+      "brand": "Fami",
+      "category": "soy_drink",
+      "market": "VN",
+      "net_content": {
+        "value": "200",
+        "unit": "mL"
+      },
+      "label_evidence": {
+        "source_id": "fami-original",
+        "pdf_page": 28,
+        "label_revision": "CA40B-RTB-200225",
+        "barcode_check": "ean13_symbol_decoded_and_digits_read",
+        "areas": "Tên và dung tích ở mặt trước. Mã vạch, thành phần, dị nguyên và dinh dưỡng ở cột trái."
+      },
+      "market_listing_url": "https://qns.com.vn/sua-dau-nanh-fami-nguyen-chat-co-duong-bich-200ml-1730518175",
+      "ingredients_summary_vi": [
+        "nước",
+        "dịch đậu nành hạt (44%)",
+        "đường (8,5%)",
+        "chất ổn định (471, 407, 500(ii))",
+        "hương liệu giống tự nhiên",
+        "muối"
+      ],
+      "allergen_observations": [
+        {
+          "id": "soy",
+          "status": "contains",
+          "kind": "contains_statement",
+          "evidence_vi": "Có chứa đậu nành"
+        }
+      ],
+      "precautionary_statement": null,
+      "nutrition": {
+        "basis": {
+          "kind": "per_100_ml",
+          "value": "100",
+          "unit": "mL"
+        },
+        "values": {
+          "energy": "59",
+          "protein": "2.2",
+          "fat": "1.3",
+          "cholesterol": "0",
+          "carbohydrate": "9.4",
+          "total_sugars": "9.3",
+          "fiber": "220",
+          "sodium": "25"
+        },
+        "unlisted_for_mvp": [
+          "potassium",
+          "phosphorus",
+          "saturated_fat"
+        ]
+      }
+    },
+    {
+      "gtin": "8934614030509",
+      "name": "Sữa đậu nành Fami Canxi",
+      "variant": "Ít đường, hộp giấy 200 mL",
+      "brand": "Fami",
+      "category": "soy_drink",
+      "market": "VN",
+      "net_content": {
+        "value": "200",
+        "unit": "mL"
+      },
+      "label_evidence": {
+        "source_id": "fami-calcium-light",
+        "pdf_page": 21,
+        "label_revision": "CL36H-AOP9-140725",
+        "barcode_check": "ean13_symbol_decoded_and_digits_read",
+        "areas": "Mặt giữa dưới ghi dung tích. Cột hẹp bên trái có thành phần, dị nguyên và mã vạch. Bảng dinh dưỡng ở cột phải."
+      },
+      "market_listing_url": "https://cooponline.vn/sua-dau-nanh-fami-canxi-it-duong-36-x-200ml--s250102640",
+      "ingredients_summary_vi": [
+        "dịch đậu nành hạt (50%)",
+        "nước",
+        "đường (5,8%)",
+        "canxi (0,18%), gồm tricalci phosphat và canxi từ tảo biển",
+        "chất ổn định (471, 418, 407, 500(ii))",
+        "dầu đậu nành",
+        "hương liệu giống tự nhiên",
+        "vitamin A, D3, B6, B9, B12 và khoáng chất magiê, kẽm",
+        "muối"
+      ],
+      "allergen_observations": [
+        {
+          "id": "soy",
+          "status": "contains",
+          "kind": "contains_statement",
+          "evidence_vi": "Có chứa đậu nành"
+        }
+      ],
+      "precautionary_statement": null,
+      "nutrition": {
+        "basis": {
+          "kind": "per_100_ml",
+          "value": "100",
+          "unit": "mL"
+        },
+        "values": {
+          "energy": "50",
+          "protein": "2.5",
+          "fat": "1.4",
+          "cholesterol": "0",
+          "carbohydrate": "6.7",
+          "total_sugars": "6.5",
+          "sodium": "25",
+          "calcium": "80",
+          "zinc": "380",
+          "magnesium": "18",
+          "vitamin_a": "160",
+          "vitamin_d3": "48",
+          "vitamin_b6": "160",
+          "vitamin_b9": "32",
+          "vitamin_b12": "0.23"
+        },
+        "unlisted_for_mvp": [
+          "potassium",
+          "phosphorus",
+          "saturated_fat"
+        ]
+      }
+    },
+    {
+      "gtin": "8934614031216",
+      "name": "Sữa đậu nành Fami Canxi",
+      "variant": "Vị sô cô la, hộp giấy 200 mL",
+      "brand": "Fami",
+      "category": "soy_drink",
+      "market": "VN",
+      "net_content": {
+        "value": "200",
+        "unit": "mL"
+      },
+      "label_evidence": {
+        "source_id": "fami-calcium-chocolate",
+        "pdf_page": 21,
+        "label_revision": "CS36H-AOP9-140725",
+        "barcode_check": "ean13_symbol_decoded_and_digits_read",
+        "areas": "Mặt giữa dưới ghi dung tích. Cột hẹp bên trái có thành phần, dị nguyên và mã vạch. Bảng dinh dưỡng ở cột phải."
+      },
+      "market_listing_url": "https://qns.com.vn/sua-fami-nguyen-chat-bich-200ml-1574232196",
+      "ingredients_summary_vi": [
+        "nước",
+        "dịch đậu nành hạt (40%)",
+        "đường",
+        "bột kem thực vật",
+        "bột cacao (0,47%)",
+        "canxi (0,18%), gồm tricalci phosphat và canxi từ tảo biển",
+        "hương sô cô la giống tự nhiên và hương liệu giống tự nhiên",
+        "chất ổn định (471, 418, 407, 500(ii))",
+        "muối",
+        "vitamin A, D3, B6, B9, B12 và khoáng chất magiê, kẽm"
+      ],
+      "allergen_observations": [
+        {
+          "id": "soy",
+          "status": "contains",
+          "kind": "contains_statement",
+          "evidence_vi": "Có chứa đậu nành"
+        }
+      ],
+      "precautionary_statement": null,
+      "nutrition": {
+        "basis": {
+          "kind": "per_100_ml",
+          "value": "100",
+          "unit": "mL"
+        },
+        "values": {
+          "energy": "63",
+          "protein": "2.0",
+          "fat": "1.8",
+          "cholesterol": "0",
+          "carbohydrate": "9.4",
+          "total_sugars": "9.3",
+          "sodium": "35",
+          "calcium": "80",
+          "zinc": "380",
+          "magnesium": "18",
+          "vitamin_a": "160",
+          "vitamin_d3": "48",
+          "vitamin_b6": "160",
+          "vitamin_b9": "32",
+          "vitamin_b12": "0.23"
+        },
+        "unlisted_for_mvp": [
+          "potassium",
+          "phosphorus",
+          "saturated_fat"
+        ]
+      }
+    },
+    {
+      "gtin": "8934563184148",
+      "name": "Hảo Hảo hương vị mì Gà Vàng",
+      "variant": "Thực phẩm bổ sung, gói 74 g",
+      "brand": "Hảo Hảo",
+      "category": "instant_noodles",
+      "market": "VN",
+      "net_content": {
+        "value": "74",
+        "unit": "g"
+      },
+      "label_evidence": {
+        "source_id": "acecook-hao-hao-chicken",
+        "pdf_page": 3,
+        "label_revision": "109.ACV.2025",
+        "barcode_check": "ean13_symbol_decoded_and_digits_read",
+        "areas": "Khối lượng ở mặt trước. Xoay khu vực mặt sau 180° để đọc danh sách thành phần, dị nguyên, mã và bảng dinh dưỡng."
+      },
+      "market_listing_url": "https://acecookvietnam.vn/promotion/the-le-chuong-trinh-khuyen-mai-thu-van-may-trung-ngay-qua-hao/",
+      "ingredients_summary_vi": [
+        "vắt mì gồm bột mì (631,89 g/kg theo dòng trên nhãn), dầu cọ, tinh bột khoai mì, muối, calci carbonat, đường, nước mắm, bột cà ry và curcumin",
+        "phụ gia trong vắt mì (621, 451(i), 466, 501(i), 500(i), 320, 321)",
+        "gia vị gồm muối, dầu cọ, đường, tỏi, tiêu, ớt, hương liệu, hành lá sấy, curcumin, oleoresin paprika và bột chiết xuất gà",
+        "phụ gia trong gói gia vị (621, 364(ii), 631, 627, 551)"
+      ],
+      "allergen_observations": [
+        {
+          "id": "wheat",
+          "status": "contains",
+          "kind": "contains_statement",
+          "evidence_vi": "Có chứa lúa mì"
+        },
+        {
+          "id": "soy",
+          "status": "contains",
+          "kind": "contains_statement",
+          "evidence_vi": "Có chứa đậu nành"
+        },
+        {
+          "id": "fish",
+          "status": "contains",
+          "kind": "contains_statement",
+          "evidence_vi": "Có chứa cá"
+        }
+      ],
+      "precautionary_statement": null,
+      "nutrition": {
+        "basis": {
+          "kind": "per_package",
+          "value": "74",
+          "unit": "g"
+        },
+        "values": {
+          "energy": "347",
+          "protein": "6.7",
+          "carbohydrate": "50.0",
+          "total_sugars": "2.4",
+          "fat": "13.3",
+          "saturated_fat": "7.1",
+          "sodium": "1746",
+          "calcium": "333"
+        },
+        "unlisted_for_mvp": [
+          "potassium",
+          "phosphorus"
+        ]
+      }
+    },
+    {
+      "gtin": "8934637517254",
+      "name": "Nước mắm Cholimex 40 độ đạm",
+      "variant": "Tinh Túy Cá Cơm, chai 500 mL",
+      "brand": "Cholimex",
+      "category": "fish_sauce",
+      "market": "VN",
+      "net_content": {
+        "value": "500",
+        "unit": "mL"
+      },
+      "label_evidence": {
+        "source_id": "cholimex-fish-sauce-40",
+        "pdf_page": 9,
+        "label_revision": "Nhãn ký 26/08/2025",
+        "barcode_check": "ean13_symbol_decoded_and_digits_read",
+        "areas": "Mặt sau có thành phần và bảng dinh dưỡng bên trái, mã vạch bên phải và dung tích ở mép dưới."
+      },
+      "market_listing_url": "https://cholimexfood.com.vn/nuoc-mam-cholimex-40-do-dam-chai-500ml/",
+      "ingredients_summary_vi": [
+        "nước mắm từ cá cơm và muối (97%)",
+        "nước",
+        "chất điều vị (621, 640, 635, 950)",
+        "chất điều chỉnh độ acid (330)"
+      ],
+      "allergen_observations": [
+        {
+          "id": "fish",
+          "status": "contains",
+          "kind": "ingredient",
+          "evidence_vi": "Nước mắm có thành phần cá cơm"
+        }
+      ],
+      "precautionary_statement": null,
+      "nutrition": {
+        "basis": {
+          "kind": "per_100_ml",
+          "value": "100",
+          "unit": "mL"
+        },
+        "values": {
+          "energy": "106",
+          "protein": "26.1",
+          "carbohydrate": "0.33",
+          "fat": "0",
+          "sodium": "9560"
+        },
+        "unlisted_for_mvp": [
+          "total_sugars",
+          "potassium",
+          "phosphorus",
+          "saturated_fat"
+        ]
+      },
+      "other_label_measurements": {
+        "total_nitrogen": {
+          "min": "38",
+          "max": "44",
+          "unit": "g/L"
+        }
+      }
+    },
+    {
+      "gtin": "8934637517315",
+      "name": "Nước mắm Cholimex 40 độ đạm",
+      "variant": "Tinh Túy Cá Cơm, chai 750 mL",
+      "brand": "Cholimex",
+      "category": "fish_sauce",
+      "market": "VN",
+      "net_content": {
+        "value": "750",
+        "unit": "mL"
+      },
+      "label_evidence": {
+        "source_id": "cholimex-fish-sauce-40",
+        "pdf_page": 10,
+        "label_revision": "Nhãn ký 26/08/2025",
+        "barcode_check": "ean13_symbol_decoded_and_digits_read",
+        "areas": "Mặt sau có thành phần và bảng dinh dưỡng bên trái, mã vạch bên phải và dung tích ở mép dưới."
+      },
+      "market_listing_url": "https://cholimexfood.com.vn/nuoc-mam-cholimex-40-do-dam-chai-750ml/",
+      "ingredients_summary_vi": [
+        "nước mắm từ cá cơm và muối (97%)",
+        "nước",
+        "chất điều vị (621, 640, 635, 950)",
+        "chất điều chỉnh độ acid (330)"
+      ],
+      "allergen_observations": [
+        {
+          "id": "fish",
+          "status": "contains",
+          "kind": "ingredient",
+          "evidence_vi": "Nước mắm có thành phần cá cơm"
+        }
+      ],
+      "precautionary_statement": null,
+      "nutrition": {
+        "basis": {
+          "kind": "per_100_ml",
+          "value": "100",
+          "unit": "mL"
+        },
+        "values": {
+          "energy": "106",
+          "protein": "26.1",
+          "carbohydrate": "0.33",
+          "fat": "0",
+          "sodium": "9560"
+        },
+        "unlisted_for_mvp": [
+          "total_sugars",
+          "potassium",
+          "phosphorus",
+          "saturated_fat"
+        ]
+      },
+      "other_label_measurements": {
+        "total_nitrogen": {
+          "min": "38",
+          "max": "44",
+          "unit": "g/L"
+        }
+      }
+    }
+  ]
+}

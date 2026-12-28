@@ -1,0 +1,93 @@
+{
+  "contract_version": "v1",
+  "owners": {
+    "profile_snapshot": "ID-02 (Mai Văn Tỉnh)",
+    "evaluator": "KB-02 (Trần Văn Trừ)",
+    "consumer": "SCAN-05 (Đoàn Nhật Ánh)"
+  },
+  "input_snapshot": {
+    "scan_id": "scan-demo-001",
+    "label_revision": 1,
+    "evidence_revision": 1,
+    "profile_id": "fixture-sodium",
+    "profile_revision": 1,
+    "rules_release": "fixture-v1",
+    "portion": { "value": "37.51", "unit": "g", "source": "user" },
+    "daily_context": null
+  },
+  "output_red_unrounded_threshold": {
+    "level": "RED",
+    "portion": { "value": "37.51", "unit": "g", "source": "user" },
+    "findings": [
+      {
+        "metric": "sodium",
+        "value": "150.04",
+        "unit": "mg",
+        "basis": "per_serving",
+        "operator": ">",
+        "threshold": "150",
+        "rule_id": "sodium-demo-portion",
+        "rule_version": "fixture-v1",
+        "evidence_refs": ["demo/oat-original/1/nutrients/sodium_mg"]
+      }
+    ],
+    "missing": [],
+    "evidence_refs": ["demo/oat-original/1/nutrients/sodium_mg"],
+    "rule_versions": [{ "rule_id": "sodium-demo-portion", "version": "fixture-v1" }],
+    "calculation": "400 * (37.51 / 100) = 150.04 mg",
+    "input_revision": "scan-demo-001:l1:p1:rfixture-v1"
+  },
+  "output_missing_gi": {
+    "level": "INSUFFICIENT_DATA",
+    "portion": { "value": "30", "unit": "g", "source": "label" },
+    "findings": [
+      {
+        "metric": "carbohydrate",
+        "value": "18",
+        "unit": "g",
+        "basis": "per_serving",
+        "operator": "info",
+        "threshold": null,
+        "rule_id": "missing-gi",
+        "rule_version": "fixture-v1",
+        "evidence_refs": ["demo/oat-original/1/nutrients/carbohydrate_g"]
+      }
+    ],
+    "missing": ["gi_verified", "available_carbohydrate_g"],
+    "evidence_refs": ["demo/oat-original/1/nutrients/carbohydrate_g"],
+    "rule_versions": [{ "rule_id": "missing-gi", "version": "fixture-v1" }],
+    "calculation": "60 * (30 / 100) = 18 g",
+    "input_revision": "scan-demo-001:l1:p1:rfixture-v1"
+  },
+  "profile_conflict_handoff_id04": {
+    "owner": "ID-04 (Mai Văn Tỉnh) -> KB-02 (Trần Văn Trừ)",
+    "profile_snapshot_fields": {
+      "profile_id": "33333333-3333-4333-8333-333333333333",
+      "local_version": 2,
+      "conflicting_fields": ["allergen_ids"]
+    },
+    "output_conflicting_allergen_only": {
+      "level": "INSUFFICIENT_DATA",
+      "portion": { "value": "30", "unit": "g", "source": "profile_default" },
+      "findings": [
+        {
+          "metric": "sodium",
+          "value": "60",
+          "unit": "mg",
+          "basis": "per_serving",
+          "operator": ">",
+          "threshold": "150",
+          "rule_id": "sodium-demo-portion",
+          "rule_version": "fixture-v1",
+          "level": "GREEN",
+          "evidence_refs": ["demo/cracker-serving/1/nutrients/sodium_mg"]
+        }
+      ],
+      "missing": ["conflict_allergen_ids"],
+      "evidence_refs": ["demo/cracker-serving/1/nutrients/sodium_mg"],
+      "rule_versions": [{ "rule_id": "sodium-demo-portion", "version": "fixture-v1" }],
+      "calculation": "200 * (30 / 100) = 60 mg",
+      "input_revision": "eval-p2-r1-e0"
+    }
+  }
+}

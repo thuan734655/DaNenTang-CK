@@ -1,0 +1,372 @@
+{
+  "schema_version": 1,
+  "purpose": "synthetic-demo-only",
+  "products": [
+    {
+      "status": "published",
+      "revision": 1,
+      "id": "oat-original",
+      "name": "Bánh yến mạch vị nguyên bản",
+      "brand": "NutriGuard Demo",
+      "variant": "nguyen-ban",
+      "pack": "180 g",
+      "declared_allergens": [
+        {
+          "id": "peanut",
+          "type": "may_contain",
+          "text": "Có thể chứa đậu phộng."
+        }
+      ],
+      "ingredients": "Yến mạch, đường, dầu thực vật, cacao.",
+      "measure_basis": {
+        "amount": "100",
+        "unit": "g"
+      },
+      "nutrients": {
+        "sodium_mg": "400",
+        "carbohydrate_g": "60",
+        "protein_g": "8.5"
+      },
+      "portion": {
+        "amount": "30",
+        "unit": "g"
+      },
+      "missing_knowledge": [
+        "gi"
+      ],
+      "gtin13": "2000000000015",
+      "gtin14": "02000000000015",
+      "market": "VN",
+      "provenance": "synthetic-demo-v1"
+    },
+    {
+      "status": "published",
+      "revision": 1,
+      "id": "rice-partial",
+      "name": "Bánh gạo rong biển",
+      "brand": "NutriGuard Demo",
+      "variant": "rong-bien",
+      "pack": "150 g",
+      "declared_allergens": [
+        {
+          "id": "peanut",
+          "type": "may_contain",
+          "text": "Có thể chứa đậu phộng."
+        }
+      ],
+      "ingredients": "Gạo, rong biển, dầu thực vật.",
+      "measure_basis": {
+        "amount": "100",
+        "unit": "g"
+      },
+      "nutrients": {
+        "sodium_mg": null,
+        "carbohydrate_g": "74",
+        "protein_g": "5"
+      },
+      "label_override": {
+        "sodium_mg": "200"
+      },
+      "portion": {
+        "amount": "30",
+        "unit": "g"
+      },
+      "gtin13": "2000000000022",
+      "gtin14": "02000000000022",
+      "market": "VN",
+      "provenance": "synthetic-demo-v1"
+    },
+    {
+      "status": "published",
+      "revision": 1,
+      "id": "oat-cocoa",
+      "name": "Bánh yến mạch vị cacao",
+      "brand": "NutriGuard Demo",
+      "variant": "cacao",
+      "pack": "180 g",
+      "declared_allergens": [
+        {
+          "id": "milk",
+          "type": "contains",
+          "text": "Có chứa sữa."
+        }
+      ],
+      "ingredients": "Yến mạch, cacao, đường, sữa bột.",
+      "measure_basis": {
+        "amount": "100",
+        "unit": "g"
+      },
+      "nutrients": {
+        "sodium_mg": "420",
+        "carbohydrate_g": "62.5",
+        "protein_g": "9"
+      },
+      "gtin13": "2000000000039",
+      "gtin14": "02000000000039",
+      "market": "VN",
+      "provenance": "synthetic-demo-v1"
+    },
+    {
+      "status": "needs_verification",
+      "revision": 1,
+      "id": "oat-verify",
+      "name": "Bánh yến mạch vị truyền thống",
+      "brand": "NutriGuard Demo",
+      "variant": "truyen-thong",
+      "pack": "200 g",
+      "declared_allergens": [],
+      "ingredients": "Yến mạch, đường, dầu thực vật.",
+      "label_allergens": [
+        {
+          "id": "peanut",
+          "type": "may_contain",
+          "text": "Có thể chứa đậu phộng."
+        }
+      ],
+      "measure_basis": {
+        "amount": "100",
+        "unit": "g"
+      },
+      "nutrients": {
+        "sodium_mg": "390",
+        "carbohydrate_g": "59",
+        "protein_g": "8"
+      },
+      "gtin13": "2000000000046",
+      "gtin14": "02000000000046",
+      "market": "VN",
+      "provenance": "synthetic-demo-v1"
+    },
+    {
+      "status": "published",
+      "revision": 1,
+      "id": "drink-volume",
+      "name": "Nước trái cây vị cam",
+      "brand": "NutriGuard Demo",
+      "variant": "cam",
+      "pack": "330 mL",
+      "declared_allergens": [],
+      "ingredients": "Nước, nước cam, đường.",
+      "measure_basis": {
+        "amount": "100",
+        "unit": "mL"
+      },
+      "nutrients": {
+        "sodium_mg": "12.5",
+        "carbohydrate_g": "8.3",
+        "protein_g": "0"
+      },
+      "density": null,
+      "gtin13": "2000000000053",
+      "gtin14": "02000000000053",
+      "market": "VN",
+      "provenance": "synthetic-demo-v1"
+    },
+    {
+      "status": "published",
+      "revision": 1,
+      "id": "cracker-serving",
+      "name": "Bánh quy vị sữa",
+      "brand": "NutriGuard Demo",
+      "variant": "sua",
+      "pack": "125 g",
+      "declared_allergens": [
+        {
+          "id": "milk",
+          "type": "contains",
+          "text": "Có chứa sữa."
+        }
+      ],
+      "ingredients": "Bột mì, sữa, dầu thực vật.",
+      "measure_basis": {
+        "amount": "25",
+        "unit": "g",
+        "display": "1 khẩu phần (25 g)"
+      },
+      "nutrients": {
+        "sodium_mg": "101",
+        "carbohydrate_g": "11.5",
+        "protein_g": "1.1"
+      },
+      "gtin13": "2000000000060",
+      "gtin14": "02000000000060",
+      "market": "VN",
+      "provenance": "synthetic-demo-v1"
+    },
+    {
+      "status": "draft",
+      "revision": 1,
+      "id": "oat-draft",
+      "name": "Bánh yến mạch vị chuối",
+      "brand": "NutriGuard Demo",
+      "variant": "chuoi",
+      "pack": "180 g",
+      "declared_allergens": [],
+      "ingredients": "Yến mạch, chuối, đường.",
+      "measure_basis": {
+        "amount": "100",
+        "unit": "g"
+      },
+      "nutrients": {
+        "sodium_mg": "40",
+        "carbohydrate_g": "65",
+        "protein_g": "4"
+      },
+      "gtin13": "2000000000077",
+      "gtin14": "02000000000077",
+      "market": "VN",
+      "provenance": "synthetic-demo-v1"
+    },
+    {
+      "status": "published",
+      "revision": 1,
+      "id": "no-sodium",
+      "name": "Nước uống mẫu",
+      "brand": "NutriGuard Demo",
+      "variant": "nuoc",
+      "pack": "500 mL",
+      "declared_allergens": [],
+      "ingredients": "Nước.",
+      "measure_basis": {
+        "amount": "100",
+        "unit": "mL"
+      },
+      "nutrients": {
+        "sodium_mg": "0",
+        "carbohydrate_g": "0",
+        "protein_g": "0"
+      },
+      "gtin13": "2000000000084",
+      "gtin14": "02000000000084",
+      "market": "VN",
+      "provenance": "synthetic-demo-v1"
+    },
+    {
+      "status": "published",
+      "revision": 1,
+      "id": "bean-mix",
+      "name": "Hỗn hợp đậu và hạt",
+      "brand": "NutriGuard Demo",
+      "variant": "dau-hat",
+      "pack": "100 g",
+      "declared_allergens": [
+        {
+          "id": "soy",
+          "type": "contains",
+          "text": "Có chứa đậu nành."
+        }
+      ],
+      "ingredients": "Đậu nành, hạt bí, dầu thực vật.",
+      "measure_basis": {
+        "amount": "100",
+        "unit": "g"
+      },
+      "nutrients": {
+        "sodium_mg": "100",
+        "carbohydrate_g": "25",
+        "protein_g": "19",
+        "potassium_mg": null
+      },
+      "gtin13": "2000000000091",
+      "gtin14": "02000000000091",
+      "market": "VN",
+      "provenance": "synthetic-demo-v1"
+    },
+    {
+      "status": "published",
+      "revision": 1,
+      "id": "spice-decimal",
+      "name": "Gia vị mẫu vị nấm",
+      "brand": "NutriGuard Demo",
+      "variant": "nam",
+      "pack": "60 g",
+      "declared_allergens": [],
+      "ingredients": "Bột nấm, bột gạo, chất điều vị (INS 621).",
+      "measure_basis": {
+        "amount": "100",
+        "unit": "g"
+      },
+      "nutrients": {
+        "sodium_mg": "5.5",
+        "carbohydrate_g": "13.25",
+        "protein_g": "0.5"
+      },
+      "gtin13": "2000000000107",
+      "gtin14": "02000000000107",
+      "market": "VN",
+      "provenance": "synthetic-demo-v1"
+    }
+  ],
+  "unknown_code": {
+    "gtin13": "2000000000992",
+    "gtin14": "02000000000992"
+  },
+  "lookup": [
+    {
+      "gtin14": "02000000000015",
+      "status": "found",
+      "expected": "oat-original"
+    },
+    {
+      "gtin14": "02000000000022",
+      "status": "found",
+      "expected": "rice-partial",
+      "missing_fields": [
+        "sodium_mg"
+      ]
+    },
+    {
+      "gtin14": "02000000000046",
+      "status": "needs_verification",
+      "expected": "oat-verify"
+    },
+    {
+      "gtin14": "02000000000077",
+      "status": "not_found"
+    },
+    {
+      "gtin14": "02000000000992",
+      "status": "not_found"
+    }
+  ],
+  "search": [
+    {
+      "query": "Bánh yến mạch",
+      "candidates": [
+        "oat-original",
+        "oat-cocoa",
+        "oat-verify"
+      ],
+      "excluded": [
+        "oat-draft"
+      ]
+    },
+    {
+      "query": "banh yen mach",
+      "candidates": [
+        "oat-original",
+        "oat-cocoa",
+        "oat-verify"
+      ],
+      "excluded": [
+        "oat-draft"
+      ]
+    },
+    {
+      "query": "banh yen mạch cacoa",
+      "candidates": [
+        "oat-cocoa"
+      ],
+      "excluded": [
+        "oat-draft"
+      ]
+    },
+    {
+      "query": "banh gao rong bien",
+      "candidates": [
+        "rice-partial"
+      ],
+      "excluded": []
+    }
+  ]
+}
