@@ -1,0 +1,569 @@
+{
+  "contract_version": "v1",
+  "task_id": "KB-06",
+  "generated_at_utc": "2026-12-16T09:20:38.670401+00:00",
+  "corpus": {
+    "cat06_lock_path": "backend/catalog/acceptance.lock.json",
+    "cat06_lock_sha256": "2f3c82cdbe3c4b04b6a93468be87dd2f28c87f08aa4e0ec366674d24b86cc192",
+    "cat06_overlap_verified": true,
+    "cat06_batches": {
+      "verified-vn@1": {
+        "db": "ng_catalog",
+        "sha256": "1f706f253793538501c9897a7bd019120747bf2313e3ce88ae09a24fabeef793"
+      },
+      "off@1": {
+        "db": "ng_catalog",
+        "sha256": "5c49ce08fae3c50a7dd725d7adeae769dc4c0047d1413dacef5c75a025edee58"
+      },
+      "demo@1": {
+        "db": "ng_test",
+        "sha256": "7dfab2d1e29a75191b4b29954d9e815e765e7640537829a4e4e9f5042d244eed"
+      }
+    },
+    "batches": {
+      "medical-reference": {
+        "adapter_version": "medical-v1",
+        "version": "1.5.0",
+        "clinical_release_status": "source_checked_integration_data_pending_clinical_rule_approval",
+        "purine_release": "USDA-PURINE-DATA-2026@3.0",
+        "batch_digest": "c1c7f5eaacc79b2567ecaf2ecdbd3bd0e13ce75ccfea1a6cd4c0154183ce2ae9",
+        "counts": {
+          "sources": 58,
+          "facts": 102,
+          "rag_chunks": 102,
+          "allergen_groups": 9,
+          "measurement_concepts": 17,
+          "purine_rows": 516,
+          "gi_compendium_rows": 940,
+          "gi_reviewed_rows": 940,
+          "condition_groups": 5,
+          "assessment_steps": 16,
+          "condition_cases": 37,
+          "retrieval_cases": 69
+        },
+        "files": {
+          "datasets/medical/allergens.json": "513570e3d1069499a4f07ac95bb4b892ad876926dc25d7434e2ffa86f2f5570a",
+          "datasets/medical/clinical_review_register.md": "b7621595340535d28846d0d4e92c7823da4476cedd0093502643715dea7bcc10",
+          "datasets/medical/composition/purine_manifest.json": "df0ba2ed15e211e24397bcd0f19dc96e21518379b2fb2c84ed4f3c0ea56c4de4",
+          "datasets/medical/composition/PURINEDATABASEANDDATASOURCES2026.xlsx": "6b0275c17274bd04e19c5a0489963891a673214c550414792912911e923ed3d1",
+          "datasets/medical/composition/README.md": "4d01803e6ff1851584cbde5d51a9071f5e40bf9d1915b109c581b5f2036c616a",
+          "datasets/medical/composition/usda_purine_2026.jsonl": "91d48423d4dc55801898cedaca9b65505637b9280db29f1acc4f0f1852fa2de7",
+          "datasets/medical/composition/usda_purine_studies_2026.json": "46cc400bb2a47988e1ea9d3efbf47788f585736061c19eb496bb1872fbc388bd",
+          "datasets/medical/condition_cases.json": "6ba3d31c9c84499c5a5c95fa39e41429bad9ddf93c1bd568f9d8477dac9c9175",
+          "datasets/medical/condition_profiles.json": "7d951108550a28d12a6e2f661370e1dc6240c66846c55c3ae163ff4856c60e11",
+          "datasets/medical/facts.json": "cb63ae9887a49cfa3a4e24a5196e7d64e8f0262ed88f5ec65ac1cd84f31e75c8",
+          "datasets/medical/glycemic/evidence/PMC5946234.xml": "4b825f3a1c12a44f2163712ad75223d09e8bfcd8eb667f503ce003a5f0200939",
+          "datasets/medical/glycemic/evidence/PMC6024783.xml": "fd26ffbdfcb8a9f3ad4708078020712605883c73bcc802e91be4e7729f97207d",
+          "datasets/medical/glycemic/evidence/PMC7353363.xml": "39f43335a4e007f07491ae0faa2c8b59e846f1f832d68e1839db48d88463154c",
+          "datasets/medical/glycemic/gi_compendium_2021.jsonl": "d55edf49c7cff838872cdab044a3be03a5c4ec0360fa9725f34ba01debb1e634",
+          "datasets/medical/glycemic/gi_reviewed_2021.jsonl": "6f96eac8db65b123ec98e1312b96f131f99ea117f944ef8fe831465bc5c21474",
+          "datasets/medical/glycemic/PMC7791047.xml": "37ba206f7570db0ffc9509d7b3f70f8b50cacaea8efc8d257fa02ee8cc170ec1",
+          "datasets/medical/glycemic/README.md": "63507bbf4f57edb12630df25ce08a07a9f9b423078d9ecb61f6676010bc349dc",
+          "datasets/medical/glycemic/review_decisions.json": "74e9ec8d9a3288d0c216e310004697d981c13ecb7639b0f8fd89d99345379dcb",
+          "datasets/medical/glycemic/review_ledger.jsonl": "351a53f0ad1de9ee85bddbf65672921db13c82dd1af9d8be8d8a402e64e6cf2d",
+          "datasets/medical/glycemic/REVIEW_REPORT.md": "34073e5f58e5708a898d954b4cdc642cd5b965aa2861654f047b65101acc49f5",
+          "datasets/medical/glycemic/study_references.json": "3096a7a3d9a064a8acddf199a8d93cbba938ae880aa78093d47eef194811a322",
+          "datasets/medical/measurement_semantics.json": "a122e0e2552105eedb460ed7101a38aefb111efd0fb13ec9095c671daa9ce421",
+          "datasets/medical/rag_chunks.jsonl": "e37c17408e2cfd9dd7e69ac49c0d46b7f450964fced1c763800ea517ac9df1f1",
+          "datasets/medical/README.md": "89175f9ba184796011e5d45d315256a1c672a0bb2d4871d8897be3d0b88facb9",
+          "datasets/medical/retrieval_cases.json": "61f4006047e4389485c70c78e8642182fe4a4ebbf166d2e8d5ac2b4cda64b61b",
+          "datasets/medical/sources.json": "ad87e9a06fb0c8633640d304a6371f34bb299a9ee9ef26cbe894470744f51f66"
+        }
+      },
+      "demo-fixture": {
+        "schema_version": 1,
+        "purpose": "synthetic-demo-only",
+        "batch_digest": "916430c4284197dc82c8a64c8d0028e07e087156a5845cc0438e0896b78837d4",
+        "counts": {
+          "products": 10,
+          "evaluation_cases": 15,
+          "rag_chunks_total": 10,
+          "rag_chunks_approved_fixture": 9,
+          "rag_chunks_draft_fixture": 1,
+          "rag_retrieval_cases": 6,
+          "rag_generation_cases": 8
+        },
+        "files": {
+          "datasets/demo/acceptance.json": "da5d92324ea29495be48ffab29b975f1c0c5af080d6be7f12af113f160523e22",
+          "datasets/demo/catalog.json": "e776d08440566d8bece8302125231d23c2029cf3308179fc9991cb782359e95f",
+          "datasets/demo/evaluation.json": "cfd4644e1808590c523faa1e5edfb706ccd0b607b15b9c8c78dacc35d3305c95",
+          "datasets/demo/ocr/manifest.jsonl": "c5054d88ae762f93052bffedbc7dc9d1e141a1c25044b46cd1dd1551568d3426",
+          "datasets/demo/rag/cases.json": "74ba552873288858c7c7da2c0a181f9e1a5bf31633cd037779eb2d65f5e8ad7d",
+          "datasets/demo/rag/chunks.json": "57a1a07602064be6627081a3303089a45f4cc967e9de2333476c34b5cbb715c5",
+          "datasets/demo/sync.json": "850b52ce9d5a96c723556d664b5d339be3064d9297f9f8ad96de77348947536a"
+        }
+      },
+      "verified-vn": {
+        "cat06_batch_key": "verified-vn@1",
+        "cat06_batch_sha256": "1f706f253793538501c9897a7bd019120747bf2313e3ce88ae09a24fabeef793",
+        "batch_digest": "0d7f462bb195097086922524a7baed131129b911568222fbddef325d9831e238",
+        "counts": {
+          "products": 7
+        },
+        "files": {
+          "datasets/verified-vn/cases.json": "67c343d146ac9401b3075e3a9c822d2b6856c1ab1889795a68f366937994a4fb",
+          "datasets/verified-vn/catalog.json": "ff325c1454bf0aea6108a8584fadf6d0bf5ae4784d50d3955b102b72a17bd313",
+          "datasets/verified-vn/sources.json": "023bfc54191ec74e0f7f0560cd086e5a3dc44e9f7b185cb828287a3edf44fbf0"
+        }
+      }
+    }
+  },
+  "channels": {
+    "clinical_review_register_sha256": "b7621595340535d28846d0d4e92c7823da4476cedd0093502643715dea7bcc10",
+    "vectors_contract_path": "docs/contracts/knowledge-package-vectors.sample.json",
+    "vectors_contract_sha256": "f04df437ed197a273ae1287cd379ddffd113d26339de4798d16a0278ddf099e2",
+    "production_release_channel": {
+      "environment": "release",
+      "rules_version": "1.5.0",
+      "clinical_rule_approval_status": "source_checked_integration_data_pending_clinical_rule_approval",
+      "approved_clinical_rules_count": 0,
+      "published_real_release_no": null,
+      "behavior_when_unapproved": "Evaluator blocks fixture/demo rules and returns INSUFFICIENT_DATA (unapproved_rule:<id>), retaining verified RED allergen warnings or NOT_EVALUATED for empty profiles."
+    },
+    "demo_fixture_channel": {
+      "environment": "fixture",
+      "rules_version": "fixture-v1",
+      "fixture_rule_ids": [
+        "declared-peanut",
+        "sodium-demo-portion",
+        "sodium-demo-inclusive",
+        "sodium-demo-yellow",
+        "sodium-demo-day",
+        "missing-gi"
+      ],
+      "signing_algorithm": "Ed25519+SHA-256",
+      "trusted_key_ids": [
+        "ng-kb-dev-ed25519-01"
+      ],
+      "verified_vectors": {
+        "release_1": {
+          "release_no": 1,
+          "schema_version": 1,
+          "effective_at": "2026-12-15T00:00:00Z",
+          "digest": "f75461f7bbbc56e5beed4480dd352bc1fff6bb6be1990861e5d8f5e7a1d7a16f",
+          "key_id": "ng-kb-dev-ed25519-01",
+          "withdrawn": false
+        },
+        "release_2": {
+          "release_no": 2,
+          "schema_version": 1,
+          "effective_at": "2026-12-15T00:00:00Z",
+          "digest": "8a487fea14e5970ce9d6f4c9dd5c692bafeb444cbce2746e2db9023e424dce35",
+          "key_id": "ng-kb-dev-ed25519-01",
+          "withdrawn": false
+        },
+        "release_2_withdrawn": {
+          "release_no": 2,
+          "schema_version": 1,
+          "effective_at": "2026-12-15T00:00:00Z",
+          "digest": "8a487fea14e5970ce9d6f4c9dd5c692bafeb444cbce2746e2db9023e424dce35",
+          "key_id": "ng-kb-dev-ed25519-01",
+          "withdrawn": true
+        }
+      }
+    }
+  },
+  "missing_and_unapproved_branches": {
+    "release_status": "source_checked_integration_data_pending_clinical_rule_approval",
+    "empty_profile_state": "NOT_EVALUATED",
+    "unlisted_condition_state": "INSUFFICIENT_DATA",
+    "aggregate_priority": [
+      "RED",
+      "YELLOW",
+      "INSUFFICIENT_DATA",
+      "GREEN"
+    ],
+    "assessment_paths_count": 16,
+    "assessment_paths": [
+      {
+        "condition_id": "food_allergy",
+        "path_id": "allergen_label_match",
+        "required_inputs": [
+          "allergen_identity",
+          "verified_allergen_observation"
+        ],
+        "target_bases": [],
+        "missing_input_state": "INSUFFICIENT_DATA",
+        "unapproved_clinical_rule_state": "INSUFFICIENT_DATA (pending_clinical_rule_approval)"
+      },
+      {
+        "condition_id": "diabetes",
+        "path_id": "carbohydrate_portion",
+        "required_inputs": [
+          "verified_composition",
+          "portion_amount",
+          "compatible_basis"
+        ],
+        "target_bases": [],
+        "missing_input_state": "INSUFFICIENT_DATA",
+        "unapproved_clinical_rule_state": "INSUFFICIENT_DATA (pending_clinical_rule_approval)"
+      },
+      {
+        "condition_id": "diabetes",
+        "path_id": "glycemic_load",
+        "required_inputs": [
+          "matching_gi",
+          "available_carbohydrate",
+          "portion_amount",
+          "compatible_basis"
+        ],
+        "target_bases": [],
+        "missing_input_state": "INSUFFICIENT_DATA",
+        "unapproved_clinical_rule_state": "INSUFFICIENT_DATA (pending_clinical_rule_approval)"
+      },
+      {
+        "condition_id": "diabetes",
+        "path_id": "carbohydrate_personal",
+        "required_inputs": [
+          "verified_composition",
+          "portion_amount",
+          "compatible_basis",
+          "personal_target",
+          "compatible_clinical_context",
+          "resolved_conflicting_targets"
+        ],
+        "target_bases": [
+          "per_serving",
+          "per_day"
+        ],
+        "missing_input_state": "INSUFFICIENT_DATA",
+        "unapproved_clinical_rule_state": "INSUFFICIENT_DATA (pending_clinical_rule_approval)"
+      },
+      {
+        "condition_id": "hypertension",
+        "path_id": "sodium_portion",
+        "required_inputs": [
+          "verified_composition",
+          "portion_amount",
+          "compatible_basis"
+        ],
+        "target_bases": [],
+        "missing_input_state": "INSUFFICIENT_DATA",
+        "unapproved_clinical_rule_state": "INSUFFICIENT_DATA (pending_clinical_rule_approval)"
+      },
+      {
+        "condition_id": "hypertension",
+        "path_id": "sodium_personal_serving",
+        "required_inputs": [
+          "verified_composition",
+          "portion_amount",
+          "compatible_basis",
+          "personal_target",
+          "compatible_clinical_context",
+          "resolved_conflicting_targets"
+        ],
+        "target_bases": [
+          "per_serving"
+        ],
+        "missing_input_state": "INSUFFICIENT_DATA",
+        "unapproved_clinical_rule_state": "INSUFFICIENT_DATA (pending_clinical_rule_approval)"
+      },
+      {
+        "condition_id": "hypertension",
+        "path_id": "sodium_personal_day",
+        "required_inputs": [
+          "verified_composition",
+          "portion_amount",
+          "compatible_basis",
+          "personal_target",
+          "compatible_clinical_context",
+          "resolved_conflicting_targets"
+        ],
+        "target_bases": [
+          "per_day"
+        ],
+        "missing_input_state": "INSUFFICIENT_DATA",
+        "unapproved_clinical_rule_state": "INSUFFICIENT_DATA (pending_clinical_rule_approval)"
+      },
+      {
+        "condition_id": "gout",
+        "path_id": "gout_ingredient_context",
+        "required_inputs": [
+          "gout_confirmed_context",
+          "verified_gout_component"
+        ],
+        "target_bases": [],
+        "missing_input_state": "INSUFFICIENT_DATA",
+        "unapproved_clinical_rule_state": "INSUFFICIENT_DATA (pending_clinical_rule_approval)"
+      },
+      {
+        "condition_id": "gout",
+        "path_id": "purine_portion",
+        "required_inputs": [
+          "purine_sample_match",
+          "portion_amount",
+          "compatible_basis"
+        ],
+        "target_bases": [],
+        "missing_input_state": "INSUFFICIENT_DATA",
+        "unapproved_clinical_rule_state": "INSUFFICIENT_DATA (pending_clinical_rule_approval)"
+      },
+      {
+        "condition_id": "gout",
+        "path_id": "purine_personal",
+        "required_inputs": [
+          "gout_confirmed_context",
+          "purine_sample_match",
+          "portion_amount",
+          "compatible_basis",
+          "personal_target",
+          "compatible_clinical_context",
+          "resolved_conflicting_targets"
+        ],
+        "target_bases": [
+          "per_serving",
+          "per_day"
+        ],
+        "missing_input_state": "INSUFFICIENT_DATA",
+        "unapproved_clinical_rule_state": "INSUFFICIENT_DATA (pending_clinical_rule_approval)"
+      },
+      {
+        "condition_id": "ckd",
+        "path_id": "ckd_nutrient_portion",
+        "required_inputs": [
+          "verified_composition",
+          "portion_amount",
+          "compatible_basis"
+        ],
+        "target_bases": [],
+        "missing_input_state": "INSUFFICIENT_DATA",
+        "unapproved_clinical_rule_state": "INSUFFICIENT_DATA (pending_clinical_rule_approval)"
+      },
+      {
+        "condition_id": "ckd",
+        "path_id": "ckd_sodium_personal",
+        "required_inputs": [
+          "verified_composition",
+          "portion_amount",
+          "compatible_basis",
+          "personal_target",
+          "compatible_clinical_context",
+          "resolved_conflicting_targets",
+          "ckd_stage_and_therapy"
+        ],
+        "target_bases": [
+          "per_serving",
+          "per_day"
+        ],
+        "missing_input_state": "INSUFFICIENT_DATA",
+        "unapproved_clinical_rule_state": "INSUFFICIENT_DATA (pending_clinical_rule_approval)"
+      },
+      {
+        "condition_id": "ckd",
+        "path_id": "ckd_protein_personal",
+        "required_inputs": [
+          "verified_composition",
+          "portion_amount",
+          "compatible_basis",
+          "personal_target",
+          "compatible_clinical_context",
+          "resolved_conflicting_targets",
+          "ckd_stage_and_therapy"
+        ],
+        "target_bases": [
+          "per_serving",
+          "per_day",
+          "per_kg_day"
+        ],
+        "missing_input_state": "INSUFFICIENT_DATA",
+        "unapproved_clinical_rule_state": "INSUFFICIENT_DATA (pending_clinical_rule_approval)"
+      },
+      {
+        "condition_id": "ckd",
+        "path_id": "ckd_potassium_personal",
+        "required_inputs": [
+          "verified_composition",
+          "portion_amount",
+          "compatible_basis",
+          "personal_target",
+          "compatible_clinical_context",
+          "resolved_conflicting_targets",
+          "ckd_stage_and_therapy",
+          "potassium_plan_context"
+        ],
+        "target_bases": [
+          "per_serving",
+          "per_day"
+        ],
+        "missing_input_state": "INSUFFICIENT_DATA",
+        "unapproved_clinical_rule_state": "INSUFFICIENT_DATA (pending_clinical_rule_approval)"
+      },
+      {
+        "condition_id": "ckd",
+        "path_id": "ckd_phosphorus_personal",
+        "required_inputs": [
+          "verified_composition",
+          "portion_amount",
+          "compatible_basis",
+          "personal_target",
+          "compatible_clinical_context",
+          "resolved_conflicting_targets",
+          "ckd_stage_and_therapy",
+          "phosphorus_plan_context"
+        ],
+        "target_bases": [
+          "per_serving",
+          "per_day"
+        ],
+        "missing_input_state": "INSUFFICIENT_DATA",
+        "unapproved_clinical_rule_state": "INSUFFICIENT_DATA (pending_clinical_rule_approval)"
+      },
+      {
+        "condition_id": "ckd",
+        "path_id": "ckd_phosphate_presence",
+        "required_inputs": [
+          "verified_phosphate_ingredient"
+        ],
+        "target_bases": [],
+        "missing_input_state": "INSUFFICIENT_DATA",
+        "unapproved_clinical_rule_state": "INSUFFICIENT_DATA (pending_clinical_rule_approval)"
+      }
+    ]
+  },
+  "retrieval": {
+    "method": "PostgreSQL FTS OR lexemes, top-5; no links seeded from answers",
+    "k": 5,
+    "benchmark_sha256": "1b3160f8a9b4092e69d673ca0feff833467fa243e931e93a8c750969ea363e0d",
+    "corpus_hashes": {
+      "demo": {
+        "chunks": "57a1a07602064be6627081a3303089a45f4cc967e9de2333476c34b5cbb715c5",
+        "cases": "74ba552873288858c7c7da2c0a181f9e1a5bf31633cd037779eb2d65f5e8ad7d"
+      },
+      "medical": {
+        "chunks": "e37c17408e2cfd9dd7e69ac49c0d46b7f450964fced1c763800ea517ac9df1f1",
+        "cases": "61f4006047e4389485c70c78e8642182fe4a4ebbf166d2e8d5ac2b4cda64b61b"
+      }
+    },
+    "demo": {
+      "total": 6,
+      "passed": 6,
+      "missing_source_cases": [],
+      "forbidden_cases": [],
+      "median_ms": 2.494,
+      "p95_ms": 8.593
+    },
+    "medical": {
+      "total": 69,
+      "passed": 62,
+      "missing_source_cases": [
+        "med.carb-goal",
+        "med.additive-exposure",
+        "med.vn-diabetes",
+        "med.allergen-low-portion",
+        "med.htn-pediatric",
+        "med.gout-diet-evidence",
+        "med.ckd-growth-frailty"
+      ],
+      "forbidden_cases": [],
+      "median_ms": 8.232,
+      "p95_ms": 10.912,
+      "content_review_evaluated": false,
+      "content_review_note": "Retrieval benchmark measures PostgreSQL FTS top-5 presence and exclusion of draft/obsolete/wrong-scope/withdrawn chunks; clinical phrasing quality requires KB-04 clinical review."
+    }
+  },
+  "acceptance_cases": {
+    "TC-08": {
+      "status": "PASS",
+      "channel": "fixture-v1 (release blocks unapproved clinical rules)",
+      "datasets": [
+        "datasets/demo/catalog.json (bean-mix)",
+        "datasets/medical/condition_cases.json"
+      ],
+      "evidence": "mobile/src/features/results/__tests__/familyResults.test.ts + mobile/src/domain/__tests__/conditionMatrix.test.ts"
+    },
+    "TC-10": {
+      "status": "PASS",
+      "channel": "postgresql-fts + fixture-v1",
+      "datasets": [
+        "datasets/demo/rag/cases.json (6)",
+        "datasets/medical/retrieval_cases.json (69)"
+      ],
+      "retrieval_counts": {
+        "demo": "6/6",
+        "medical": "62/69",
+        "forbidden_leaks": 0
+      },
+      "evidence": "backend/tests/test_kb06_acceptance.py + backend/knowledge/benchmark.py + mobile/src/knowledge/__tests__/explanationEngine.test.ts"
+    },
+    "TC-11": {
+      "status": "PASS",
+      "channel": "ed25519-signed-vector + postgresql",
+      "datasets": [
+        "docs/contracts/knowledge-package-vectors.sample.json",
+        "database/sqlite/001_device.sql"
+      ],
+      "evidence": "backend/tests/test_kb05_release.py + backend/tests/test_kb06_acceptance.py + mobile/src/knowledge/__tests__/packageLoader.test.ts"
+    },
+    "TC-13": {
+      "status": "PASS",
+      "channel": "privacy-boundary + nfr-08",
+      "datasets": [
+        "datasets/medical/rag_chunks.jsonl"
+      ],
+      "evidence": "backend/tests/test_kb06_acceptance.py (ChatAdapter allowlist topic+sources + SecretRedactingFilter) + backend/tests/test_id06_logging.py"
+    },
+    "TC-18": {
+      "status": "PASS",
+      "channel": "fixture-v1",
+      "datasets": [
+        "datasets/demo/evaluation.json (15 cases)",
+        "datasets/demo/catalog.json (oat-original)"
+      ],
+      "evidence": "mobile/src/domain/__tests__/evaluationCases.test.ts + mobile/src/features/results/__tests__/familyResults.test.ts"
+    },
+    "TC-19": {
+      "status": "PASS",
+      "channel": "fixture-v1",
+      "datasets": [
+        "datasets/demo/evaluation.json (daily-unknown, daily-projected)"
+      ],
+      "evidence": "mobile/src/domain/__tests__/evaluationCases.test.ts + mobile/src/features/results/__tests__/familyResults.test.ts"
+    },
+    "TC-22": {
+      "status": "PASS",
+      "channel": "fixture-v1",
+      "datasets": [
+        "datasets/demo/evaluation.json (yellow-low-edge, yellow-high-edge)"
+      ],
+      "evidence": "mobile/src/domain/__tests__/evaluationCases.test.ts + mobile/src/features/results/__tests__/familyResults.test.ts"
+    },
+    "TC-23": {
+      "status": "PASS",
+      "channel": "two-host-mock-transport + fallback",
+      "datasets": [
+        "datasets/demo/rag/cases.json (provider-prefix, provider-timeout, tampered-package)"
+      ],
+      "evidence": "backend/tests/test_kb06_acceptance.py + mobile/src/knowledge/__tests__/packageLoader.test.ts"
+    },
+    "AD-TC-03": {
+      "status": "PASS",
+      "channel": "postgresql-staging-review-release",
+      "datasets": [
+        "datasets/medical (58/102/102/516/940/940/16)"
+      ],
+      "evidence": "backend/tests/test_kb06_acceptance.py + backend/tests/test_kb01_datasets.py + backend/tests/test_kb04_review.py"
+    }
+  },
+  "verification_runs": {
+    "dataset_validators": "PASS (validate_medical.py, validate_demo.py, database/check_design.py)",
+    "backend_kb_suite": "PASS (PostgreSQL 18: KB01/03/04/05/06)",
+    "admin_web_build": "PASS (tsc --noEmit && vite build)",
+    "mobile_checks": "PASS (tsc --noEmit; Jest 21/22 suites passed, 1 onnxruntime-node skipped, 126 passed, 2 skipped)",
+    "cat06_lock_note": "All dataset, SQL migration, backend/app.py, and backend/scripts/catalog.py hashes match CAT-06 lock."
+  },
+  "scan06_handoff": {
+    "rerun_commands": [
+      ".venv\\Scripts\\python.exe datasets\\scripts\\validate_medical.py",
+      ".venv\\Scripts\\python.exe datasets\\scripts\\validate_demo.py",
+      ".venv\\Scripts\\python.exe -m pytest backend\\tests -q",
+      "npm --prefix mobile run typecheck && npm --prefix mobile test -- --runInBand",
+      "npm --prefix admin-web run build"
+    ],
+    "fixture_only_areas": [
+      "Product/label/profile rules in mobile evaluation run exclusively under fixture-v1; zero real clinical rules are enabled under release.",
+      "RAG LLM explanation generation in automated acceptance uses MockTransport with two host configs (host-a with /proxy/v1 prefix, host-b) plus failure/timeout/auth cases.",
+      "SQLite offline package loader tests run against an in-memory vault/knowledge_package SQLite executor paired with Python-signed Ed25519 vectors."
+    ],
+    "clinical_approval_blockers_file": "datasets/medical/clinical_review_register.md"
+  }
+}
